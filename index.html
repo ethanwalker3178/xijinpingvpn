@@ -3,35 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>习近平VPN — 坚持统筹发展与安全，构建清朗高效的新时代网络通道</title>
+  <meta name="description" content="习近平VPN — 统筹发展与安全，面向高校师生、科研人员与新时代建设者的新一代学术加密网络基础设施平台。" />
+  <title>习近平VPN — 统筹发展与安全，构建清朗高效的新时代网络通道</title>
   <style>
+    /* ==================== DESIGN TOKENS ==================== */
     :root {
-      --color-primary: #B81D24;
-      --color-primary-hover: #96151B;
-      --color-primary-soft: #FDF2F2;
-      --color-navy: #0F2540;
-      --color-navy-light: #1B365D;
-      --color-bg-page: #F5F7FA;
-      --color-bg-surface: #FFFFFF;
-      --color-text-main: #111827;
-      --color-text-secondary: #4B5563;
-      --color-text-muted: #6B7280;
-      --color-border: #E2E8F0;
-      --color-status-ok: #15803D;
+      --navy-980: #030812;
+      --navy-950: #050D1C;
+      --navy-900: #091830;
+      --navy-850: #0D2140;
+      --navy-800: #132C52;
+      --navy-700: #1E3F73;
 
-      --font-serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", "PMingLiU", serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-      --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      --crimson: #C21E26;
+      --crimson-bright: #DC2B34;
+      --crimson-dark: #9B161C;
+      --crimson-soft: rgba(194, 30, 38, 0.08);
+      --crimson-line: rgba(194, 30, 38, 0.28);
 
-      --radius-sm: 4px;
-      --radius-md: 6px;
-      --shadow-sm: 0 1px 2px rgba(15, 37, 64, 0.04);
-      --shadow-md: 0 8px 24px rgba(15, 37, 64, 0.08);
-      --shadow-stats: 0 10px 30px rgba(15, 37, 64, 0.08);
-      --shadow-primary: 0 12px 28px rgba(184, 29, 36, 0.08);
-      --ease: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --gold: #C8A25A;
+      --gold-soft: rgba(200, 162, 90, 0.14);
+      --gold-line: rgba(200, 162, 90, 0.34);
+
+      --ice: #60A5FA;
+      --cyan: #38BDF8;
+      --ok: #16A34A;
+      --ok-bright: #22C55E;
+
+      --paper: #FFFFFF;
+      --canvas: #F4F6FA;
+      --canvas-alt: #EDF1F7;
+      --ink: #0B1324;
+      --ink-2: #334155;
+      --ink-3: #5B6B82;
+      --ink-4: #8796AB;
+      --rule: #E2E7F0;
+      --rule-strong: #CBD4E2;
+
+      --font-serif: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "SimSun", Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", "Helvetica Neue", sans-serif;
+      --font-mono: "SFMono-Regular", ui-monospace, "JetBrains Mono", Menlo, Consolas, "Liberation Mono", monospace;
+
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-std: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+      --r-xs: 4px;
+      --r-sm: 6px;
+      --r-md: 12px;
+      --r-lg: 16px;
     }
 
+    /* ==================== RESET & BASE ==================== */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -41,13 +63,15 @@
     html {
       scroll-behavior: smooth;
       font-size: 16px;
+      background-color: var(--navy-980);
     }
 
     body {
       font-family: var(--font-sans);
-      color: var(--color-text-main);
-      background-color: var(--color-bg-surface);
-      line-height: 1.7;
+      color: var(--ink);
+      background-color: var(--paper);
+      line-height: 1.72;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -59,54 +83,119 @@
 
     button {
       font-family: inherit;
-      cursor: pointer;
+      color: inherit;
       border: none;
       background: none;
+      cursor: pointer;
     }
 
     ul, ol {
       list-style: none;
     }
 
+    svg {
+      display: block;
+    }
+
     [hidden] {
       display: none !important;
     }
 
-    .container {
+    .wrap {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 32px;
+    }
+
+    .wrap-doc {
+      width: 100%;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 32px;
     }
 
-    .container-narrow {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 24px;
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Top Accent Bar */
-    .top-bar {
-      height: 3px;
+    /* ==================== TOP UTILITY BAR ==================== */
+    .gov-ribbon {
+      position: relative;
+      z-index: 70;
+      background-color: var(--navy-980);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      font-size: 11.5px;
+      color: rgba(203, 213, 225, 0.8);
+      letter-spacing: 0.03em;
+    }
+
+    .gov-ribbon::before {
+      content: "";
+      display: block;
+      height: 2px;
       width: 100%;
-      background-color: var(--color-primary);
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 50%, var(--crimson) 100%);
     }
 
-    /* Navbar */
+    .gov-ribbon-inner {
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .ribbon-left, .ribbon-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .ribbon-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .ribbon-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--ok-bright);
+      box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+      flex-shrink: 0;
+    }
+
+    .ribbon-sep {
+      width: 1px;
+      height: 10px;
+      background-color: rgba(255, 255, 255, 0.14);
+    }
+
+    /* ==================== STICKY NAVIGATION ==================== */
     .navbar {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background-color: var(--color-bg-surface);
-      border-bottom: 1px solid var(--color-border);
-      transition: box-shadow 200ms var(--ease);
+      z-index: 60;
+      background-color: rgba(5, 13, 28, 0.76);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      transition: background-color 260ms var(--ease-std), border-color 260ms var(--ease-std), box-shadow 260ms var(--ease-std);
     }
 
     .navbar.scrolled {
-      box-shadow: 0 4px 16px rgba(15, 37, 64, 0.06);
+      background-color: rgba(5, 13, 28, 0.94);
+      border-bottom-color: rgba(200, 162, 90, 0.22);
+      box-shadow: 0 12px 32px rgba(3, 8, 18, 0.34);
     }
 
     .navbar-inner {
-      height: 68px;
+      height: 70px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -114,56 +203,74 @@
     }
 
     .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+      flex-shrink: 0;
+    }
+
+    .brand-seal {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: var(--r-sm);
+      background: linear-gradient(145deg, #16315B 0%, #071327 100%);
+      border: 1px solid rgba(200, 162, 90, 0.42);
       display: flex;
       align-items: center;
-      gap: 10px;
-      flex-shrink: 0;
+      justify-content: center;
+      color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      overflow: hidden;
     }
 
-    .brand-icon {
-      width: 28px;
-      height: 28px;
-      color: var(--color-navy);
-      flex-shrink: 0;
+    .brand-seal::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background-color: var(--crimson-bright);
     }
 
-    .brand-text {
+    .brand-copy {
       display: flex;
       flex-direction: column;
-      line-height: 1.15;
+      line-height: 1.1;
     }
 
-    .brand-title {
+    .brand-name {
       font-family: var(--font-serif);
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
-      color: var(--color-navy);
-      letter-spacing: 0.03em;
+      color: #FFFFFF;
+      letter-spacing: 0.06em;
     }
 
-    .brand-sub {
-      font-family: var(--font-sans);
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--color-text-muted);
-      letter-spacing: 0.12em;
+    .brand-en {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.2em;
+      color: var(--gold);
+      margin-top: 3px;
       text-transform: uppercase;
-      margin-top: 2px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 34px;
     }
 
     .nav-link {
       position: relative;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 500;
-      color: #374151;
-      padding: 6px 0;
-      transition: color 150ms var(--ease);
+      color: rgba(226, 232, 240, 0.84);
+      padding: 8px 0;
+      letter-spacing: 0.03em;
+      transition: color 180ms var(--ease-std);
     }
 
     .nav-link::after {
@@ -171,15 +278,16 @@
       position: absolute;
       left: 0;
       right: 0;
-      bottom: -2px;
+      bottom: 0;
       height: 2px;
-      background-color: var(--color-primary);
+      background: linear-gradient(90deg, var(--gold), var(--crimson-bright));
       transform: scaleX(0);
-      transition: transform 200ms var(--ease);
+      transform-origin: left;
+      transition: transform 240ms var(--ease-out);
     }
 
     .nav-link:hover {
-      color: var(--color-primary);
+      color: #FFFFFF;
     }
 
     .nav-link:hover::after {
@@ -189,938 +297,1936 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-shrink: 0;
     }
 
+    /* Buttons */
     .btn {
+      position: relative;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      border-radius: var(--radius-sm);
+      border-radius: var(--r-xs);
       font-size: 14px;
       font-weight: 500;
-      transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 120ms var(--ease);
+      letter-spacing: 0.025em;
       white-space: nowrap;
+      transition: all 220ms var(--ease-out);
+      overflow: hidden;
     }
 
     .btn:active {
-      transform: scale(0.99);
+      transform: translateY(1px) scale(0.99);
     }
 
     .btn-sm {
       height: 36px;
       padding: 0 16px;
+      font-size: 13.5px;
     }
 
     .btn-lg {
-      height: 46px;
-      padding: 0 28px;
+      height: 50px;
+      padding: 0 30px;
       font-size: 15px;
+      font-weight: 600;
     }
 
-    .btn-block {
+    .btn-full {
       width: 100%;
-      height: 44px;
-      font-size: 15px;
+      height: 46px;
+      font-size: 14.5px;
+      font-weight: 600;
     }
 
-    .btn-primary {
-      background-color: var(--color-primary);
+    .btn-crimson {
+      background: linear-gradient(180deg, #D5262F 0%, var(--crimson) 100%);
       color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 24px rgba(194, 30, 38, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.22);
     }
 
-    .btn-primary:hover {
-      background-color: var(--color-primary-hover);
+    .btn-crimson:hover {
+      background: linear-gradient(180deg, #DF313A 0%, var(--crimson-dark) 100%);
+      box-shadow: 0 10px 30px rgba(194, 30, 38, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      transform: translateY(-1px);
     }
 
-    .btn-ghost {
-      background-color: transparent;
-      border: 1px solid #CBD5E1;
-      color: #1F2937;
+    .btn-glass-dark {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #F1F5F9;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
     }
 
-    .btn-ghost:hover {
-      border-color: var(--color-navy);
-      color: var(--color-navy);
-      background-color: #F8FAFC;
-    }
-
-    .btn-outline-white {
-      background-color: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.35);
+    .btn-glass-dark:hover {
+      background-color: rgba(255, 255, 255, 0.13);
+      border-color: rgba(200, 162, 90, 0.56);
       color: #FFFFFF;
+      transform: translateY(-1px);
     }
 
-    .btn-outline-white:hover {
-      background-color: rgba(255, 255, 255, 0.1);
-      border-color: rgba(255, 255, 255, 0.65);
+    .btn-ink-outline {
+      background-color: var(--paper);
+      border: 1px solid var(--navy-800);
+      color: var(--navy-900);
     }
 
-    .btn-outline-navy {
-      background-color: #FFFFFF;
-      border: 1px solid var(--color-navy);
-      color: var(--color-navy);
-    }
-
-    .btn-outline-navy:hover {
-      background-color: var(--color-navy);
+    .btn-ink-outline:hover {
+      background-color: var(--navy-900);
       color: #FFFFFF;
+      box-shadow: 0 8px 22px rgba(9, 24, 48, 0.18);
     }
 
     .btn-navy {
-      background-color: var(--color-navy);
+      background: linear-gradient(180deg, var(--navy-800) 0%, var(--navy-950) 100%);
       color: #FFFFFF;
+      border: 1px solid rgba(200, 162, 90, 0.28);
+      box-shadow: 0 8px 24px rgba(5, 13, 28, 0.24);
     }
 
     .btn-navy:hover {
-      background-color: var(--color-navy-light);
+      background: linear-gradient(180deg, var(--navy-700) 0%, var(--navy-900) 100%);
+      border-color: rgba(200, 162, 90, 0.52);
+      transform: translateY(-1px);
     }
 
-    .hamburger {
+    .menu-toggle {
       display: none;
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       align-items: center;
       justify-content: center;
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-sm);
-      color: var(--color-navy);
+      border-radius: var(--r-xs);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      background-color: rgba(255, 255, 255, 0.05);
     }
 
-    .mobile-menu {
+    .mobile-drawer {
       display: none;
-      background-color: var(--color-bg-surface);
-      border-bottom: 1px solid var(--color-border);
-      padding: 12px 16px 20px;
+      background-color: rgba(5, 13, 28, 0.98);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-bottom: 1px solid rgba(200, 162, 90, 0.24);
+      padding: 12px 20px 22px;
     }
 
-    .mobile-menu.open {
+    .mobile-drawer.open {
       display: block;
     }
 
-    .mobile-menu-list {
+    .mobile-drawer-link {
       display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    .mobile-menu-link {
-      display: block;
-      padding: 10px 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 12px;
       font-size: 15px;
       font-weight: 500;
-      color: var(--color-text-main);
-      border-radius: var(--radius-sm);
+      color: #E2E8F0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
-    .mobile-menu-link:hover {
-      background-color: var(--color-bg-page);
-      color: var(--color-primary);
+    .mobile-drawer-link:last-child {
+      border-bottom: none;
     }
 
-    /* Hero Section */
+    .mobile-drawer-link:hover {
+      color: var(--gold);
+    }
+
+    /* ==================== HERO SECTION ==================== */
     .hero {
       position: relative;
-      background-color: var(--color-navy);
-      background-image:
-        radial-gradient(circle at 85% 15%, rgba(184, 29, 36, 0.14), transparent 45%),
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 40px 40px, 40px 40px;
+      background:
+        radial-gradient(ellipse 70% 65% at 72% 42%, rgba(28, 63, 118, 0.56) 0%, transparent 62%),
+        radial-gradient(ellipse 46% 46% at 12% 88%, rgba(194, 30, 38, 0.18) 0%, transparent 58%),
+        radial-gradient(ellipse 35% 35% at 88% 12%, rgba(200, 162, 90, 0.1) 0%, transparent 58%),
+        linear-gradient(168deg, var(--navy-980) 0%, var(--navy-900) 58%, #0B1E3B 100%);
       color: #FFFFFF;
-      padding: 96px 0 116px;
-      text-align: center;
+      padding: 100px 0 162px;
+      overflow: hidden;
     }
 
-    .hero-inner {
-      max-width: 820px;
-      margin: 0 auto;
+    .hero-mesh {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 32%, transparent 96%);
+      -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 42%, #000 32%, transparent 96%);
+      pointer-events: none;
     }
 
-    .status-badge {
+    .hero-crosshair-left,
+    .hero-crosshair-right {
+      position: absolute;
+      width: 1px;
+      top: 0;
+      bottom: 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.02) 70%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .hero-crosshair-left { left: max(32px, calc(50% - 640px)); }
+    .hero-crosshair-right { right: max(32px, calc(50% - 640px)); }
+
+    #hero-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(3, 8, 18, 0.72) 0%, rgba(3, 8, 18, 0.25) 48%, rgba(3, 8, 18, 0.12) 100%);
+      pointer-events: none;
+    }
+
+    .hero-layout {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.32fr) minmax(300px, 0.68fr);
+      gap: 48px;
+      align-items: end;
+    }
+
+    .hero-badge {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      padding: 6px 14px;
-      background-color: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: var(--radius-sm);
-      font-size: 13px;
+      padding: 6px 14px 6px 10px;
+      border-radius: 999px;
+      background: rgba(9, 24, 48, 0.72);
+      border: 1px solid rgba(200, 162, 90, 0.34);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      font-size: 12.5px;
       color: #E2E8F0;
+      letter-spacing: 0.03em;
     }
 
-    .status-dot {
+    .badge-pulse {
+      position: relative;
       width: 8px;
       height: 8px;
-      border-radius: 9999px;
-      background-color: #22C55E;
+      border-radius: 50%;
+      background-color: var(--ok-bright);
       flex-shrink: 0;
-      animation: pulse-green 2.4s infinite;
     }
 
-    @keyframes pulse-green {
-      0% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65);
-      }
-      70% {
-        box-shadow: 0 0 0 7px rgba(34, 197, 94, 0);
-      }
-      100% {
-        box-shadow: 0 0 0 0 rgba(34, 197, 94, 0);
-      }
+    .badge-pulse::after {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 1px solid rgba(34, 197, 94, 0.65);
+      animation: pulse-halo 2.4s var(--ease-out) infinite;
+    }
+
+    @keyframes pulse-halo {
+      0% { transform: scale(0.75); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .hero-badge-tag {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--gold);
+      padding-left: 10px;
+      border-left: 1px solid rgba(255, 255, 255, 0.16);
     }
 
     .hero-title {
       font-family: var(--font-serif);
-      font-size: 44px;
+      font-size: clamp(38px, 5vw, 62px);
       font-weight: 700;
-      line-height: 1.25;
-      letter-spacing: 0.02em;
+      line-height: 1.18;
+      letter-spacing: 0.03em;
       color: #FFFFFF;
-      margin-top: 24px;
+      margin-top: 28px;
+      text-shadow: 0 8px 36px rgba(3, 8, 18, 0.55);
     }
 
-    .hero-subtitle {
-      font-size: 16px;
-      line-height: 1.75;
-      color: #CBD5E1;
-      margin-top: 20px;
+    .hero-title-accent {
+      background: linear-gradient(95deg, #FFFFFF 0%, #E7D5B0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.85;
+      color: rgba(203, 213, 225, 0.92);
+      margin-top: 26px;
+      max-width: 610px;
     }
 
     .hero-actions {
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 16px;
-      margin-top: 36px;
+      gap: 14px;
+      margin-top: 40px;
+      flex-wrap: wrap;
     }
 
-    /* Stats Bar */
-    .stats-wrapper {
-      background-color: var(--color-bg-page);
-      padding: 0 24px;
+    .hero-footnotes {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-top: 42px;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 12.5px;
+      color: rgba(148, 163, 184, 0.95);
+      flex-wrap: wrap;
     }
 
-    .stats-card {
-      max-width: 1152px;
-      margin: -48px auto 0;
+    .hero-fn-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hero-fn-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* Floating Telemetry Panel on Hero Right */
+    .hud-panel {
+      background: linear-gradient(160deg, rgba(13, 33, 64, 0.58) 0%, rgba(5, 13, 28, 0.72) 100%);
+      backdrop-filter: blur(18px) saturate(140%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 2px solid rgba(200, 162, 90, 0.65);
+      border-radius: var(--r-md);
+      padding: 20px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .hud-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+      font-size: 12px;
+    }
+
+    .hud-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: #E2E8F0;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .hud-status {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: #4ADE80;
+      letter-spacing: 0.08em;
+    }
+
+    .hud-rows {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hud-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+      font-size: 12.5px;
+    }
+
+    .hud-row:last-child {
+      border-bottom: none;
+      padding-bottom: 2px;
+    }
+
+    .hud-node {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(226, 232, 240, 0.9);
+    }
+
+    .hud-node-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background-color: var(--ice);
+      box-shadow: 0 0 6px var(--ice);
+    }
+
+    .hud-node-dot.crimson {
+      background-color: #F87171;
+      box-shadow: 0 0 6px #EF4444;
+    }
+
+    .hud-latency {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--gold);
+    }
+
+    .hud-foot {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: rgba(148, 163, 184, 0.85);
+    }
+
+    /* ==================== GLASSMORPHISM STATS DOCK ==================== */
+    .stats-dock-band {
       position: relative;
       z-index: 10;
-      background-color: var(--color-bg-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-stats);
+      background-color: var(--canvas);
+      padding: 0 32px;
+    }
+
+    .stats-dock {
+      max-width: 1216px;
+      margin: -68px auto 0;
+      position: relative;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(26px) saturate(160%);
+      -webkit-backdrop-filter: blur(26px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      border-radius: var(--r-md);
+      box-shadow:
+        0 24px 60px rgba(5, 13, 28, 0.12),
+        0 2px 6px rgba(5, 13, 28, 0.04),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
+      overflow: hidden;
     }
 
-    .stat-item {
-      padding: 28px 24px;
-      text-align: center;
-      border-right: 1px solid var(--color-border);
+    .stats-dock::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(200, 162, 90, 0.65) 50%, transparent 100%);
     }
 
-    .stat-item:last-child {
-      border-right: none;
+    .stat-box {
+      position: relative;
+      padding: 34px 26px 30px;
+      transition: background-color 220ms var(--ease-std);
     }
 
-    .stat-value {
+    .stat-box:not(:last-child)::after {
+      content: "";
+      position: absolute;
+      right: 0;
+      top: 22%;
+      bottom: 22%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, var(--rule-strong), transparent);
+    }
+
+    .stat-box:hover {
+      background-color: rgba(255, 255, 255, 0.7);
+    }
+
+    .stat-code {
       font-family: var(--font-mono);
-      font-size: 32px;
-      font-weight: 700;
-      line-height: 1.15;
-      letter-spacing: -0.02em;
-      color: var(--color-navy);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      color: var(--ink-4);
+      margin-bottom: 10px;
     }
 
-    .stat-label {
+    .stat-num {
+      font-family: var(--font-mono);
+      font-size: 36px;
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      color: var(--navy-900);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-num .stat-unit {
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--crimson);
+      margin-left: 3px;
+      letter-spacing: 0;
+    }
+
+    .stat-desc {
       font-size: 13px;
-      color: var(--color-text-muted);
-      margin-top: 6px;
+      font-weight: 500;
+      color: var(--ink-2);
+      margin-top: 8px;
     }
 
-    /* Section Common */
-    .section {
-      padding: 88px 0;
-      scroll-margin-top: 68px;
+    .stat-sub {
+      font-size: 11.5px;
+      color: var(--ink-4);
+      margin-top: 2px;
     }
 
-    .section-gray {
-      background-color: var(--color-bg-page);
+    /* ==================== SECTION SCAFFOLDING ==================== */
+    .band {
+      padding: 112px 0;
+      scroll-margin-top: 70px;
+      position: relative;
     }
 
-    .section-white {
-      background-color: var(--color-bg-surface);
+    .band-canvas {
+      background-color: var(--canvas);
     }
 
-    .section-header {
+    .band-paper {
+      background-color: var(--paper);
+    }
+
+    .band-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 36px;
+      margin-bottom: 56px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .band-head-center {
       text-align: center;
-      max-width: 680px;
-      margin: 0 auto 48px;
+      max-width: 720px;
+      margin: 0 auto 60px;
     }
 
-    .section-accent {
-      width: 32px;
-      height: 3px;
-      background-color: var(--color-primary);
-      margin: 0 auto 16px;
-    }
-
-    .section-title {
-      font-family: var(--font-serif);
-      font-size: 30px;
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 700;
-      line-height: 1.35;
-      letter-spacing: 0.02em;
-      color: var(--color-text-main);
+      letter-spacing: 0.16em;
+      color: var(--crimson);
+      text-transform: uppercase;
+      margin-bottom: 14px;
     }
 
-    .section-subtitle {
+    .kicker-bar {
+      width: 22px;
+      height: 1.5px;
+      background-color: var(--crimson);
+    }
+
+    .band-title {
+      font-family: var(--font-serif);
+      font-size: clamp(27px, 3.2vw, 38px);
+      font-weight: 700;
+      line-height: 1.26;
+      letter-spacing: 0.025em;
+      color: var(--navy-900);
+    }
+
+    .band-lead {
       font-size: 15px;
-      color: var(--color-text-secondary);
-      margin-top: 12px;
+      line-height: 1.8;
+      color: var(--ink-3);
+      max-width: 440px;
     }
 
-    /* Features Grid */
-    .features-grid {
+    .band-head-center .band-lead {
+      max-width: 640px;
+      margin: 14px auto 0;
+    }
+
+    /* ==================== BENTO ARCHITECTURE GRID ==================== */
+    .bento {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
     }
 
-    .feature-card {
-      background-color: var(--color-bg-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 28px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease);
+    .bento-card {
+      position: relative;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 34px 32px;
+      overflow: hidden;
+      transition: transform 280ms var(--ease-out), border-color 260ms var(--ease-out), box-shadow 280ms var(--ease-out);
+      --mx: 50%;
+      --my: 50%;
     }
 
-    .feature-card:hover {
-      transform: translateY(-2px);
-      border-color: #CBD5E1;
-      box-shadow: var(--shadow-md);
+    .bento-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(194, 30, 38, 0.045), transparent 60%);
+      opacity: 0;
+      transition: opacity 280ms ease;
+      pointer-events: none;
     }
 
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: var(--radius-sm);
-      background-color: #EFF3F8;
-      color: var(--color-navy);
+    .bento-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--rule-strong);
+      box-shadow: 0 18px 44px rgba(9, 24, 48, 0.07);
+    }
+
+    .bento-card:hover::after {
+      opacity: 1;
+    }
+
+    .bento-span-7 { grid-column: span 7; }
+    .bento-span-5 { grid-column: span 5; }
+    .bento-span-4 { grid-column: span 4; }
+    .bento-span-12 { grid-column: span 12; }
+
+    /* Dark flagship Bento card */
+    .bento-card.dark {
+      background:
+        radial-gradient(ellipse 80% 70% at 90% 10%, rgba(56, 189, 248, 0.14) 0%, transparent 55%),
+        linear-gradient(155deg, var(--navy-850) 0%, var(--navy-950) 100%);
+      border-color: rgba(200, 162, 90, 0.25);
+      color: #FFFFFF;
+    }
+
+    .bento-card.dark::after {
+      background: radial-gradient(400px circle at var(--mx) var(--my), rgba(200, 162, 90, 0.12), transparent 60%);
+    }
+
+    .bento-card.dark:hover {
+      border-color: rgba(200, 162, 90, 0.5);
+      box-shadow: 0 24px 54px rgba(5, 13, 28, 0.24);
+    }
+
+    .bento-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .bento-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--r-sm);
+      background-color: var(--canvas);
+      border: 1px solid var(--rule);
+      color: var(--navy-900);
       display: flex;
       align-items: center;
       justify-content: center;
+      transition: all 240ms var(--ease-out);
     }
 
-    .feature-icon svg {
-      width: 22px;
-      height: 22px;
+    .bento-card.dark .bento-icon {
+      background-color: rgba(255, 255, 255, 0.08);
+      border-color: rgba(200, 162, 90, 0.36);
+      color: var(--gold);
     }
 
-    .feature-title {
-      font-size: 18px;
-      font-weight: 600;
-      line-height: 1.4;
-      color: var(--color-text-main);
-      margin-top: 20px;
+    .bento-card:not(.dark):hover .bento-icon {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
     }
 
-    .feature-desc {
+    .bento-code {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink-4);
+    }
+
+    .bento-card.dark .bento-code {
+      color: rgba(200, 162, 90, 0.78);
+    }
+
+    .bento-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--navy-900);
+      line-height: 1.35;
+    }
+
+    .bento-card.dark .bento-title {
+      color: #FFFFFF;
+      font-size: 24px;
+    }
+
+    .bento-desc {
       font-size: 14.5px;
-      color: var(--color-text-secondary);
+      color: var(--ink-3);
+      line-height: 1.8;
       margin-top: 10px;
-      line-height: 1.7;
     }
 
-    /* Pricing Grid */
+    .bento-card.dark .bento-desc {
+      color: rgba(203, 213, 225, 0.9);
+      max-width: 440px;
+    }
+
+    .bento-split {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      height: 100%;
+    }
+
+    .bento-graphic {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: var(--r-sm);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .flow-diagram {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: var(--r-sm);
+      background-color: var(--canvas);
+      border: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .flow-pill {
+      padding: 5px 10px;
+      border-radius: var(--r-xs);
+      background-color: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--navy-900);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .flow-pill.active {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
+    }
+
+    .flow-arrow {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--navy-700), var(--crimson));
+      position: relative;
+      min-width: 16px;
+    }
+
+    /* Full-width Deployment Strip */
+    .deploy-strip {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .deploy-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .deploy-step {
+      padding: 18px 16px;
+      background-color: var(--canvas);
+      border: 1px solid var(--rule);
+      border-top: 2px solid var(--navy-900);
+      border-radius: var(--r-xs);
+    }
+
+    .deploy-step:nth-child(2) {
+      border-top-color: var(--gold);
+    }
+
+    .deploy-step:nth-child(3) {
+      border-top-color: var(--crimson);
+    }
+
+    .deploy-step-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-4);
+      letter-spacing: 0.1em;
+    }
+
+    .deploy-step-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--navy-900);
+      margin-top: 6px;
+    }
+
+    .deploy-step-text {
+      font-size: 12px;
+      color: var(--ink-3);
+      margin-top: 4px;
+      line-height: 1.55;
+    }
+
+    /* ==================== COVERAGE SPEC MATRIX ==================== */
+    .coverage-grid {
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .spec-table {
+      border-top: 2px solid var(--navy-900);
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 76px 1fr 140px;
+      gap: 18px;
+      align-items: center;
+      padding: 22px 12px;
+      border-bottom: 1px solid var(--rule);
+      transition: background-color 180ms ease;
+    }
+
+    .spec-row:hover {
+      background-color: var(--canvas);
+    }
+
+    .spec-id {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--crimson);
+      letter-spacing: 0.08em;
+    }
+
+    .spec-name {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy-900);
+    }
+
+    .spec-detail {
+      font-size: 13px;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+
+    .spec-tag {
+      justify-self: end;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: var(--r-xs);
+      background-color: var(--canvas);
+      border: 1px solid var(--rule);
+      color: var(--navy-800);
+      white-space: nowrap;
+    }
+
+    .coverage-note {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-left: 3px solid var(--gold);
+      background-color: var(--canvas);
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.75;
+    }
+
+    /* ==================== PRICING SECTION ==================== */
     .pricing-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
+      gap: 22px;
       align-items: stretch;
     }
 
-    .pricing-card {
+    .plan-card {
+      position: relative;
       display: flex;
       flex-direction: column;
-      background-color: var(--color-bg-surface);
-      border: 1px solid var(--color-border);
-      border-top: 3px solid var(--color-navy);
-      border-radius: var(--radius-md);
-      padding: 32px 28px;
-      box-shadow: var(--shadow-sm);
-      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease);
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 36px 32px 32px;
+      transition: transform 260ms var(--ease-out), box-shadow 260ms var(--ease-out), border-color 260ms var(--ease-out);
     }
 
-    .pricing-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--rule-strong);
+      box-shadow: 0 20px 44px rgba(9, 24, 48, 0.08);
     }
 
-    .pricing-card.featured {
-      border-color: #E5B4B7;
-      border-top: 4px solid var(--color-primary);
-      box-shadow: var(--shadow-primary);
+    .plan-card.flagship {
+      background:
+        radial-gradient(ellipse 95% 55% at 50% 0%, rgba(194, 30, 38, 0.22) 0%, transparent 62%),
+        linear-gradient(175deg, #0D2243 0%, var(--navy-980) 100%);
+      border: 1px solid rgba(200, 162, 90, 0.44);
+      color: #FFFFFF;
+      transform: translateY(-10px);
+      box-shadow: 0 30px 68px rgba(3, 8, 18, 0.28), 0 0 0 1px rgba(200, 162, 90, 0.16);
+      overflow: hidden;
     }
 
-    .pricing-card.featured:hover {
-      box-shadow: 0 16px 34px rgba(184, 29, 36, 0.12);
+    .plan-card.flagship::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--crimson-bright) 50%, var(--gold) 100%);
+    }
+
+    .plan-card.flagship:hover {
+      transform: translateY(-14px);
+      box-shadow: 0 38px 78px rgba(3, 8, 18, 0.36), 0 0 0 1px rgba(200, 162, 90, 0.42);
+    }
+
+    .plan-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
     }
 
     .plan-badge {
-      display: inline-block;
-      align-self: flex-start;
-      padding: 3px 10px;
-      border-radius: var(--radius-sm);
-      font-size: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 11px;
+      border-radius: var(--r-xs);
+      font-size: 11.5px;
       font-weight: 600;
-      background-color: #F1F5F9;
-      color: #475569;
+      letter-spacing: 0.03em;
+      background-color: var(--canvas-alt);
+      color: var(--ink-2);
     }
 
-    .pricing-card.featured .plan-badge {
-      background-color: var(--color-primary);
+    .plan-card.flagship .plan-badge {
+      background: linear-gradient(90deg, var(--crimson) 0%, #D92B34 100%);
       color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(194, 30, 38, 0.4);
+    }
+
+    .plan-serial {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      color: var(--ink-4);
+    }
+
+    .plan-card.flagship .plan-serial {
+      color: var(--gold);
     }
 
     .plan-name {
       font-family: var(--font-serif);
-      font-size: 22px;
+      font-size: 25px;
       font-weight: 700;
-      color: var(--color-text-main);
-      margin-top: 16px;
+      color: var(--navy-900);
+      margin-top: 20px;
+      letter-spacing: 0.03em;
     }
 
-    .plan-desc {
+    .plan-card.flagship .plan-name {
+      color: #FFFFFF;
+    }
+
+    .plan-summary {
       font-size: 13.5px;
-      color: var(--color-text-secondary);
+      line-height: 1.7;
+      color: var(--ink-3);
       margin-top: 8px;
-      min-height: 44px;
+      min-height: 46px;
     }
 
-    .plan-price {
+    .plan-card.flagship .plan-summary {
+      color: rgba(203, 213, 225, 0.88);
+    }
+
+    .plan-price-row {
+      margin-top: 22px;
+      padding: 20px 0;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
       display: flex;
       align-items: baseline;
-      gap: 6px;
-      margin-top: 20px;
-      padding-bottom: 20px;
-      border-bottom: 1px solid #F1F5F9;
+      gap: 8px;
     }
 
-    .price-amount {
+    .plan-card.flagship .plan-price-row {
+      border-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .plan-currency {
       font-family: var(--font-mono);
-      font-size: 40px;
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--navy-800);
+    }
+
+    .plan-card.flagship .plan-currency {
+      color: var(--gold);
+    }
+
+    .plan-amount {
+      font-family: var(--font-mono);
+      font-size: 48px;
       font-weight: 700;
-      line-height: 1.1;
-      color: var(--color-navy);
+      line-height: 1;
+      letter-spacing: -0.03em;
+      color: var(--navy-900);
     }
 
-    .pricing-card.featured .price-amount {
-      color: var(--color-primary);
+    .plan-card.flagship .plan-amount {
+      color: #FFFFFF;
     }
 
-    .price-unit {
-      font-size: 13.5px;
-      color: var(--color-text-muted);
+    .plan-cycle {
+      font-size: 12.5px;
+      color: var(--ink-3);
     }
 
-    .plan-features {
-      margin: 22px 0 28px;
+    .plan-card.flagship .plan-cycle {
+      color: rgba(148, 163, 184, 0.95);
+    }
+
+    .plan-list {
+      margin: 24px 0 32px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
       flex: 1;
     }
 
-    .plan-features li {
+    .plan-list li {
       display: flex;
       align-items: flex-start;
       gap: 10px;
       font-size: 14px;
-      color: var(--color-text-secondary);
-      line-height: 1.55;
+      line-height: 1.58;
+      color: var(--ink-2);
     }
 
-    .check-icon {
+    .plan-card.flagship .plan-list li {
+      color: #E2E8F0;
+    }
+
+    .plan-check {
       width: 16px;
       height: 16px;
-      color: var(--color-status-ok);
+      color: var(--ok);
       flex-shrink: 0;
       margin-top: 3px;
     }
 
-    /* Clients Download Section */
+    .plan-card.flagship .plan-check {
+      color: var(--gold);
+    }
+
+    .pricing-assurance {
+      margin-top: 32px;
+      padding: 18px 24px;
+      border-radius: var(--r-sm);
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-size: 13px;
+      color: var(--ink-2);
+    }
+
+    .assurance-items {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .assurance-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 500;
+    }
+
+    .assurance-item svg {
+      width: 15px;
+      height: 15px;
+      color: var(--crimson);
+    }
+
+    /* ==================== CLIENT DOWNLOADS (3x2 WIDE TILES) ==================== */
+    .clients-head-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 44px;
+    }
+
+    .webvpn-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background-color: var(--navy-900);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 500;
+      white-space: nowrap;
+      border: 1px solid rgba(200, 162, 90, 0.35);
+      transition: all 200ms ease;
+    }
+
+    .webvpn-chip:hover {
+      background-color: var(--navy-800);
+      border-color: var(--gold);
+    }
+
+    .webvpn-chip-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--gold);
+    }
+
     .clients-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 16px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .client-card {
+    .client-tile {
+      position: relative;
       display: flex;
-      flex-direction: column;
       align-items: center;
-      text-align: center;
-      background-color: var(--color-bg-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 24px 16px;
-      box-shadow: var(--shadow-sm);
-      cursor: pointer;
-      transition: transform 200ms var(--ease), box-shadow 200ms var(--ease), border-color 200ms var(--ease);
+      gap: 18px;
+      text-align: left;
+      padding: 24px 24px;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      transition: all 240ms var(--ease-out);
+      overflow: hidden;
     }
 
-    .client-card:hover {
-      transform: translateY(-2px);
-      border-color: var(--color-primary);
-      box-shadow: var(--shadow-md);
+    .client-tile::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--navy-900);
+      transform: scaleY(0);
+      transform-origin: center;
+      transition: transform 240ms var(--ease-out);
     }
 
-    .client-icon {
-      width: 32px;
-      height: 32px;
-      color: var(--color-navy);
+    .client-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--navy-800);
+      box-shadow: 0 14px 34px rgba(9, 24, 48, 0.08);
+    }
+
+    .client-tile:hover::before {
+      transform: scaleY(1);
+    }
+
+    .client-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--r-sm);
+      background-color: var(--canvas);
+      border: 1px solid var(--rule);
+      color: var(--navy-900);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 240ms var(--ease-out);
+    }
+
+    .client-tile:hover .client-icon-box {
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: var(--gold);
+    }
+
+    .client-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .client-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
 
     .client-name {
-      font-size: 15px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--navy-900);
+    }
+
+    .client-arch {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--ink-4);
+      padding: 2px 6px;
+      background-color: var(--canvas);
+      border-radius: 3px;
+    }
+
+    .client-sub {
+      font-size: 12.5px;
+      color: var(--ink-3);
+      margin-top: 3px;
+    }
+
+    .client-action {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
       font-weight: 600;
-      color: var(--color-text-main);
-      margin-top: 12px;
+      color: var(--crimson);
+      margin-top: 10px;
+      transition: gap 200ms var(--ease-out);
     }
 
-    .client-meta {
-      font-size: 12px;
-      color: var(--color-text-muted);
-      margin-top: 4px;
+    .client-tile:hover .client-action {
+      gap: 8px;
     }
 
-    .client-cta {
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--color-primary);
-      margin-top: 14px;
+    /* ==================== FAQ TWO-COLUMN EDITORIAL ==================== */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 0.72fr 1.28fr;
+      gap: 64px;
+      align-items: start;
     }
 
-    /* FAQ Accordion */
+    .faq-side {
+      position: sticky;
+      top: 100px;
+    }
+
+    .faq-side-note {
+      font-size: 14.5px;
+      color: var(--ink-3);
+      line-height: 1.8;
+      margin-top: 16px;
+    }
+
+    .faq-side-cta {
+      margin-top: 28px;
+    }
+
     .faq-list {
-      max-width: 840px;
-      margin: 0 auto;
-      border-top: 1px solid var(--color-border);
+      border-top: 2px solid var(--navy-900);
     }
 
     .faq-item {
-      border-bottom: 1px solid var(--color-border);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .faq-trigger {
+    .faq-btn {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      padding: 20px 16px;
+      gap: 18px;
+      padding: 22px 10px;
       text-align: left;
-      background-color: var(--color-bg-surface);
-      transition: background-color 150ms var(--ease);
+      transition: background-color 180ms ease;
     }
 
-    .faq-trigger:hover {
-      background-color: #FAFBFC;
+    .faq-btn:hover {
+      background-color: rgba(244, 246, 250, 0.7);
     }
 
-    .faq-q-wrap {
+    .faq-left {
       display: flex;
-      align-items: center;
-      gap: 12px;
+      align-items: baseline;
+      gap: 16px;
     }
 
-    .faq-q-badge {
-      width: 22px;
-      height: 22px;
-      border-radius: var(--radius-sm);
-      background-color: var(--color-primary-soft);
-      color: var(--color-primary);
+    .faq-num {
       font-family: var(--font-mono);
       font-size: 12px;
       font-weight: 700;
-      display: inline-flex;
+      color: var(--crimson);
+      flex-shrink: 0;
+    }
+
+    .faq-q {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--navy-900);
+      line-height: 1.5;
+    }
+
+    .faq-plus {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1px solid var(--rule-strong);
+      color: var(--ink-2);
+      display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      transition: transform 260ms var(--ease-out), background-color 220ms ease, border-color 220ms ease, color 220ms ease;
     }
 
-    .faq-q-text {
-      font-size: 16px;
-      font-weight: 600;
-      color: var(--color-text-main);
-      line-height: 1.45;
+    .faq-item.open .faq-plus {
+      transform: rotate(45deg);
+      background-color: var(--navy-900);
+      border-color: var(--navy-900);
+      color: #FFFFFF;
     }
 
-    .faq-chevron {
-      width: 18px;
-      height: 18px;
-      color: var(--color-text-muted);
-      flex-shrink: 0;
-      transition: transform 250ms var(--ease);
-    }
-
-    .faq-item.open .faq-chevron {
-      transform: rotate(180deg);
-      color: var(--color-primary);
-    }
-
-    .faq-panel {
+    .faq-collapse {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 250ms var(--ease);
-      background-color: #F8FAFC;
+      transition: grid-template-rows 300ms var(--ease-out);
     }
 
-    .faq-item.open .faq-panel {
+    .faq-item.open .faq-collapse {
       grid-template-rows: 1fr;
     }
 
-    .faq-panel-inner {
+    .faq-collapse-inner {
       overflow: hidden;
     }
 
-    .faq-answer {
-      padding: 16px 20px 20px 50px;
+    .faq-a {
+      padding: 0 16px 22px 46px;
       font-size: 14.5px;
-      line-height: 1.75;
-      color: var(--color-text-secondary);
-      border-top: 1px dashed #E2E8F0;
+      line-height: 1.85;
+      color: var(--ink-2);
     }
 
-    /* Tutorial View */
-    .tutorial-header {
-      background-color: var(--color-navy);
-      background-image:
-        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 40px 40px;
+    /* ==================== TUTORIAL VIEW (DOC PORTAL) ==================== */
+    .doc-hero {
+      position: relative;
+      background:
+        radial-gradient(ellipse 65% 80% at 88% 20%, rgba(28, 63, 118, 0.52) 0%, transparent 60%),
+        linear-gradient(165deg, var(--navy-980) 0%, var(--navy-900) 100%);
       color: #FFFFFF;
-      padding: 56px 0;
+      padding: 64px 0 58px;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(200, 162, 90, 0.28);
+    }
+
+    .doc-hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 56px 56px;
+      pointer-events: none;
+    }
+
+    .doc-hero-inner {
+      position: relative;
+      z-index: 2;
     }
 
     .breadcrumb {
       display: flex;
       align-items: center;
-      gap: 8px;
-      font-size: 13px;
-      color: #94A3B8;
-      margin-bottom: 18px;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--ink-4);
+      margin-bottom: 20px;
     }
 
     .breadcrumb a {
       color: #CBD5E1;
-      transition: color 150ms var(--ease);
+      transition: color 150ms ease;
     }
 
     .breadcrumb a:hover {
-      color: #FFFFFF;
+      color: var(--gold);
     }
 
-    .tutorial-badge {
+    .doc-meta-chip {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 4px 12px;
-      border-radius: var(--radius-sm);
-      background-color: rgba(184, 29, 36, 0.22);
-      border: 1px solid rgba(248, 113, 113, 0.35);
+      gap: 10px;
+      padding: 5px 14px;
+      border-radius: var(--r-xs);
+      background-color: rgba(194, 30, 38, 0.2);
+      border: 1px solid rgba(248, 113, 113, 0.34);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
       color: #FECACA;
-      font-size: 12.5px;
-      font-weight: 500;
+      letter-spacing: 0.05em;
     }
 
-    .tutorial-title {
+    .doc-title {
       font-family: var(--font-serif);
-      font-size: 32px;
+      font-size: clamp(28px, 3.8vw, 42px);
       font-weight: 700;
-      line-height: 1.3;
+      line-height: 1.26;
+      letter-spacing: 0.025em;
       color: #FFFFFF;
-      margin-top: 16px;
+      margin-top: 18px;
     }
 
-    .tutorial-subtitle {
-      font-size: 15px;
-      color: #CBD5E1;
-      line-height: 1.75;
-      margin-top: 12px;
+    .doc-lead {
+      font-size: 15.5px;
+      line-height: 1.82;
+      color: rgba(203, 213, 225, 0.92);
+      margin-top: 14px;
       max-width: 760px;
     }
 
-    .tutorial-body {
-      background-color: var(--color-bg-page);
-      padding: 64px 0 80px;
+    .doc-facts {
+      margin-top: 32px;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+      gap: 44px;
     }
 
-    .timeline {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .timeline-step {
-      display: flex;
-      gap: 24px;
-      scroll-margin-top: 90px;
-    }
-
-    .timeline-axis {
-      width: 48px;
-      flex-shrink: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-
-    .step-number {
-      width: 40px;
-      height: 40px;
-      border-radius: var(--radius-sm);
-      background-color: var(--color-navy);
-      color: #FFFFFF;
+    .doc-fact-label {
       font-family: var(--font-mono);
-      font-size: 15px;
+      font-size: 10.5px;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    .doc-fact-val {
+      font-size: 14px;
+      font-weight: 600;
+      color: #FFFFFF;
+      margin-top: 4px;
+    }
+
+    .doc-body {
+      background-color: var(--canvas);
+      padding: 68px 0 96px;
+    }
+
+    .doc-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    /* Sticky Sidebar TOC */
+    .doc-toc {
+      position: sticky;
+      top: 98px;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 24px 20px;
+      box-shadow: 0 6px 20px rgba(9, 24, 48, 0.04);
+    }
+
+    .toc-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
       font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--ink-4);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
       display: flex;
       align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
+      justify-content: space-between;
     }
 
-    .timeline-step:first-child .step-number {
-      background-color: var(--color-primary);
+    .toc-progress-track {
+      height: 3px;
+      background-color: var(--canvas-alt);
+      border-radius: 99px;
+      margin: 14px 0 18px;
+      overflow: hidden;
     }
 
-    .step-line {
-      width: 2px;
-      flex: 1;
-      background-image: linear-gradient(to bottom, #CBD5E1 60%, transparent 40%);
-      background-size: 2px 10px;
-      margin: 8px 0;
+    .toc-progress-fill {
+      height: 100%;
+      width: 20%;
+      background: linear-gradient(90deg, var(--navy-900), var(--crimson));
+      border-radius: 99px;
+      transition: width 280ms var(--ease-out);
     }
 
-    .timeline-step:last-child .step-line {
-      display: none;
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .toc-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 10px;
+      border-radius: var(--r-xs);
+      text-align: left;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-3);
+      border-left: 2px solid transparent;
+      transition: all 180ms ease;
+    }
+
+    .toc-btn:hover {
+      background-color: var(--canvas);
+      color: var(--navy-900);
+    }
+
+    .toc-btn.active {
+      background-color: var(--canvas);
+      color: var(--navy-900);
+      font-weight: 600;
+      border-left-color: var(--crimson);
+    }
+
+    .toc-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-4);
+    }
+
+    .toc-btn.active .toc-num {
+      color: var(--crimson);
+    }
+
+    .toc-back {
+      margin-top: 20px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+    }
+
+    /* Step Cards */
+    .steps-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
     }
 
     .step-card {
-      flex: 1;
-      background-color: var(--color-bg-surface);
-      border: 1px solid var(--color-border);
-      border-radius: var(--radius-md);
-      padding: 28px 32px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .timeline-step:last-child .step-card {
-      margin-bottom: 0;
-    }
-
-    .step-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .step-tag {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--color-primary);
-      background-color: var(--color-primary-soft);
-      padding: 2px 8px;
-      border-radius: var(--radius-sm);
-    }
-
-    .step-title {
-      font-size: 18px;
-      font-weight: 600;
-      color: var(--color-text-main);
-    }
-
-    .step-action {
-      margin-top: 16px;
-      padding: 12px 16px;
-      background-color: #F8FAFC;
-      border-left: 3px solid var(--color-navy);
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-      font-size: 14.5px;
-      color: var(--color-text-main);
-      line-height: 1.7;
-    }
-
-    .step-points {
-      margin-top: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .step-points li {
       position: relative;
-      padding-left: 16px;
-      font-size: 14.5px;
-      color: var(--color-text-secondary);
-      line-height: 1.75;
+      background-color: var(--paper);
+      border: 1px solid var(--rule);
+      border-radius: var(--r-md);
+      padding: 36px 38px;
+      scroll-margin-top: 96px;
+      box-shadow: 0 4px 16px rgba(9, 24, 48, 0.03);
+      transition: border-color 260ms ease, box-shadow 260ms ease;
+      overflow: hidden;
     }
 
-    .step-points li::before {
+    .step-card::before {
       content: "";
       position: absolute;
       left: 0;
-      top: 10px;
-      width: 5px;
-      height: 5px;
-      background-color: var(--color-navy);
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--navy-900);
     }
 
-    .code-inline {
+    .step-card.is-step-4::before {
+      background: linear-gradient(180deg, var(--gold), var(--crimson));
+    }
+
+    .step-card.highlight-pulse {
+      border-color: var(--crimson);
+      box-shadow: 0 0 0 4px rgba(194, 30, 38, 0.14), 0 18px 44px rgba(9, 24, 48, 0.1);
+      animation: card-focus 1.6s var(--ease-out);
+    }
+
+    @keyframes card-focus {
+      0% { box-shadow: 0 0 0 0 rgba(194, 30, 38, 0.36), 0 18px 44px rgba(9, 24, 48, 0.12); }
+      60% { box-shadow: 0 0 0 8px rgba(194, 30, 38, 0.08), 0 18px 44px rgba(9, 24, 48, 0.1); }
+      100% { box-shadow: 0 0 0 0 rgba(194, 30, 38, 0), 0 4px 16px rgba(9, 24, 48, 0.03); }
+    }
+
+    .step-watermark {
+      position: absolute;
+      right: 28px;
+      top: 14px;
       font-family: var(--font-mono);
-      font-size: 13px;
-      background-color: #E2E8F0;
-      color: var(--color-navy);
-      padding: 2px 6px;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1;
+      color: rgba(15, 23, 42, 0.04);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .step-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--crimson);
+      background-color: var(--crimson-soft);
+      padding: 4px 10px;
+      border-radius: var(--r-xs);
+    }
+
+    .step-heading {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--navy-900);
+      margin-top: 14px;
+    }
+
+    .step-address-bar {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background-color: var(--navy-950);
+      border-radius: var(--r-xs);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #E2E8F0;
+      overflow-x: auto;
+    }
+
+    .addr-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--ok-bright);
+      flex-shrink: 0;
+    }
+
+    .addr-prefix {
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .step-points {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .step-points li {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--ink-2);
+    }
+
+    .step-bullet {
+      width: 16px;
+      height: 16px;
+      color: var(--navy-800);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+
+    .code-tag {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background-color: var(--canvas-alt);
+      border: 1px solid var(--rule);
+      color: var(--navy-900);
+      padding: 1px 6px;
       border-radius: 3px;
       word-break: break-all;
     }
 
-    .notice-box {
-      margin-top: 36px;
-      background-color: var(--color-primary-soft);
-      border: 1px solid #FECACA;
-      border-left: 4px solid var(--color-primary);
-      border-radius: var(--radius-md);
-      padding: 20px 24px;
+    /* Reference Table inside Step 4 */
+    .ref-table-wrap {
+      margin-top: 20px;
+      border: 1px solid var(--rule);
+      border-radius: var(--r-sm);
+      overflow-x: auto;
     }
 
-    .notice-title {
+    .ref-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 480px;
+    }
+
+    .ref-table th {
+      background-color: var(--canvas);
+      color: var(--navy-900);
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ref-table td {
+      padding: 11px 14px;
+      color: var(--ink-2);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .ref-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .step-tip {
+      margin-top: 18px;
+      padding: 13px 16px;
+      background-color: var(--canvas);
+      border-left: 3px solid var(--gold);
+      border-radius: 0 var(--r-xs) var(--r-xs) 0;
+      font-size: 13.5px;
+      line-height: 1.72;
+      color: var(--ink-2);
+    }
+
+    .step-tip strong {
+      color: var(--navy-900);
+    }
+
+    .doc-compliance {
+      margin-top: 28px;
+      padding: 24px 28px;
+      background-color: #FFF7F7;
+      border: 1px solid #FAD1D3;
+      border-left: 4px solid var(--crimson);
+      border-radius: var(--r-md);
+    }
+
+    .doc-compliance-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 15px;
       font-weight: 700;
-      color: var(--color-primary);
-      margin-bottom: 6px;
+      color: var(--crimson);
+      margin-bottom: 8px;
     }
 
-    .notice-text {
+    .doc-compliance p {
       font-size: 14px;
-      color: #4B5563;
-      line-height: 1.75;
+      color: var(--ink-2);
+      line-height: 1.8;
     }
 
-    .tutorial-footer-action {
-      margin-top: 36px;
-      text-align: center;
-    }
-
-    /* Footer */
+    /* ==================== GRAND FOOTER ==================== */
     .footer {
-      background-color: var(--color-navy);
-      color: #CBD5E1;
-      padding: 64px 0 32px;
+      position: relative;
+      background-color: var(--navy-980);
+      color: rgba(203, 213, 225, 0.85);
+      padding: 80px 0 36px;
+      overflow: hidden;
+    }
+
+    .footer::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--crimson) 0%, var(--gold) 50%, var(--navy-700) 100%);
     }
 
     .footer-grid {
       display: grid;
-      grid-template-columns: 2fr 1fr 1fr;
-      gap: 48px;
-    }
-
-    .footer-brand .brand-title {
-      color: #FFFFFF;
-    }
-
-    .footer-brand .brand-sub {
-      color: #94A3B8;
-    }
-
-    .footer-brand .brand-icon {
-      color: #FFFFFF;
+      grid-template-columns: 2fr 1fr 1fr 1.25fr;
+      gap: 44px;
     }
 
     .footer-desc {
       font-size: 13.5px;
-      color: #94A3B8;
-      line-height: 1.75;
-      margin-top: 16px;
+      color: var(--ink-4);
+      line-height: 1.85;
+      margin-top: 18px;
       max-width: 340px;
     }
 
-    .footer-heading {
-      font-size: 14px;
+    .footer-col-title {
+      font-size: 13px;
       font-weight: 600;
       color: #FFFFFF;
-      margin-bottom: 16px;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.08em;
+      margin-bottom: 18px;
     }
 
-    .footer-links {
+    .footer-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 11px;
     }
 
-    .footer-links a {
+    .footer-list a {
       font-size: 13.5px;
-      color: #CBD5E1;
-      transition: color 150ms var(--ease);
+      color: var(--ink-4);
+      display: inline-block;
+      transition: color 160ms ease, transform 160ms ease;
     }
 
-    .footer-links a:hover {
+    .footer-list a:hover {
       color: #FFFFFF;
+      transform: translateX(3px);
+    }
+
+    .footer-note-box {
+      padding: 16px 18px;
+      background-color: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: var(--r-sm);
+      font-size: 12.5px;
+      color: var(--ink-4);
+      line-height: 1.75;
     }
 
     .footer-bottom {
-      margin-top: 40px;
+      margin-top: 52px;
       padding-top: 24px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
       font-size: 12px;
-      color: #94A3B8;
+      color: rgba(148, 163, 184, 0.78);
     }
 
-    /* Scroll Reveal */
+    /* ==================== SCROLL REVEAL ==================== */
     .reveal {
       opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 400ms ease-out, transform 400ms ease-out;
+      transform: translateY(22px);
+      transition: opacity 600ms var(--ease-out), transform 600ms var(--ease-out);
     }
 
-    .reveal.visible {
+    .reveal.in {
       opacity: 1;
       transform: translateY(0);
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
+      html { scroll-behavior: auto; }
+      .badge-pulse::after { animation: none; }
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .step-card.highlight-pulse { animation: none; }
+    }
+
+    /* ==================== RESPONSIVE: <= 1120px ==================== */
+    @media (max-width: 1120px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 36px;
       }
-      .status-dot {
-        animation: none;
+
+      .hud-panel {
+        max-width: 520px;
       }
-      .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
+
+      .coverage-grid,
+      .faq-layout,
+      .doc-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .faq-side,
+      .doc-toc {
+        position: static;
+      }
+
+      .deploy-strip {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .clients-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
       }
     }
 
-    /* Tablet <= 1024px */
-    @media (max-width: 1024px) {
-      .features-grid {
-        grid-template-columns: repeat(2, 1fr);
+    /* ==================== RESPONSIVE: <= 900px ==================== */
+    @media (max-width: 900px) {
+      .bento-span-7,
+      .bento-span-5,
+      .bento-span-4 {
+        grid-column: span 12;
+      }
+
+      .bento-split {
+        grid-template-columns: 1fr;
       }
 
       .pricing-grid {
@@ -1129,132 +2235,157 @@
         margin: 0 auto;
       }
 
-      .pricing-card.featured {
+      .plan-card.flagship {
         order: -1;
+        transform: none;
       }
 
-      .clients-grid {
-        grid-template-columns: repeat(3, 1fr);
+      .plan-card.flagship:hover {
+        transform: translateY(-4px);
+      }
+
+      .band-head,
+      .clients-head-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+      }
+
+      .spec-row {
+        grid-template-columns: 56px 1fr;
+      }
+
+      .spec-tag {
+        grid-column: 2;
+        justify-self: start;
       }
     }
 
-    /* Mobile <= 768px */
+    /* ==================== RESPONSIVE: <= 768px ==================== */
     @media (max-width: 768px) {
-      .container, .container-narrow {
-        padding: 0 16px;
+      .wrap, .wrap-doc {
+        padding: 0 18px;
       }
 
-      .nav-links,
-      .nav-actions .btn-ghost {
+      .gov-ribbon-inner {
+        height: 28px;
+        font-size: 10.5px;
+      }
+
+      .ribbon-hide-sm {
         display: none;
       }
 
-      .hamburger {
+      .navbar-inner {
+        height: 62px;
+      }
+
+      .nav-links,
+      .nav-actions .btn-glass-dark {
+        display: none;
+      }
+
+      .menu-toggle {
         display: inline-flex;
       }
 
       .hero {
-        padding: 56px 0 48px;
+        padding: 64px 0 100px;
+      }
+
+      .hero-scrim {
+        background: linear-gradient(180deg, rgba(3, 8, 18, 0.72) 0%, rgba(3, 8, 18, 0.52) 60%, rgba(3, 8, 18, 0.85) 100%);
       }
 
       .hero-title {
-        font-size: 28px;
+        font-size: 32px;
       }
 
-      .hero-subtitle {
+      .hero-lead {
         font-size: 14.5px;
       }
 
       .hero-actions {
         flex-direction: column;
-        gap: 12px;
+        align-items: stretch;
       }
 
       .hero-actions .btn {
         width: 100%;
       }
 
-      .stats-wrapper {
-        padding: 24px 16px 0;
+      .hero-footnotes {
+        gap: 14px;
       }
 
-      .stats-card {
-        margin-top: 0;
+      .hud-panel {
+        display: none;
+      }
+
+      .stats-dock-band {
+        padding: 0 18px;
+      }
+
+      .stats-dock {
+        margin-top: -48px;
         grid-template-columns: repeat(2, 1fr);
       }
 
-      .stat-item {
-        padding: 20px 14px;
+      .stat-box {
+        padding: 22px 16px;
       }
 
-      .stat-item:nth-child(2) {
-        border-right: none;
+      .stat-box:nth-child(2)::after {
+        display: none;
       }
 
-      .stat-item:nth-child(1),
-      .stat-item:nth-child(2) {
-        border-bottom: 1px solid var(--color-border);
+      .stat-box:nth-child(1),
+      .stat-box:nth-child(2) {
+        border-bottom: 1px solid var(--rule);
       }
 
-      .stat-value {
-        font-size: 26px;
+      .stat-num {
+        font-size: 27px;
       }
 
-      .section {
-        padding: 56px 0;
+      .band {
+        padding: 72px 0;
       }
 
-      .section-title {
-        font-size: 22px;
+      .bento-card {
+        padding: 24px 20px;
       }
 
-      .features-grid {
+      .deploy-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .clients-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .flow-diagram {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .faq-a {
+        padding: 0 12px 20px 12px;
+      }
+
+      .doc-facts {
         grid-template-columns: 1fr;
         gap: 16px;
       }
 
-      .feature-card,
-      .pricing-card {
-        padding: 22px 20px;
-      }
-
-      .clients-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-      }
-
-      .faq-answer {
-        padding: 14px 16px 18px 16px;
-      }
-
-      .tutorial-header {
-        padding: 40px 0;
-      }
-
-      .tutorial-title {
-        font-size: 24px;
-      }
-
-      .tutorial-body {
-        padding: 40px 0 56px;
-      }
-
-      .timeline-step {
-        gap: 12px;
-      }
-
-      .timeline-axis {
-        width: 32px;
-      }
-
-      .step-number {
-        width: 28px;
-        height: 28px;
-        font-size: 12px;
-      }
-
       .step-card {
-        padding: 20px;
+        padding: 24px 20px;
+      }
+
+      .step-watermark {
+        font-size: 42px;
+        right: 16px;
+        top: 12px;
       }
 
       .footer-grid {
@@ -1270,457 +2401,787 @@
   </style>
 </head>
 <body>
-  <div class="top-bar" aria-hidden="true"></div>
+  <!-- Top Institutional Status Ribbon -->
+  <div class="gov-ribbon">
+    <div class="wrap gov-ribbon-inner">
+      <div class="ribbon-left">
+        <span class="ribbon-item">
+          <span class="ribbon-dot" aria-hidden="true"></span>
+          <span>核心学术通道运行平稳</span>
+        </span>
+        <span class="ribbon-sep ribbon-hide-sm" aria-hidden="true"></span>
+        <span class="ribbon-item ribbon-hide-sm mono">ARCH: EDU-SEC-2026</span>
+        <span class="ribbon-sep ribbon-hide-sm" aria-hidden="true"></span>
+        <span class="ribbon-item ribbon-hide-sm">严格落实零日志与数据最小化原则</span>
+      </div>
+      <div class="ribbon-right mono">
+        <span>xijinpingvpn.com</span>
+      </div>
+    </div>
+  </div>
 
-  <!-- Navbar -->
+  <!-- Main Sticky Navigation -->
   <header class="navbar" id="navbar">
-    <div class="container navbar-inner">
+    <div class="wrap navbar-inner">
       <a href="#home" class="brand" data-nav="home">
-        <svg class="brand-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M14 2.5L4.5 6.5V13.2C4.5 19.3 8.5 24.4 14 26C19.5 24.4 23.5 19.3 23.5 13.2V6.5L14 2.5Z"/>
-          <path d="M9.5 13.5H18.5"/>
-          <path d="M14 9V18"/>
-        </svg>
-        <span class="brand-text">
-          <span class="brand-title">习近平VPN</span>
-          <span class="brand-sub">XIJINPING VPN</span>
+        <span class="brand-seal" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.2L4.2 5.7V11.8C4.2 17.2 7.5 21.8 12 23.4C16.5 21.8 19.8 17.2 19.8 11.8V5.7L12 2.2Z"/>
+            <circle cx="12" cy="11.5" r="2.2"/>
+            <path d="M12 6.8V9.3M12 13.7V16.8M7.8 11.5H9.8M14.2 11.5H16.2"/>
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <span class="brand-name">习近平VPN</span>
+          <span class="brand-en">XIJINPING VPN</span>
         </span>
       </a>
 
       <nav class="nav-links" aria-label="主导航">
-        <a href="#features" class="nav-link" data-section="features">核心优势</a>
-        <a href="#pricing" class="nav-link" data-section="pricing">方案与定价</a>
-        <a href="#clients" class="nav-link" data-section="clients">节点与终端</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">核心机制</a>
+        <a href="#coverage" class="nav-link" data-section="coverage">覆盖场景</a>
+        <a href="#pricing" class="nav-link" data-section="pricing">服务方案</a>
+        <a href="#clients" class="nav-link" data-section="clients">终端矩阵</a>
         <a href="#faq" class="nav-link" data-section="faq">常见问题</a>
       </nav>
 
       <div class="nav-actions">
-        <a href="#faq" class="btn btn-sm btn-ghost" data-section="faq" id="nav-guide-btn">服务指南</a>
-        <button type="button" class="btn btn-sm btn-primary" id="nav-primary-btn" data-action="to-tutorial">立即接入</button>
-        <button type="button" class="hamburger" id="hamburger-btn" aria-label="展开导航菜单" aria-expanded="false">
+        <a href="#faq" class="btn btn-sm btn-glass-dark" data-section="faq">合规指引</a>
+        <button type="button" class="btn btn-sm btn-crimson" id="nav-cta" data-action="to-tutorial">立即接入</button>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-label="切换导航菜单" aria-expanded="false">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="7" x2="21" y2="7"/>
             <line x1="3" y1="12" x2="21" y2="12"/>
-            <line x1="3" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="17" x2="21" y2="17"/>
           </svg>
         </button>
       </div>
     </div>
 
-    <div class="mobile-menu" id="mobile-menu">
-      <div class="mobile-menu-list">
-        <a href="#features" class="mobile-menu-link" data-section="features">核心优势</a>
-        <a href="#pricing" class="mobile-menu-link" data-section="pricing">方案与定价</a>
-        <a href="#clients" class="mobile-menu-link" data-section="clients">节点与终端</a>
-        <a href="#faq" class="mobile-menu-link" data-section="faq">常见问题</a>
-        <a href="#tutorial" class="mobile-menu-link" data-action="to-tutorial">标准化接入教程</a>
-      </div>
+    <div class="mobile-drawer" id="mobile-drawer">
+      <a href="#architecture" class="mobile-drawer-link" data-section="architecture">核心机制<span>→</span></a>
+      <a href="#coverage" class="mobile-drawer-link" data-section="coverage">覆盖场景<span>→</span></a>
+      <a href="#pricing" class="mobile-drawer-link" data-section="pricing">服务方案<span>→</span></a>
+      <a href="#clients" class="mobile-drawer-link" data-section="clients">终端矩阵<span>→</span></a>
+      <a href="#faq" class="mobile-drawer-link" data-section="faq">常见问题<span>→</span></a>
+      <a href="#tutorial" class="mobile-drawer-link" data-action="to-tutorial">标准化接入教程<span>→</span></a>
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: HOME ==================== -->
+  <!-- ==================== VIEW 1: OFFICIAL HOME ==================== -->
   <main id="view-home">
-    <!-- Hero -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="status-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>全网节点运行平稳 · 严格落实网络安全等级保护制度</span>
-        </div>
-        <h1 class="hero-title">畅通内外双循环，筑牢数字安全防线</h1>
-        <p class="hero-subtitle">
-          习近平VPN 致力于为广大师生、科研工作者及新时代建设者提供高可用、低延迟、全链路加密的虚拟专用网络服务。立足学术文献检索，服务高质量发展，让每一次连接都行稳致远。
-        </p>
-        <div class="hero-actions">
-          <button type="button" class="btn btn-lg btn-primary" data-action="to-tutorial">
-            <span>立即订阅</span>
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"/>
-              <polyline points="12 5 19 12 12 19"/>
-            </svg>
-          </button>
-          <a href="#pricing" class="btn btn-lg btn-outline-white" data-section="pricing">查看接入方案</a>
+    <!-- Hero with 3D Interactive Canvas Globe -->
+    <section class="hero" id="hero">
+      <div class="hero-mesh" aria-hidden="true"></div>
+      <div class="hero-crosshair-left" aria-hidden="true"></div>
+      <div class="hero-crosshair-right" aria-hidden="true"></div>
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="wrap">
+        <div class="hero-layout">
+          <div>
+            <div class="hero-badge">
+              <span class="badge-pulse" aria-hidden="true"></span>
+              <span>全网学术节点平稳运行</span>
+              <span class="hero-badge-tag">等保标准架构</span>
+            </div>
+
+            <h1 class="hero-title">
+              统筹发展与安全，<br/>
+              <span class="hero-title-accent">筑牢新时代数字通道</span>
+            </h1>
+
+            <p class="hero-lead">
+              习近平VPN 立足高校教学科研与数字化治理现实需求，依托统一身份认证体系与全链路加密隧道技术，为广大师生、科研团队及新时代建设者提供稳定、清朗、低延迟的校外内网互联服务，让每一次学术连接都行稳致远。
+            </p>
+
+            <div class="hero-actions">
+              <button type="button" class="btn btn-lg btn-crimson" data-action="to-tutorial">
+                <span>立即订阅</span>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                  <polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+              <a href="#pricing" class="btn btn-lg btn-glass-dark" data-section="pricing">查阅阶梯方案</a>
+            </div>
+
+            <div class="hero-footnotes">
+              <span class="hero-fn-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+                <span>教育网骨干合规接入</span>
+              </span>
+              <span class="hero-fn-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                <span>本站零账号密码收集</span>
+              </span>
+              <span class="hero-fn-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                <span>全平台终端协同支持</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Floating Telemetry HUD -->
+          <aside class="hud-panel" aria-label="链路运行态势示意">
+            <div class="hud-head">
+              <span class="hud-title">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+                <span>通道运行态势</span>
+              </span>
+              <span class="hud-status">● ONLINE</span>
+            </div>
+            <div class="hud-rows">
+              <div class="hud-row">
+                <span class="hud-node"><span class="hud-node-dot crimson"></span>京沪教育骨干枢纽</span>
+                <span class="hud-latency" data-jitter="11">11 ms</span>
+              </div>
+              <div class="hud-row">
+                <span class="hud-node"><span class="hud-node-dot"></span>华东文献加速集群</span>
+                <span class="hud-latency" data-jitter="16">16 ms</span>
+              </div>
+              <div class="hud-row">
+                <span class="hud-node"><span class="hud-node-dot"></span>华南科研算力专线</span>
+                <span class="hud-latency" data-jitter="23">23 ms</span>
+              </div>
+              <div class="hud-row">
+                <span class="hud-node"><span class="hud-node-dot"></span>WebVPN 免客户端网关</span>
+                <span class="hud-latency" data-jitter="19">19 ms</span>
+              </div>
+            </div>
+            <div class="hud-foot">
+              <span>ENC: TLS 1.3 / AES-256</span>
+              <span>LOG: ZERO</span>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
 
-    <!-- Stats Bar -->
-    <div class="stats-wrapper">
-      <div class="stats-card reveal">
-        <div class="stat-item">
-          <div class="stat-value">99.99%</div>
-          <div class="stat-label">全年无间断稳定运行保障</div>
+    <!-- Floating Glassmorphism Stats Dock -->
+    <div class="stats-dock-band">
+      <div class="stats-dock reveal">
+        <div class="stat-box">
+          <div class="stat-code">IDX · 01</div>
+          <div class="stat-num"><span data-count="99.99" data-decimals="2">99.99</span><span class="stat-unit">%</span></div>
+          <div class="stat-desc">全年持续可用保障目标</div>
+          <div class="stat-sub">多活冗余与自动故障倒换</div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">0 日志</div>
-          <div class="stat-label">坚持隐私保护底线思维</div>
+        <div class="stat-box">
+          <div class="stat-code">IDX · 02</div>
+          <div class="stat-num"><span data-count="256" data-decimals="0">256</span><span class="stat-unit">位</span></div>
+          <div class="stat-desc">端到端加密传输强度</div>
+          <div class="stat-sub">适配主流校园 SSL VPN 隧道</div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">256 位</div>
-          <div class="stat-label">自主可控高强度加密协议</div>
+        <div class="stat-box">
+          <div class="stat-code">IDX · 03</div>
+          <div class="stat-num"><span data-count="0" data-decimals="0">0</span><span class="stat-unit">日志</span></div>
+          <div class="stat-desc">坚持隐私保护底线思维</div>
+          <div class="stat-sub">不留存浏览明细与个人凭证</div>
         </div>
-        <div class="stat-item">
-          <div class="stat-value">24/7</div>
-          <div class="stat-label">全天候自动化运维响应</div>
+        <div class="stat-box">
+          <div class="stat-code">IDX · 04</div>
+          <div class="stat-num"><span data-count="6" data-decimals="0">6</span><span class="stat-unit">大端</span></div>
+          <div class="stat-desc">桌面与移动全生态覆盖</div>
+          <div class="stat-sub">含浏览器免安装 WebVPN 方案</div>
         </div>
       </div>
     </div>
 
-    <!-- Features Section -->
-    <section class="section section-gray" id="features">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-accent"></div>
-          <h2 class="section-title">六大核心机制，赋能高质量网络访问</h2>
-          <p class="section-subtitle">坚持问题导向与系统观念，全面解决校外访问学术资源难、跨境文献检索慢、公共网络传输不安全等痛点。</p>
+    <!-- Bento Architecture Section -->
+    <section class="band band-canvas" id="architecture">
+      <div class="wrap">
+        <div class="band-head reveal">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span><span>CORE MECHANISMS</span></div>
+            <h2 class="band-title">六大核心机制，<br/>夯实高质量学术网络底座</h2>
+          </div>
+          <p class="band-lead">坚持系统观念与问题导向，聚焦校外访问内网慢、文献检索门槛高、公共 Wi-Fi 传输易窃听等关键环节，构建可信赖的数字化服务体系。</p>
         </div>
 
-        <div class="features-grid">
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                <path d="M9 12l2 2 4-4"/>
-              </svg>
+        <div class="bento">
+          <!-- Featured Dark Card (7 col) -->
+          <article class="bento-card dark bento-span-7 reveal" data-spotlight>
+            <div class="bento-split">
+              <div>
+                <div class="bento-meta">
+                  <div class="bento-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                      <polyline points="9 12 11 14 15 10"/>
+                    </svg>
+                  </div>
+                  <span class="bento-code">MECH · 01</span>
+                </div>
+                <h3 class="bento-title">统筹发展与安全</h3>
+                <p class="bento-desc">严格遵循等保合规框架与高强度非对称加密规范，在公网复杂环境下建立封闭可靠的虚拟专用隧道，确保每一份学术资料、科研数据与教务请求防窃听、防篡改。</p>
+              </div>
+              <div class="bento-graphic" aria-hidden="true">
+                <svg viewBox="0 0 220 150" width="100%" height="140" fill="none">
+                  <rect x="8" y="8" width="204" height="134" rx="6" stroke="rgba(200,162,90,0.22)" stroke-dasharray="4 4"/>
+                  <path d="M36 75H184" stroke="rgba(96,165,250,0.35)" stroke-width="1.5"/>
+                  <path d="M36 75C72 32, 148 32, 184 75" stroke="rgba(200,162,90,0.45)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <path d="M36 75C72 118, 148 118, 184 75" stroke="rgba(200,162,90,0.28)" stroke-width="1.2" stroke-dasharray="3 3"/>
+                  <rect x="20" y="59" width="32" height="32" rx="6" fill="#102544" stroke="#60A5FA" stroke-width="1.4"/>
+                  <circle cx="36" cy="75" r="4" fill="#60A5FA"/>
+                  <rect x="88" y="51" width="44" height="48" rx="8" fill="#172A45" stroke="#C8A25A" stroke-width="1.6"/>
+                  <path d="M110 62L100 66V74C100 80.5 104.2 85.8 110 87.5C115.8 85.8 120 80.5 120 74V66L110 62Z" stroke="#C8A25A" stroke-width="1.5"/>
+                  <polyline points="106.5 74.5 109 77 114 72" stroke="#22C55E" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  <rect x="168" y="59" width="32" height="32" rx="6" fill="#102544" stroke="#DC2B34" stroke-width="1.4"/>
+                  <circle cx="184" cy="75" r="4" fill="#DC2B34"/>
+                  <text x="36" y="109" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="monospace">USER</text>
+                  <text x="110" y="114" text-anchor="middle" fill="#C8A25A" font-size="9" font-family="monospace">TLS TUNNEL</text>
+                  <text x="184" y="109" text-anchor="middle" fill="#94A3B8" font-size="9" font-family="monospace">EDU LAN</text>
+                </svg>
+              </div>
             </div>
-            <h3 class="feature-title">统筹发展与安全</h3>
-            <p class="feature-desc">采用军工级非对称加密算法与隧道封装技术，确保每一份学术资料与业务数据在公网传输中防窃听、防篡改。</p>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-              </svg>
+          <!-- Card 2 (5 col) -->
+          <article class="bento-card bento-span-5 reveal" data-spotlight>
+            <div class="bento-meta">
+              <div class="bento-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                </svg>
+              </div>
+              <span class="bento-code">MECH · 02</span>
             </div>
-            <h3 class="feature-title">畅通国际国内双循环</h3>
-            <p class="feature-desc">智能分流引擎精准识别学术内网与常规流量，校内资源高速直达，日常浏览不绕路，实现带宽利用率最大化。</p>
+            <h3 class="bento-title">畅通内外双循环</h3>
+            <p class="bento-desc">智能分流引擎精准区分校内学术资源与日常公网流量，数据库走专线直达，常规网页本地就近访问，不抢带宽、不绕弯路。</p>
+            <div class="flow-diagram" aria-hidden="true">
+              <span class="flow-pill">校外终端</span>
+              <span class="flow-arrow"></span>
+              <span class="flow-pill active">智能分流</span>
+              <span class="flow-arrow"></span>
+              <span class="flow-pill">学术内网</span>
+            </div>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/>
-                <line x1="2" y1="12" x2="22" y2="12"/>
-                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
-              </svg>
+          <!-- Row 2: Three equal 4-col cards -->
+          <article class="bento-card bento-span-4 reveal" data-spotlight>
+            <div class="bento-meta">
+              <div class="bento-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="2" y1="12" x2="22" y2="12"/>
+                  <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                </svg>
+              </div>
+              <span class="bento-code">MECH · 03</span>
             </div>
-            <h3 class="feature-title">多节点战略布局</h3>
-            <p class="feature-desc">全面覆盖主流科研数据库与高校内网核心枢纽，毫秒级动态路由切换，告别卡顿与断流，保障文献下载一气呵成。</p>
+            <h3 class="bento-title">多节点战略布局</h3>
+            <p class="bento-desc">广泛适配国内高校图书馆及已授权中外文科研数据库集群，毫秒级路由切换保障连续检索与大文件下载平稳顺畅。</p>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                <line x1="8" y1="21" x2="16" y2="21"/>
-                <line x1="12" y1="17" x2="12" y2="21"/>
-              </svg>
+          <article class="bento-card bento-span-4 reveal" data-spotlight>
+            <div class="bento-meta">
+              <div class="bento-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="3" width="20" height="14" rx="2"/>
+                  <line x1="8" y1="21" x2="16" y2="21"/>
+                  <line x1="12" y1="17" x2="12" y2="21"/>
+                </svg>
+              </div>
+              <span class="bento-code">MECH · 04</span>
             </div>
-            <h3 class="feature-title">全平台协同联动</h3>
-            <p class="feature-desc">原生支持 Windows、macOS、Linux、iOS 及 Android 全终端生态，一套接入规范，多端无缝协同办公。</p>
+            <h3 class="bento-title">全平台协同联动</h3>
+            <p class="bento-desc">全面覆盖 Windows、macOS、Linux、iOS、Android 与免客户端 WebVPN，一套校园统一身份凭证跨端高效协同。</p>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-              </svg>
+          <article class="bento-card bento-span-4 reveal" data-spotlight>
+            <div class="bento-meta">
+              <div class="bento-icon">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"/>
+                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  <circle cx="12" cy="16.5" r="1.2"/>
+                </svg>
+              </div>
+              <span class="bento-code">MECH · 05</span>
             </div>
-            <h3 class="feature-title">零日志底线原则</h3>
-            <p class="feature-desc">严格遵循数据最小化原则，不记录用户浏览历史、DNS 查询及流量内容，切实维护个人数字空间安全。</p>
+            <h3 class="bento-title">零日志底线原则</h3>
+            <p class="bento-desc">严格执行数据最小化标准，不记录浏览轨迹、不设第三方追踪脚本、不收集用户学号与密码，压实隐私保护主体责任。</p>
           </article>
 
-          <article class="feature-card reveal">
-            <div class="feature-icon">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="3"/>
-                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.01a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-              </svg>
+          <!-- Full-width Row 3: Deployment Strip -->
+          <article class="bento-card bento-span-12 reveal" data-spotlight>
+            <div class="deploy-strip">
+              <div>
+                <div class="bento-code" style="margin-bottom: 10px;">MECH · 06 · STANDARD WORKFLOW</div>
+                <h3 class="bento-title">一键式极简部署</h3>
+                <p class="bento-desc">摒弃繁杂的底层参数配置，依托所在高校官方信息门户与网络中心发布的标准客户端，三阶段完成身份认证与加密通道建立。</p>
+              </div>
+              <div class="deploy-steps">
+                <div class="deploy-step">
+                  <div class="deploy-step-num">STAGE 01</div>
+                  <div class="deploy-step-name">统一身份核验</div>
+                  <div class="deploy-step-text">经本校官方门户核对学籍或教工身份并开通权限。</div>
+                </div>
+                <div class="deploy-step">
+                  <div class="deploy-step-num">STAGE 02</div>
+                  <div class="deploy-step-name">标准端部署</div>
+                  <div class="deploy-step-text">下载官方指定客户端或直接启用 WebVPN 浏览器入口。</div>
+                </div>
+                <div class="deploy-step">
+                  <div class="deploy-step-num">STAGE 03</div>
+                  <div class="deploy-step-name">加密直连内网</div>
+                  <div class="deploy-step-text">学号认证建立安全隧道，畅通访问学术与教务系统。</div>
+                </div>
+              </div>
             </div>
-            <h3 class="feature-title">一键式极简部署</h3>
-            <p class="feature-desc">摒弃繁琐的底层网络配置，标准化客户端开箱即用，三步完成身份核验与隧道建立，降低数字化转型门槛。</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- Pricing Section -->
-    <section class="section section-white" id="pricing">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-accent"></div>
-          <h2 class="section-title">阶梯式服务方案</h2>
-          <p class="section-subtitle">坚持按需分配、普惠共享，请根据您的实际学习与科研需求选择对应版本。</p>
+    <!-- Coverage Spec Matrix (New Rhythmic Band) -->
+    <section class="band band-paper" id="coverage">
+      <div class="wrap">
+        <div class="coverage-grid">
+          <div class="reveal">
+            <div class="kicker"><span class="kicker-bar"></span><span>SERVICE COVERAGE</span></div>
+            <h2 class="band-title">立足学术主战场，<br/>全场景打通内网孤岛</h2>
+            <p class="band-lead" style="max-width: 100%; margin-top: 16px;">
+              通过规范接入所在高校网络与信息中心提供的官方 VPN 服务，将校园局域网可信访问能力安全延伸至家庭宽带、差旅途中与异地科研现场。
+            </p>
+            <div class="coverage-note">
+              <strong>权威接入说明：</strong>所有内网资源授权均以各高校图书馆采购范围及信息中心权限策略为准；如校外检索受限，请优先核查本校 VPN 账号有效期及统一认证状态。
+            </div>
+          </div>
+
+          <div class="spec-table reveal">
+            <div class="spec-row">
+              <span class="spec-id">CAT.01</span>
+              <div>
+                <div class="spec-name">中文核心期刊与学位论文库</div>
+                <div class="spec-detail">覆盖知网（CNKI）、万方、维普等高校已采购电子文献资源。</div>
+              </div>
+              <span class="spec-tag">高频刚需</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-id">CAT.02</span>
+              <div>
+                <div class="spec-name">国际主流学术与工程数据库</div>
+                <div class="spec-detail">适配 IEEE Xplore、Web of Science、Springer、ScienceDirect 等。</div>
+              </div>
+              <span class="spec-tag">科研支撑</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-id">CAT.03</span>
+              <div>
+                <div class="spec-name">校内教务、财务与网上办事大厅</div>
+                <div class="spec-detail">选课查分、报销审批、OA 协同办公与馆藏借阅管理系统直连。</div>
+              </div>
+              <span class="spec-tag">全员普惠</span>
+            </div>
+            <div class="spec-row">
+              <span class="spec-id">CAT.04</span>
+              <div>
+                <div class="spec-name">重点实验室算力与内网服务器</div>
+                <div class="spec-detail">在院系授权前提下，支持远程 SSH / RDP 接入课题组集群与 NAS。</div>
+              </div>
+              <span class="spec-tag">授权开通</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stepped Pricing Section -->
+    <section class="band band-canvas" id="pricing">
+      <div class="wrap">
+        <div class="band-head-center reveal">
+          <div class="kicker"><span class="kicker-bar"></span><span>SERVICE TIERS</span><span class="kicker-bar"></span></div>
+          <h2 class="band-title">阶梯式服务方案</h2>
+          <p class="band-lead">坚持按需配置、普惠共享，全线方案不设商业收费壁垒。点击任意“立即订阅”即可查阅高校官方 VPN 标准化申领与接入教程。</p>
         </div>
 
         <div class="pricing-grid">
-          <!-- Plan 1 -->
-          <article class="pricing-card reveal">
-            <span class="plan-badge">基础普惠</span>
+          <!-- Tier 1 -->
+          <article class="plan-card reveal">
+            <div class="plan-header-row">
+              <span class="plan-badge">基础普惠</span>
+              <span class="plan-serial">TIER · 01</span>
+            </div>
             <h3 class="plan-name">群众免费版</h3>
-            <p class="plan-desc">满足日常基础网络连通与公开资料查阅需求。</p>
-            <div class="plan-price">
-              <span class="price-amount">¥0</span>
-              <span class="price-unit">/ 永久</span>
+            <p class="plan-summary">面向常规资料查阅与基础网络连通需求，轻量化开箱即用。</p>
+            <div class="plan-price-row">
+              <span class="plan-currency">¥</span>
+              <span class="plan-amount">0</span>
+              <span class="plan-cycle">/ 永久免费指引</span>
             </div>
-            <ul class="plan-features">
+            <ul class="plan-list">
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>接入标准公共教育网线路</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>适用标准公共教育网基础线路</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>单台设备同时在线</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>支持单终端稳定在线检索</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>基础 TLS 传输层加密</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>标准 TLS 传输层安全加密</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>支持知网、万方等基础文献库检索</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>支持知网、万方等中文基础文献库</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>标准带宽配额（保障基础浏览流畅）</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>优先推荐浏览器免装 WebVPN 方案</span>
               </li>
             </ul>
-            <button type="button" class="btn btn-block btn-outline-navy" data-action="to-tutorial">立即订阅</button>
+            <button type="button" class="btn btn-full btn-ink-outline" data-action="to-tutorial">立即订阅</button>
           </article>
 
-          <!-- Plan 2 (Featured) -->
-          <article class="pricing-card featured reveal">
-            <span class="plan-badge">师生首选 · 推荐</span>
+          <!-- Tier 2 (Flagship Highlight) -->
+          <article class="plan-card flagship reveal">
+            <div class="plan-header-row">
+              <span class="plan-badge">师生首选 · 推荐</span>
+              <span class="plan-serial">TIER · 02</span>
+            </div>
             <h3 class="plan-name">学习强国版</h3>
-            <p class="plan-desc">专为高校在读学生与教职工打造，全面赋能科研与论文写作。</p>
-            <div class="plan-price">
-              <span class="price-amount">¥0</span>
-              <span class="price-unit">/ 学期（凭学籍信息免费申领）</span>
+            <p class="plan-summary">专为高校在读学生与教职工设计，全面赋能课程学习、毕业设计与期刊投稿。</p>
+            <div class="plan-price-row">
+              <span class="plan-currency">¥</span>
+              <span class="plan-amount">0</span>
+              <span class="plan-cycle">/ 学期（凭学籍免费申领）</span>
             </div>
-            <ul class="plan-features">
+            <ul class="plan-list">
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>优先调度高速教育网专属通道</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>优先衔接所在高校高速教育网专属通道</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>支持 3 台设备同时在线（电脑/平板/手机）</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>电脑、平板、手机多终端同步适配指南</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>深度优化 IEEE、Web of Science、Springer 等外文数据库访问</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>适配 IEEE、Web of Science、Springer 等外文库</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>智能分流模式，校内教务系统与图书馆无缝直连</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>智能分流策略，校内教务与图书馆无缝直连</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>7×24 小时自助故障诊断指南</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>完整附赠五步标准化开通与排障手册</span>
               </li>
             </ul>
-            <button type="button" class="btn btn-block btn-primary" data-action="to-tutorial">立即订阅</button>
+            <button type="button" class="btn btn-full btn-crimson" data-action="to-tutorial">立即订阅</button>
           </article>
 
-          <!-- Plan 3 -->
-          <article class="pricing-card reveal">
-            <span class="plan-badge">科研攻坚</span>
-            <h3 class="plan-name">强国复兴版</h3>
-            <p class="plan-desc">面向重点实验室、课题组及高强度学术计算场景的旗舰级通道。</p>
-            <div class="plan-price">
-              <span class="price-amount">¥0</span>
-              <span class="price-unit">/ 长期（需依托所在单位网络中心授权）</span>
+          <!-- Tier 3 -->
+          <article class="plan-card reveal">
+            <div class="plan-header-row">
+              <span class="plan-badge">科研攻坚</span>
+              <span class="plan-serial">TIER · 03</span>
             </div>
-            <ul class="plan-features">
+            <h3 class="plan-name">强国复兴版</h3>
+            <p class="plan-summary">聚焦重点实验室、课题组及高强度算力协作场景，依托所在单位授权部署。</p>
+            <div class="plan-price-row">
+              <span class="plan-currency">¥</span>
+              <span class="plan-amount">0</span>
+              <span class="plan-cycle">/ 长期（需单位网络中心审批）</span>
+            </div>
+            <ul class="plan-list">
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>独享高性能低延迟学术骨干节点</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>衔接单位内部低延迟骨干学术通道</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>支持 5 台及以上多终端并发接入</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>支持多终端并发（以本校策略上限为准）</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>开放实验室内部服务器、算力集群远程 SSH/RDP 穿透支持</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>远程访问课题组服务器、SSH / RDP 穿透支持</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>最高优先级链路保障，大体积数据集下载不限速</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>满足大型学术数据集传输与联机调试需求</span>
               </li>
               <li>
-                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-                <span>完整适配校园统一身份认证体系</span>
+                <svg class="plan-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>完整对接统一身份认证与二次安全校验</span>
               </li>
             </ul>
-            <button type="button" class="btn btn-block btn-outline-navy" data-action="to-tutorial">立即订阅</button>
+            <button type="button" class="btn btn-full btn-ink-outline" data-action="to-tutorial">立即订阅</button>
           </article>
+        </div>
+
+        <div class="pricing-assurance reveal">
+          <div class="assurance-items">
+            <span class="assurance-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>零费用无充值入口</span>
+            </span>
+            <span class="assurance-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>零账号密码采集</span>
+            </span>
+            <span class="assurance-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <span>零第三方外链弹窗</span>
+            </span>
+          </div>
+          <span class="mono" style="font-size: 11.5px; color: var(--ink-4);">点击订阅将直达标准化申领教程</span>
         </div>
       </div>
     </section>
 
-    <!-- Client Download Section -->
-    <section class="section section-gray" id="clients">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-accent"></div>
-          <h2 class="section-title">全终端标准化客户端支持</h2>
-          <p class="section-subtitle">全面适配主流桌面与移动操作系统，请依据所在高校网络中心指引获取对应版本。</p>
+    <!-- Client Downloads Section (6 Platforms, 3x2 Wide App Tiles) -->
+    <section class="band band-paper" id="clients">
+      <div class="wrap">
+        <div class="clients-head-row reveal">
+          <div>
+            <div class="kicker"><span class="kicker-bar"></span><span>CLIENT MATRIX</span></div>
+            <h2 class="band-title">下载客户端 · 全终端适配矩阵</h2>
+            <p class="band-lead" style="max-width: 600px; margin-top: 10px;">
+              为保障安装包来源权威可靠，请点击下方对应操作系统入口，直达标准化接入指南<strong>第四步</strong>查看官方指定客户端获取规范。
+            </p>
+          </div>
+          <button type="button" class="webvpn-chip" data-action="to-tutorial" data-anchor="step-4">
+            <span class="webvpn-chip-dot" aria-hidden="true"></span>
+            <span>免安装推荐：WebVPN 浏览器直连</span>
+          </button>
         </div>
 
         <div class="clients-grid">
-          <button type="button" class="client-card reveal" data-action="to-tutorial" data-anchor="step-4">
-            <svg class="client-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="8" height="8"/>
-              <rect x="13" y="3" width="8" height="8"/>
-              <rect x="3" y="13" width="8" height="8"/>
-              <rect x="13" y="13" width="8" height="8"/>
-            </svg>
-            <span class="client-name">Windows</span>
-            <span class="client-meta">Win 10 / 11 (x64)</span>
-            <span class="client-cta">获取指南 →</span>
+          <button type="button" class="client-tile reveal" data-action="to-tutorial" data-anchor="step-4">
+            <span class="client-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="8" height="8" rx="1"/>
+                <rect x="13" y="3" width="8" height="8" rx="1"/>
+                <rect x="3" y="13" width="8" height="8" rx="1"/>
+                <rect x="13" y="13" width="8" height="8" rx="1"/>
+              </svg>
+            </span>
+            <span class="client-body">
+              <span class="client-top">
+                <span class="client-name">Windows</span>
+                <span class="client-arch">x64 / ARM</span>
+              </span>
+              <span class="client-sub">Win 10 / 11 · EasyConnect / aTrust / AnyConnect</span>
+              <span class="client-action">前往教程第四步 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
           </button>
 
-          <button type="button" class="client-card reveal" data-action="to-tutorial" data-anchor="step-4">
-            <svg class="client-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="4" width="20" height="13" rx="2"/>
-              <path d="M2 17h20"/>
-              <path d="M8 21h8"/>
-            </svg>
-            <span class="client-name">macOS</span>
-            <span class="client-meta">Apple Silicon / Intel</span>
-            <span class="client-cta">获取指南 →</span>
+          <button type="button" class="client-tile reveal" data-action="to-tutorial" data-anchor="step-4">
+            <span class="client-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="13" rx="2"/>
+                <line x1="2" y1="17" x2="22" y2="17"/>
+                <line x1="8" y1="21" x2="16" y2="21"/>
+              </svg>
+            </span>
+            <span class="client-body">
+              <span class="client-top">
+                <span class="client-name">macOS</span>
+                <span class="client-arch">Universal</span>
+              </span>
+              <span class="client-sub">Apple Silicon / Intel · 需按提示授信系统扩展</span>
+              <span class="client-action">前往教程第四步 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
           </button>
 
-          <button type="button" class="client-card reveal" data-action="to-tutorial" data-anchor="step-4">
-            <svg class="client-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="4 17 10 11 4 5"/>
-              <line x1="12" y1="19" x2="20" y2="19"/>
-            </svg>
-            <span class="client-name">Linux</span>
-            <span class="client-meta">Ubuntu / CentOS</span>
-            <span class="client-cta">获取指南 →</span>
+          <button type="button" class="client-tile reveal" data-action="to-tutorial" data-anchor="step-4">
+            <span class="client-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="4" width="19" height="16" rx="2"/>
+                <polyline points="6.5 15 10 11.5 6.5 8"/>
+                <line x1="12" y1="15" x2="17.5" y2="15"/>
+              </svg>
+            </span>
+            <span class="client-body">
+              <span class="client-top">
+                <span class="client-name">Linux</span>
+                <span class="client-arch">DEB / RPM</span>
+              </span>
+              <span class="client-sub">Ubuntu / CentOS · 适配课题组工作站环境</span>
+              <span class="client-action">前往教程第四步 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
           </button>
 
-          <button type="button" class="client-card reveal" data-action="to-tutorial" data-anchor="step-4">
-            <svg class="client-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="6" y="2" width="12" height="20" rx="2"/>
-              <line x1="12" y1="18" x2="12.01" y2="18"/>
-            </svg>
-            <span class="client-name">iOS</span>
-            <span class="client-meta">iPhone / iPad</span>
-            <span class="client-cta">获取指南 →</span>
+          <button type="button" class="client-tile reveal" data-action="to-tutorial" data-anchor="step-4">
+            <span class="client-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+                <line x1="10.5" y1="18.2" x2="13.5" y2="18.2"/>
+              </svg>
+            </span>
+            <span class="client-body">
+              <span class="client-top">
+                <span class="client-name">iOS</span>
+                <span class="client-arch">iOS 14+</span>
+              </span>
+              <span class="client-sub">iPhone / iPad · 经应用商店获取官方客户端</span>
+              <span class="client-action">前往教程第四步 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
           </button>
 
-          <button type="button" class="client-card reveal" data-action="to-tutorial" data-anchor="step-4">
-            <svg class="client-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="5" y="4" width="14" height="16" rx="2"/>
-              <line x1="9" y1="2" x2="10" y2="4"/>
-              <line x1="15" y1="2" x2="14" y2="4"/>
-              <line x1="9" y1="16" x2="15" y2="16"/>
-            </svg>
-            <span class="client-name">Android</span>
-            <span class="client-meta">Android 9.0+</span>
-            <span class="client-cta">获取指南 →</span>
+          <button type="button" class="client-tile reveal" data-action="to-tutorial" data-anchor="step-4">
+            <span class="client-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="5" width="14" height="15" rx="2"/>
+                <line x1="8.5" y1="2.5" x2="10" y2="5"/>
+                <line x1="15.5" y1="2.5" x2="14" y2="5"/>
+                <line x1="9" y1="16" x2="15" y2="16"/>
+              </svg>
+            </span>
+            <span class="client-body">
+              <span class="client-top">
+                <span class="client-name">Android</span>
+                <span class="client-arch">APK / 商店</span>
+              </span>
+              <span class="client-sub">Android 9.0+ · 扫描本校网络中心官方二维码</span>
+              <span class="client-action">前往教程第四步 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
           </button>
 
-          <button type="button" class="client-card reveal" data-action="to-tutorial" data-anchor="step-4">
-            <svg class="client-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <line x1="3" y1="12" x2="21" y2="12"/>
-              <path d="M12 3a13 13 0 0 1 3.5 9 13 13 0 0 1-3.5 9 13 13 0 0 1-3.5-9A13 13 0 0 1 12 3z"/>
-            </svg>
-            <span class="client-name">WebVPN</span>
-            <span class="client-meta">浏览器免客户端直连</span>
-            <span class="client-cta">获取指南 →</span>
+          <button type="button" class="client-tile reveal" data-action="to-tutorial" data-anchor="step-4">
+            <span class="client-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="3" y1="12" x2="21" y2="12"/>
+                <path d="M12 3a13.5 13.5 0 0 1 3.6 9 13.5 13.5 0 0 1-3.6 9 13.5 13.5 0 0 1-3.6-9A13.5 13.5 0 0 1 12 3z"/>
+              </svg>
+            </span>
+            <span class="client-body">
+              <span class="client-top">
+                <span class="client-name">WebVPN</span>
+                <span class="client-arch">HTTPS 零安装</span>
+              </span>
+              <span class="client-sub">现代浏览器直连 · 查论文登教务首选方案</span>
+              <span class="client-action">前往教程第四步 <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>
+            </span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- FAQ Section -->
-    <section class="section section-white" id="faq">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-accent"></div>
-          <h2 class="section-title">常见问题解答 (FAQ)</h2>
-          <p class="section-subtitle">围绕接入流程、合规使用与技术支持等核心关切，为您提供权威解答。</p>
-        </div>
-
-        <div class="faq-list reveal">
-          <div class="faq-item open">
-            <button type="button" class="faq-trigger" aria-expanded="true">
-              <span class="faq-q-wrap">
-                <span class="faq-q-badge">Q</span>
-                <span class="faq-q-text">为什么所有套餐均显示 ¥0？需要绑定银行卡或扫码支付吗？</span>
-              </span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <div class="faq-answer">不需要。本平台坚持服务导向与普惠原则，所有接入服务均不收取任何费用，亦不设任何充值入口。点击“立即订阅”后，系统将直接为您提供标准化的官方校园 VPN 申领与配置指南。</div>
-              </div>
+    <!-- FAQ Section (2-Column Editorial) -->
+    <section class="band band-canvas" id="faq">
+      <div class="wrap">
+        <div class="faq-layout">
+          <div class="faq-side reveal">
+            <div class="kicker"><span class="kicker-bar"></span><span>FAQ &amp; COMPLIANCE</span></div>
+            <h2 class="band-title">常见问题与<br/>合规使用答疑</h2>
+            <p class="faq-side-note">
+              围绕费用政策、信息安全边界、资源访问范围及常见认证报错，为您提供清晰权威的参考解答。
+            </p>
+            <div class="faq-side-cta">
+              <button type="button" class="btn btn-lg btn-navy" data-action="to-tutorial">
+                <span>查阅五步接入教程</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
             </div>
           </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span class="faq-q-wrap">
-                <span class="faq-q-badge">Q</span>
-                <span class="faq-q-text">使用本服务是否需要在此网站注册账号或提交密码？</span>
-              </span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <div class="faq-answer">严禁在第三方页面输入个人敏感凭证。本站点不收集任何账号、密码、学号或手机号。所有身份核验均需您前往所在高校官方信息门户自行完成。</div>
+          <div class="faq-list reveal">
+            <div class="faq-item open">
+              <button type="button" class="faq-btn" aria-expanded="true">
+                <span class="faq-left">
+                  <span class="faq-num">01</span>
+                  <span class="faq-q">为什么所有服务方案均显示 ¥0？是否需要扫码付费或绑定银行卡？</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </button>
+              <div class="faq-collapse">
+                <div class="faq-collapse-inner">
+                  <div class="faq-a">无需任何费用。本平台坚持普惠公益原则，不设任何充值、订阅扣费或支付接口。点击任意“立即订阅”按钮后，页面将直接呈现高校官方校园 VPN 的通用申领与配置流程指南。</div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span class="faq-q-wrap">
-                <span class="faq-q-badge">Q</span>
-                <span class="faq-q-text">连接后可以访问哪些资源？</span>
-              </span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <div class="faq-answer">成功接入所在单位的 VPN 服务后，您可在校外安全访问校内图书馆电子资源、教务管理系统、财务系统、内网科研平台及已采购的国内外学术数据库。</div>
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span class="faq-left">
+                  <span class="faq-num">02</span>
+                  <span class="faq-q">使用本服务是否需要在此网站注册账号、填写学号或提交密码？</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </button>
+              <div class="faq-collapse">
+                <div class="faq-collapse-inner">
+                  <div class="faq-a">不需要，且严禁在任何第三方页面填写校园敏感凭证。本站点不包含任何输入框、表单或后台收集接口；所有身份验证环节均须由用户本人前往所在高校 <span class="code-tag">.edu.cn</span> 官方信息门户完成。</div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span class="faq-q-wrap">
-                <span class="faq-q-badge">Q</span>
-                <span class="faq-q-text">如果在连接过程中提示“身份认证失败”或“无访问权限”怎么办？</span>
-              </span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <div class="faq-answer">请先确认您的校园统一身份认证账号密码是否正确，以及是否已在学校网络与信息中心完成 VPN 服务的开通审批。部分高校要求首次使用前需在线签署《校园网络安全承诺书》。</div>
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span class="faq-left">
+                  <span class="faq-num">03</span>
+                  <span class="faq-q">成功连接校园 VPN 后，具体可以访问哪些内网与学术资源？</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </button>
+              <div class="faq-collapse">
+                <div class="faq-collapse-inner">
+                  <div class="faq-a">一般可安全访问本校图书馆电子资源、已购国内外学术数据库、教务管理系统、财务报销系统、校园 OA 及经批准开放的实验室内部服务器。具体范围取决于所在高校的授权策略。</div>
+                </div>
               </div>
             </div>
-          </div>
 
-          <div class="faq-item">
-            <button type="button" class="faq-trigger" aria-expanded="false">
-              <span class="faq-q-wrap">
-                <span class="faq-q-badge">Q</span>
-                <span class="faq-q-text">支持在手机和平板电脑上使用吗？</span>
-              </span>
-              <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-            </button>
-            <div class="faq-panel">
-              <div class="faq-panel-inner">
-                <div class="faq-answer">支持。主流高校 VPN 均提供配套的移动端客户端（如 EasyConnect、Pulse Secure、Cisco AnyConnect 或 WebVPN 浏览器免客户端方案），具体请以所在学校网络中心下载页为准。</div>
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span class="faq-left">
+                  <span class="faq-num">04</span>
+                  <span class="faq-q">提示“认证失败”“账号未开通”或“无访问权限”时该如何处理？</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </button>
+              <div class="faq-collapse">
+                <div class="faq-collapse-inner">
+                  <div class="faq-a">请依次排查：（1）学号/工号及统一身份认证密码是否正确；（2）是否已在网上办事大厅提交过 VPN 开通申请并签署《校园网络安全使用承诺书》；（3）部分高校需开启企业微信、钉钉或短信动态二次认证。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span class="faq-left">
+                  <span class="faq-num">05</span>
+                  <span class="faq-q">不安装客户端能否直接查阅论文？与桌面客户端有什么区别？</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </button>
+              <div class="faq-collapse">
+                <div class="faq-collapse-inner">
+                  <div class="faq-a">可以。绝大多数高校均提供免客户端的 <span class="code-tag">webvpn.xxx.edu.cn</span> 网页入口，适合临时查文献、进教务系统；如需远程 SSH/RDP 连接实验室设备或使用特定桌面软件，则仍建议安装本校指定的原生客户端。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn" aria-expanded="false">
+                <span class="faq-left">
+                  <span class="faq-num">06</span>
+                  <span class="faq-q">手机、平板以及 macOS Apple Silicon 芯片设备是否支持？</span>
+                </span>
+                <span class="faq-plus" aria-hidden="true">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                </span>
+              </button>
+              <div class="faq-collapse">
+                <div class="faq-collapse-inner">
+                  <div class="faq-a">主流校园 VPN（如 EasyConnect、aTrust、Cisco AnyConnect、GlobalProtect 等）通常已提供 iOS / Android 与 Apple Silicon 适配版本。如遇安装拦截，可在系统“隐私与安全性”设置中按本校网络中心指引完成授信。</div>
+                </div>
               </div>
             </div>
           </div>
@@ -1729,228 +3190,362 @@
     </section>
   </main>
 
-  <!-- ==================== VIEW 2: TUTORIAL ==================== -->
+  <!-- ==================== VIEW 2: STANDARDIZED TUTORIAL PORTAL ==================== -->
   <main id="view-tutorial" hidden>
-    <section class="tutorial-header">
-      <div class="container-narrow">
+    <section class="doc-hero">
+      <div class="wrap-doc doc-hero-inner">
         <nav class="breadcrumb" aria-label="面包屑导航">
           <a href="#home" data-nav="home">首页</a>
           <span>/</span>
           <span>标准化接入指南</span>
         </nav>
-        <div class="tutorial-badge">
-          <span class="status-dot" aria-hidden="true"></span>
-          <span>官方标准接入流程 · 无需付费 · 零信息收集</span>
+
+        <div class="doc-meta-chip">
+          <span>文档编号：EDU-VPN-2026-05 · 通用标准流程</span>
         </div>
-        <h1 class="tutorial-title">校园虚拟专用网络（VPN）标准化接入指南</h1>
-        <p class="tutorial-subtitle">
-          为确保数据安全与身份合规，请严格按照以下五个步骤，通过您所在高校的官方渠道完成 VPN 服务的申领、部署与连接。
+
+        <h1 class="doc-title">校园虚拟专用网络（VPN）标准化接入指南</h1>
+        <p class="doc-lead">
+          为确保身份核验合规与学术传输安全，请严格按照下列五个标准步骤，通过所在高校官方信息化渠道完成 VPN 服务申领、客户端部署与学号认证连接。
         </p>
+
+        <div class="doc-facts">
+          <div>
+            <div class="doc-fact-label">ESTIMATED TIME</div>
+            <div class="doc-fact-val">约 3–5 分钟完成配置</div>
+          </div>
+          <div>
+            <div class="doc-fact-label">REQUIRED CREDENTIAL</div>
+            <div class="doc-fact-val">本人学号 / 工号与统一认证密码</div>
+          </div>
+          <div>
+            <div class="doc-fact-label">FEE &amp; PRIVACY</div>
+            <div class="doc-fact-val">¥0 免费 · 本站零信息采集</div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="tutorial-body">
-      <div class="container-narrow">
-        <div class="timeline">
-          <!-- Step 1 -->
-          <article class="timeline-step" id="step-1">
-            <div class="timeline-axis">
-              <div class="step-number">01</div>
-              <div class="step-line"></div>
+    <section class="doc-body">
+      <div class="wrap-doc">
+        <div class="doc-grid">
+          <!-- Sticky Left Table of Contents -->
+          <aside class="doc-toc" aria-label="步骤目录">
+            <div class="toc-title">
+              <span>操作步骤导航</span>
+              <span class="mono" id="toc-ratio">01 / 05</span>
             </div>
-            <div class="step-card">
-              <div class="step-header">
-                <span class="step-tag">STEP 01</span>
-                <h2 class="step-title">登录学校信息门户</h2>
-              </div>
-              <div class="step-action">
-                <strong>核心动作：</strong>打开浏览器，访问您所在高校的官方“统一身份认证平台”或“网上办事大厅”（通常为 <code class="code-inline">portal.xxx.edu.cn</code> 或 <code class="code-inline">ehall.xxx.edu.cn</code>）。
-              </div>
-              <ul class="step-points">
-                <li>使用本人学号/工号及校园网初始密码（或已修改的统一认证密码）进行登录。</li>
-                <li>如遇忘记密码，请通过门户页面自带的“找回密码”功能或携带校园卡前往校内信息服务大厅重置。</li>
-              </ul>
+            <div class="toc-progress-track">
+              <div class="toc-progress-fill" id="toc-progress-fill"></div>
             </div>
-          </article>
+            <div class="toc-list">
+              <button type="button" class="toc-btn active" data-step-target="step-1">
+                <span class="toc-num">01</span>
+                <span>登录学校信息门户</span>
+              </button>
+              <button type="button" class="toc-btn" data-step-target="step-2">
+                <span class="toc-num">02</span>
+                <span>进入网络与信息中心</span>
+              </button>
+              <button type="button" class="toc-btn" data-step-target="step-3">
+                <span class="toc-num">03</span>
+                <span>提交 VPN 开通申请</span>
+              </button>
+              <button type="button" class="toc-btn" data-step-target="step-4">
+                <span class="toc-num">04</span>
+                <span>下载官方指定客户端</span>
+              </button>
+              <button type="button" class="toc-btn" data-step-target="step-5">
+                <span class="toc-num">05</span>
+                <span>学号登录与安全连接</span>
+              </button>
+            </div>
+            <div class="toc-back">
+              <button type="button" class="btn btn-full btn-ink-outline" data-nav="home">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                <span>返回首页</span>
+              </button>
+            </div>
+          </aside>
 
-          <!-- Step 2 -->
-          <article class="timeline-step" id="step-2">
-            <div class="timeline-axis">
-              <div class="step-number">02</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-card">
-              <div class="step-header">
-                <span class="step-tag">STEP 02</span>
-                <h2 class="step-title">进入网络与信息中心</h2>
-              </div>
-              <div class="step-action">
-                <strong>核心动作：</strong>登录信息门户后，在“部门服务”或“常用应用”栏目中，检索并点击进入<strong>“网络与信息中心”</strong>（部分高校称为“现代教育技术中心”或“信息化建设办公室”）。
-              </div>
-              <ul class="step-points">
-                <li>认准带有学校官方域名后缀 <code class="code-inline">.edu.cn</code> 的正规页面，切勿在非官方站点输入账号密码。</li>
-                <li>在服务列表中找到<strong>“VPN 服务”</strong>或<strong>“校外访问内网”</strong>专题入口。</li>
-              </ul>
-            </div>
-          </article>
+          <!-- Main Steps Column -->
+          <div>
+            <div class="steps-stack">
+              <!-- STEP 01 -->
+              <article class="step-card" id="step-1" data-step-index="1">
+                <span class="step-watermark" aria-hidden="true">01</span>
+                <span class="step-kicker">STEP 01 · 身份入口</span>
+                <h2 class="step-heading">登录学校信息门户</h2>
+                <div class="step-address-bar" aria-label="常见官方门户域名示例">
+                  <span class="addr-dot" aria-hidden="true"></span>
+                  <span class="addr-prefix">HTTPS://</span>
+                  <span>portal.xxx.edu.cn &nbsp;或&nbsp; ehall.xxx.edu.cn</span>
+                </div>
+                <ul class="step-points">
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>使用浏览器打开所在高校官方“统一身份认证平台”或“网上办事大厅”，核对浏览器地址栏加密锁标志。</span>
+                  </li>
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>输入本人<strong>学号 / 工号</strong>及校园网统一认证密码完成登录；如遇密码遗忘，可通过门户自带的“找回密码”功能或携带校园卡前往信息服务大厅重置。</span>
+                  </li>
+                </ul>
+              </article>
 
-          <!-- Step 3 -->
-          <article class="timeline-step" id="step-3">
-            <div class="timeline-axis">
-              <div class="step-number">03</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-card">
-              <div class="step-header">
-                <span class="step-tag">STEP 03</span>
-                <h2 class="step-title">提交 VPN 服务开通申请</h2>
-              </div>
-              <div class="step-action">
-                <strong>核心动作：</strong>部分高校默认全员开通 VPN 权限；若系统提示“未开通”，请在网上办事大厅发起<strong>“VPN 账号开通申请”</strong>。
-              </div>
-              <ul class="step-points">
-                <li>按要求核对个人院系、学号及联系方式（系统通常自动拉取，无需手动填写）。</li>
-                <li>认真阅读并勾选《校园网安全使用承诺书》，点击提交。</li>
-                <li>审批通常由系统自动完成（即时生效），部分涉密或特殊权限申请需等待所在院系或网络中心 1–2 个工作日审核。</li>
-              </ul>
-            </div>
-          </article>
+              <!-- STEP 02 -->
+              <article class="step-card" id="step-2" data-step-index="2">
+                <span class="step-watermark" aria-hidden="true">02</span>
+                <span class="step-kicker">STEP 02 · 主管部门</span>
+                <h2 class="step-heading">进入网络与信息中心</h2>
+                <div class="step-address-bar" aria-label="官方部门域名核验示例">
+                  <span class="addr-dot" aria-hidden="true"></span>
+                  <span class="addr-prefix">VERIFY://</span>
+                  <span>认准所在高校官方 <strong style="color:#FFFFFF;">.edu.cn</strong> 域名后缀</span>
+                </div>
+                <ul class="step-points">
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>在门户“部门服务”“常用应用”或站内搜索栏中，查找并进入<strong>“网络与信息中心”</strong>（部分高校称为“现代教育技术中心”或“信息化建设办公室”）。</span>
+                  </li>
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>定位至<strong>“VPN 服务”</strong>、<strong>“校外访问校内资源”</strong>或<strong>“网络服务办理”</strong>专题栏目，查阅本校最新接入公告。</span>
+                  </li>
+                </ul>
+              </article>
 
-          <!-- Step 4 -->
-          <article class="timeline-step" id="step-4">
-            <div class="timeline-axis">
-              <div class="step-number">04</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-card">
-              <div class="step-header">
-                <span class="step-tag">STEP 04</span>
-                <h2 class="step-title">下载官方指定客户端</h2>
-              </div>
-              <div class="step-action">
-                <strong>核心动作：</strong>权限开通后，在学校网络中心的“软件下载”或“VPN 帮助文档”页面，下载与您设备操作系统相匹配的官方客户端。
-              </div>
-              <ul class="step-points">
-                <li><strong>桌面端（Windows / macOS / Linux）：</strong>常见为 EasyConnect、aTrust、Cisco AnyConnect、GlobalProtect 或学校定制版客户端。</li>
-                <li><strong>移动端（iOS / Android）：</strong>可在应用商店搜索对应客户端名称，或扫描学校官网提供的二维码下载。</li>
-                <li><strong>免客户端方案（WebVPN）：</strong>若仅需查阅论文或登录教务系统，推荐直接使用学校提供的 <code class="code-inline">webvpn.xxx.edu.cn</code>，浏览器打开即用，无需安装任何软件。</li>
-              </ul>
-            </div>
-          </article>
+              <!-- STEP 03 -->
+              <article class="step-card" id="step-3" data-step-index="3">
+                <span class="step-watermark" aria-hidden="true">03</span>
+                <span class="step-kicker">STEP 03 · 权限申领</span>
+                <h2 class="step-heading">提交 VPN 服务开通申请</h2>
+                <ul class="step-points">
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>多数高校默认面向在校师生自动开通权限；若登录时提示“无权限”或“未开通”，请在网上办事大厅检索并发起<strong>“VPN 账号开通申请”</strong>流程。</span>
+                  </li>
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>核对系统自动同步的个人院系、学籍与联系信息，阅读并勾选《校园网络安全使用承诺书》后提交。</span>
+                  </li>
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>常规访问一般为系统即时生效；若涉及重点实验室或课题组专属内网网段，通常需经所在院系及网络中心 1–2 个工作日审核。</span>
+                  </li>
+                </ul>
+              </article>
 
-          <!-- Step 5 -->
-          <article class="timeline-step" id="step-5">
-            <div class="timeline-axis">
-              <div class="step-number">05</div>
-              <div class="step-line"></div>
-            </div>
-            <div class="step-card">
-              <div class="step-header">
-                <span class="step-tag">STEP 05</span>
-                <h2 class="step-title">学号登录与安全连接</h2>
-              </div>
-              <div class="step-action">
-                <strong>核心动作：</strong>安装并启动客户端，在“服务器地址”栏填入学校官方公布的 VPN 域名（例如 <code class="code-inline">vpn.xxx.edu.cn</code>），点击连接。
-              </div>
-              <ul class="step-points">
-                <li>在弹出的身份验证窗口中，输入您的<strong>学号/工号</strong>与<strong>统一身份认证密码</strong>（部分高校需配合企业微信/钉钉/短信动态验证码进行二次核验）。</li>
-                <li>连接成功后，系统托盘将显示已加密连接图标。此时即可在浏览器中畅通访问校内图书馆、知网、外文数据库及内部办公系统。</li>
-                <li><strong>安全提示：</strong>使用完毕后，请及时点击“断开连接”，以释放公用带宽资源并保障本地网络环境安全。</li>
-              </ul>
-            </div>
-          </article>
-        </div>
+              <!-- STEP 04 (Deep-link Target from Download Clients) -->
+              <article class="step-card is-step-4" id="step-4" data-step-index="4">
+                <span class="step-watermark" aria-hidden="true">04</span>
+                <span class="step-kicker">STEP 04 · 终端获取与部署</span>
+                <h2 class="step-heading">下载官方指定客户端</h2>
+                <div class="step-address-bar" aria-label="免客户端地址示例">
+                  <span class="addr-dot" aria-hidden="true"></span>
+                  <span class="addr-prefix">WEBVPN://</span>
+                  <span>webvpn.xxx.edu.cn &nbsp;（仅查文献推荐免安装直连）</span>
+                </div>
+                <ul class="step-points">
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>权限生效后，务必从本校网络中心的“软件下载”或“VPN 使用帮助”页面下载与设备系统架构匹配的官方安装包，避免使用来源不明的第三方分发镜像。</span>
+                  </li>
+                </ul>
 
-        <div class="notice-box">
-          <div class="notice-title">安全与合规声明</div>
-          <p class="notice-text">
-            本教程仅提供高校通用 VPN 接入流程指引。各高校具体服务器地址、客户端选型及认证方式可能存在细微差异，请以您所在学校网络与信息中心发布的最新通知为准。如遇技术障碍，请直接致电本校信息化服务热线获取一线支持。
-          </p>
-        </div>
+                <div class="ref-table-wrap">
+                  <table class="ref-table">
+                    <thead>
+                      <tr>
+                        <th>终端平台</th>
+                        <th>常见官方客户端选型参考</th>
+                        <th>安装与部署提示</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td><strong>Windows</strong></td>
+                        <td>EasyConnect / aTrust / AnyConnect / GlobalProtect</td>
+                        <td>按引导安装，如遇防火墙拦截选择允许。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>macOS</strong></td>
+                        <td>对应厂商 Apple Silicon 或 Intel 版</td>
+                        <td>首次启动需在“隐私与安全性”中允许系统扩展。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>Linux</strong></td>
+                        <td>官方 DEB / RPM 客户端或命令行端</td>
+                        <td>按本校说明核对依赖库及发行版版本。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>iOS / Android</strong></td>
+                        <td>应用商店搜索或扫码下载学校指定 App</td>
+                        <td>安装后在提示框中允许添加 VPN 系统配置。</td>
+                      </tr>
+                      <tr>
+                        <td><strong>WebVPN</strong></td>
+                        <td>浏览器直接打开，无需安装</td>
+                        <td>适合查论文、登教务，兼容全平台现代浏览器。</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
 
-        <div class="tutorial-footer-action">
-          <button type="button" class="btn btn-lg btn-navy" data-nav="home">← 返回首页</button>
+                <div class="step-tip">
+                  <strong>排障提示：</strong>若校园网站同时提供 <span class="code-tag">SSL VPN</span> 客户端与 <span class="code-tag">WebVPN</span> 两种入口，日常文献检索优先推荐 WebVPN，仅在需要远程连接内网服务器或客户端专属协议时再安装桌面端。
+                </div>
+              </article>
+
+              <!-- STEP 05 -->
+              <article class="step-card" id="step-5" data-step-index="5">
+                <span class="step-watermark" aria-hidden="true">05</span>
+                <span class="step-kicker">STEP 05 · 认证与连接</span>
+                <h2 class="step-heading">学号登录与安全连接</h2>
+                <div class="step-address-bar" aria-label="VPN 服务器域名示例">
+                  <span class="addr-dot" aria-hidden="true"></span>
+                  <span class="addr-prefix">SERVER://</span>
+                  <span>vpn.xxx.edu.cn</span>
+                </div>
+                <ul class="step-points">
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>启动已安装的官方客户端，在“服务器地址”栏准确填入本校网络中心公布的域名（如 <span class="code-tag">vpn.xxx.edu.cn</span>），点击发起连接。</span>
+                  </li>
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>在弹出的认证窗口中输入<strong>学号 / 工号</strong>及<strong>统一身份认证密码</strong>；若学校启用了双因素验证，请配合短信动态码、企业微信或钉钉确认。</span>
+                  </li>
+                  <li>
+                    <svg class="step-bullet" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                    <span>连接成功后系统托盘或状态栏会显示已连接标识，即可畅通访问校内图书馆、学术数据库与教务办公系统。使用完毕后请及时断开连接，释放公用通道资源。</span>
+                  </li>
+                </ul>
+                <div class="step-tip">
+                  <strong>常见提示：</strong>如遇“服务器连接超时”，请核实本地网络是否处于异常代理状态或校园网域名拼写是否有误；确认无误后可联系本校信息化服务热线获取一线支持。
+                </div>
+              </article>
+            </div>
+
+            <div class="doc-compliance">
+              <div class="doc-compliance-title">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span>安全与合规声明</span>
+              </div>
+              <p>
+                本指南汇总高校校园 VPN 通用申领与配置流程。各高校服务器地址、客户端选型、二次认证策略及权限审批周期可能存在差异，请以所在学校网络与信息中心发布的最新正式通知为准。请妥善保管个人统一认证账号，切勿外借或用于非合规用途。
+              </p>
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
+  <!-- ==================== GRAND INSTITUTIONAL FOOTER ==================== -->
   <footer class="footer">
-    <div class="container">
+    <div class="wrap">
       <div class="footer-grid">
-        <div class="footer-brand">
+        <div>
           <a href="#home" class="brand" data-nav="home">
-            <svg class="brand-icon" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M14 2.5L4.5 6.5V13.2C4.5 19.3 8.5 24.4 14 26C19.5 24.4 23.5 19.3 23.5 13.2V6.5L14 2.5Z"/>
-              <path d="M9.5 13.5H18.5"/>
-              <path d="M14 9V18"/>
-            </svg>
-            <span class="brand-text">
-              <span class="brand-title">习近平VPN</span>
-              <span class="brand-sub">XIJINPINGVPN.COM</span>
+            <span class="brand-seal" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2.2L4.2 5.7V11.8C4.2 17.2 7.5 21.8 12 23.4C16.5 21.8 19.8 17.2 19.8 11.8V5.7L12 2.2Z"/>
+                <circle cx="12" cy="11.5" r="2.2"/>
+                <path d="M12 6.8V9.3M12 13.7V16.8M7.8 11.5H9.8M14.2 11.5H16.2"/>
+              </svg>
+            </span>
+            <span class="brand-copy">
+              <span class="brand-name">习近平VPN</span>
+              <span class="brand-en">XIJINPINGVPN.COM</span>
             </span>
           </a>
           <p class="footer-desc">
-            坚持安全可控与开放创新并重，助力每一位奋斗者高效连接学术与知识世界。
+            坚持安全可控与开放创新并重，致力于推进学术资源互联互通与数字空间规范治理，助力每一位奋斗者高效连接知识世界。
           </p>
         </div>
 
         <div>
-          <h3 class="footer-heading">服务导航</h3>
-          <ul class="footer-links">
-            <li><a href="#features" data-section="features">核心优势</a></li>
-            <li><a href="#pricing" data-section="pricing">方案与定价</a></li>
-            <li><a href="#clients" data-section="clients">全终端支持</a></li>
-            <li><a href="#tutorial" data-action="to-tutorial">接入教程</a></li>
-            <li><a href="#faq" data-section="faq">常见问题</a></li>
+          <h3 class="footer-col-title">平台导航</h3>
+          <ul class="footer-list">
+            <li><a href="#architecture" data-section="architecture">核心机制</a></li>
+            <li><a href="#coverage" data-section="coverage">覆盖场景</a></li>
+            <li><a href="#pricing" data-section="pricing">阶梯方案</a></li>
+            <li><a href="#clients" data-section="clients">终端矩阵</a></li>
           </ul>
         </div>
 
         <div>
-          <h3 class="footer-heading">合规与支持</h3>
-          <ul class="footer-links">
-            <li><a href="#tutorial" data-action="to-tutorial">网络安全准则</a></li>
-            <li><a href="#faq" data-section="faq">隐私保护声明</a></li>
-            <li><a href="#tutorial" data-action="to-tutorial">学术资源访问规范</a></li>
-            <li><a href="#home" data-nav="home">节点运行状态</a></li>
+          <h3 class="footer-col-title">服务与支持</h3>
+          <ul class="footer-list">
+            <li><a href="#tutorial" data-action="to-tutorial">五步接入指南</a></li>
+            <li><a href="#tutorial-step-4" data-action="to-tutorial" data-anchor="step-4">客户端获取说明</a></li>
+            <li><a href="#faq" data-section="faq">常见问题解答</a></li>
+            <li><a href="#home" data-nav="home">通道运行态势</a></li>
           </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-col-title">信息安全声明</h3>
+          <div class="footer-note-box">
+            本站点不设用户注册、不收集账号密码、不提供支付入口。所有校园 VPN 权限均须经所在高校官方渠道办理。
+          </div>
         </div>
       </div>
 
       <div class="footer-bottom">
         <div>© 2026 xijinpingvpn.com 版权所有</div>
-        <div>温馨提示：请自觉遵守国家网络安全法律法规及所在单位信息安全管理规定，规范使用网络资源。</div>
+        <div>请自觉遵守国家网络安全法律法规及所在单位信息安全管理规定，规范使用网络资源。</div>
       </div>
     </div>
   </footer>
 
   <script>
     (function () {
+      /* ==================== STATE & ROUTING ==================== */
       const viewHome = document.getElementById('view-home');
       const viewTutorial = document.getElementById('view-tutorial');
       const navbar = document.getElementById('navbar');
-      const navPrimaryBtn = document.getElementById('nav-primary-btn');
-      const hamburgerBtn = document.getElementById('hamburger-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
+      const navCta = document.getElementById('nav-cta');
+      const menuToggle = document.getElementById('menu-toggle');
+      const mobileDrawer = document.getElementById('mobile-drawer');
 
-      function closeMobileMenu() {
-        mobileMenu.classList.remove('open');
-        hamburgerBtn.setAttribute('aria-expanded', 'false');
+      let isHomeVisible = true;
+      let pulseTimer = null;
+
+      function closeDrawer() {
+        mobileDrawer.classList.remove('open');
+        menuToggle.setAttribute('aria-expanded', 'false');
       }
 
-      function showHome(sectionId) {
+      function setNavCta(mode) {
+        if (mode === 'home') {
+          navCta.textContent = '立即接入';
+          navCta.dataset.action = 'to-tutorial';
+          delete navCta.dataset.nav;
+        } else {
+          navCta.textContent = '返回首页';
+          navCta.dataset.nav = 'home';
+          delete navCta.dataset.action;
+        }
+      }
+
+      function goHome(sectionId) {
         viewTutorial.hidden = true;
         viewHome.hidden = false;
-        navPrimaryBtn.textContent = '立即接入';
-        navPrimaryBtn.dataset.action = 'to-tutorial';
-        delete navPrimaryBtn.dataset.nav;
-        closeMobileMenu();
+        isHomeVisible = true;
+        setNavCta('home');
+        closeDrawer();
+        resizeCanvas();
 
         if (sectionId) {
-          const target = document.getElementById(sectionId);
-          if (target) {
-            requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
+          const el = document.getElementById(sectionId);
+          if (el) {
+            requestAnimationFrame(() => el.scrollIntoView({ behavior: 'smooth' }));
           }
           history.replaceState(null, '', '#' + sectionId);
         } else {
@@ -1959,70 +3554,120 @@
         }
       }
 
-      function showTutorial(anchorId) {
+      function highlightStepCard(stepId) {
+        const el = document.getElementById(stepId);
+        if (!el) return;
+        document.querySelectorAll('.step-card').forEach(c => c.classList.remove('highlight-pulse'));
+        clearTimeout(pulseTimer);
+        requestAnimationFrame(() => {
+          el.classList.add('highlight-pulse');
+          pulseTimer = setTimeout(() => el.classList.remove('highlight-pulse'), 1800);
+        });
+      }
+
+      function setActiveToc(stepId) {
+        const btns = document.querySelectorAll('.toc-btn');
+        const indexMap = { 'step-1': 1, 'step-2': 2, 'step-3': 3, 'step-4': 4, 'step-5': 5 };
+        const idx = indexMap[stepId] || 1;
+        btns.forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.stepTarget === stepId);
+        });
+        const fill = document.getElementById('toc-progress-fill');
+        const ratio = document.getElementById('toc-ratio');
+        if (fill) fill.style.width = (idx * 20) + '%';
+        if (ratio) ratio.textContent = '0' + idx + ' / 05';
+      }
+
+      function goTutorial(anchorId) {
         viewHome.hidden = true;
         viewTutorial.hidden = false;
-        navPrimaryBtn.textContent = '返回首页';
-        navPrimaryBtn.dataset.nav = 'home';
-        delete navPrimaryBtn.dataset.action;
-        closeMobileMenu();
+        isHomeVisible = false;
+        setNavCta('tutorial');
+        closeDrawer();
 
         if (anchorId) {
           const target = document.getElementById(anchorId);
+          setActiveToc(anchorId);
+          window.scrollTo({ top: 0, behavior: 'instant' });
           if (target) {
-            window.scrollTo({ top: 0, behavior: 'instant' });
-            requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth' }));
+            requestAnimationFrame(() => {
+              requestAnimationFrame(() => {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                highlightStepCard(anchorId);
+              });
+            });
           }
           history.replaceState(null, '', '#tutorial-' + anchorId);
         } else {
+          setActiveToc('step-1');
           window.scrollTo({ top: 0, behavior: 'smooth' });
           history.replaceState(null, '', '#tutorial');
         }
       }
 
-      // Unified click delegation
       document.addEventListener('click', function (e) {
-        const trigger = e.target.closest('[data-action], [data-nav], [data-section]');
+        const trigger = e.target.closest('[data-action], [data-nav], [data-section], [data-step-target]');
         if (!trigger) return;
 
         if (trigger.dataset.action === 'to-tutorial') {
           e.preventDefault();
-          showTutorial(trigger.dataset.anchor || null);
+          goTutorial(trigger.dataset.anchor || null);
           return;
         }
-
         if (trigger.dataset.nav === 'home') {
           e.preventDefault();
-          showHome(null);
+          goHome(null);
           return;
         }
-
         if (trigger.dataset.section) {
           e.preventDefault();
-          showHome(trigger.dataset.section);
+          goHome(trigger.dataset.section);
+          return;
+        }
+        if (trigger.dataset.stepTarget) {
+          e.preventDefault();
+          const stepId = trigger.dataset.stepTarget;
+          const el = document.getElementById(stepId);
+          if (el) {
+            setActiveToc(stepId);
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            highlightStepCard(stepId);
+          }
         }
       });
 
-      // Mobile menu toggle
-      hamburgerBtn.addEventListener('click', function () {
-        const isOpen = mobileMenu.classList.toggle('open');
-        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+      menuToggle.addEventListener('click', function () {
+        const open = mobileDrawer.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
       });
 
-      // Navbar scroll shadow
       window.addEventListener('scroll', function () {
-        navbar.classList.toggle('scrolled', window.scrollY > 8);
+        navbar.classList.toggle('scrolled', window.scrollY > 12);
       }, { passive: true });
 
-      // FAQ Accordion
+      /* ==================== TUTORIAL SCROLL SPY ==================== */
+      const stepCards = document.querySelectorAll('.step-card[id^="step-"]');
+      if ('IntersectionObserver' in window) {
+        const stepObserver = new IntersectionObserver(function (entries) {
+          if (isHomeVisible) return;
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              setActiveToc(entry.target.id);
+            }
+          });
+        }, { rootMargin: '-25% 0px -55% 0px', threshold: 0.05 });
+        stepCards.forEach(card => stepObserver.observe(card));
+      }
+
+      /* ==================== FAQ ACCORDION ==================== */
       const faqItems = document.querySelectorAll('.faq-item');
       faqItems.forEach(function (item) {
-        const btn = item.querySelector('.faq-trigger');
+        const btn = item.querySelector('.faq-btn');
         btn.addEventListener('click', function () {
           const isOpen = item.classList.contains('open');
           faqItems.forEach(function (other) {
             other.classList.remove('open');
-            other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
+            other.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
           });
           if (!isOpen) {
             item.classList.add('open');
@@ -2031,28 +3676,431 @@
         });
       });
 
-      // Scroll Reveal
+      /* ==================== BENTO CURSOR SPOTLIGHT ==================== */
+      document.querySelectorAll('[data-spotlight]').forEach(function (card) {
+        card.addEventListener('pointermove', function (e) {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
+        });
+      });
+
+      /* ==================== SCROLL REVEAL & COUNT-UP ==================== */
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const revealEls = document.querySelectorAll('.reveal');
+
+      function animateCount(el) {
+        if (el.dataset.counted) return;
+        el.dataset.counted = '1';
+        const target = parseFloat(el.dataset.count);
+        const decimals = parseInt(el.dataset.decimals || '0', 10);
+        if (reducedMotion || target === 0) {
+          el.textContent = target.toFixed(decimals);
+          return;
+        }
+        const duration = 900;
+        const start = performance.now();
+        function tick(now) {
+          const p = Math.min(1, (now - start) / duration);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = (target * eased).toFixed(decimals);
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
       if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(function (entries) {
+        const revObserver = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) {
-              entry.target.classList.add('visible');
-              observer.unobserve(entry.target);
+              entry.target.classList.add('in');
+              entry.target.querySelectorAll('[data-count]').forEach(animateCount);
+              revObserver.unobserve(entry.target);
             }
           });
         }, { threshold: 0.08 });
-        revealEls.forEach(function (el) { observer.observe(el); });
+        revealEls.forEach(el => revObserver.observe(el));
       } else {
-        revealEls.forEach(function (el) { el.classList.add('visible'); });
+        revealEls.forEach(el => el.classList.add('in'));
       }
 
-      // Initial hash routing
-      const initialHash = window.location.hash;
-      if (initialHash === '#tutorial') {
-        showTutorial(null);
-      } else if (initialHash.startsWith('#tutorial-')) {
-        showTutorial(initialHash.replace('#tutorial-', ''));
+      /* ==================== HERO HUD SUBTLE TELEMETRY JITTER ==================== */
+      if (!reducedMotion) {
+        const latEls = document.querySelectorAll('[data-jitter]');
+        setInterval(function () {
+          if (!isHomeVisible) return;
+          latEls.forEach(function (el) {
+            const base = parseInt(el.dataset.jitter, 10);
+            const delta = Math.floor(Math.random() * 5) - 2;
+            el.textContent = Math.max(8, base + delta) + ' ms';
+          });
+        }, 2800);
+      }
+
+      /* ==================== HERO 3D WIREFRAME GLOBE CANVAS ==================== */
+      const canvas = document.getElementById('hero-canvas');
+      const ctx = canvas.getContext('2d');
+      let W = 0;
+      let H = 0;
+      let radius = 260;
+      let cx = 0;
+      let cy = 0;
+      let rotY = -0.35;
+      let pointerX = 0;
+      let pointerY = 0;
+      let smoothPX = 0;
+      let smoothPY = 0;
+
+      // Convert lat/lon (degrees) to 3D unit sphere vector
+      function latLonToVec(latDeg, lonDeg) {
+        const lat = (latDeg * Math.PI) / 180;
+        const lon = (lonDeg * Math.PI) / 180;
+        return {
+          x: Math.cos(lat) * Math.sin(lon),
+          y: -Math.sin(lat),
+          z: Math.cos(lat) * Math.cos(lon)
+        };
+      }
+
+      // Academic hub nodes (major global/regional university network centers)
+      const hubs = [
+        { name: 'BJ', vec: latLonToVec(39.9, 116.4), crimson: true },
+        { name: 'SH', vec: latLonToVec(31.2, 121.5), gold: true },
+        { name: 'GZ', vec: latLonToVec(23.1, 113.3) },
+        { name: 'CD', vec: latLonToVec(30.6, 104.1) },
+        { name: 'XA', vec: latLonToVec(34.3, 108.9) },
+        { name: 'TY', vec: latLonToVec(35.7, 139.7) },
+        { name: 'SG', vec: latLonToVec(1.3, 103.8) },
+        { name: 'LD', vec: latLonToVec(51.5, -0.1) },
+        { name: 'FR', vec: latLonToVec(50.1, 8.7) },
+        { name: 'NY', vec: latLonToVec(40.7, -74.0) },
+        { name: 'SF', vec: latLonToVec(37.8, -122.4) },
+        { name: 'SY', vec: latLonToVec(-33.9, 151.2) }
+      ];
+
+      // Elevated transmission arcs connecting Beijing/Shanghai hubs outward
+      const arcPairs = [
+        [0, 1, 'crimson'], [0, 3, 'gold'], [0, 4, 'ice'], [0, 5, 'ice'],
+        [0, 7, 'crimson'], [0, 8, 'gold'], [0, 9, 'ice'], [0, 10, 'ice'],
+        [1, 2, 'ice'], [1, 6, 'gold'], [1, 11, 'ice'], [7, 9, 'ice'],
+        [8, 6, 'ice'], [5, 10, 'gold'], [6, 11, 'ice']
+      ];
+
+      const packets = arcPairs.map((pair, idx) => ({
+        from: pair[0],
+        to: pair[1],
+        tone: pair[2],
+        t: (idx * 0.17) % 1,
+        speed: 0.0028 + (idx % 4) * 0.0009
+      }));
+
+      // Fibonacci lattice surface dots
+      const DOT_COUNT = 240;
+      const lattice = [];
+      const phiGold = (1 + Math.sqrt(5)) / 2;
+      for (let i = 0; i < DOT_COUNT; i++) {
+        const theta = (2 * Math.PI * i) / phiGold;
+        const phi = Math.acos(1 - (2 * (i + 0.5)) / DOT_COUNT);
+        lattice.push({
+          x: Math.sin(phi) * Math.cos(theta),
+          y: Math.cos(phi),
+          z: Math.sin(phi) * Math.sin(theta)
+        });
+      }
+
+      // Precompute meridians & parallels
+      const latitudes = [-60, -30, 0, 30, 60];
+      const longitudes = [];
+      for (let l = 0; l < 12; l++) longitudes.push(l * 30);
+
+      function resizeCanvas() {
+        const heroEl = document.getElementById('hero');
+        if (!heroEl) return;
+        const rect = heroEl.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) return;
+
+        W = rect.width;
+        H = rect.height;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = Math.floor(W * dpr);
+        canvas.height = Math.floor(H * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        if (W > 1120) {
+          radius = Math.min(315, H * 0.49);
+          cx = W * 0.71;
+          cy = H * 0.5;
+        } else if (W > 768) {
+          radius = Math.min(250, W * 0.34);
+          cx = W * 0.76;
+          cy = H * 0.48;
+        } else {
+          radius = Math.min(210, W * 0.56);
+          cx = W * 0.74;
+          cy = H * 0.34;
+        }
+      }
+
+      function project(x, y, z, cosY, sinY, cosX, sinX) {
+        const x1 = x * cosY - z * sinY;
+        const z1 = x * sinY + z * cosY;
+        const y2 = y * cosX - z1 * sinX;
+        const z2 = y * sinX + z1 * cosX;
+        const persp = 3.1 / (3.1 - z2);
+        return {
+          sx: cx + x1 * radius * persp,
+          sy: cy + y2 * radius * persp,
+          z: z2,
+          s: persp
+        };
+      }
+
+      const heroEl = document.getElementById('hero');
+      heroEl.addEventListener('pointermove', function (e) {
+        if (reducedMotion) return;
+        const rect = heroEl.getBoundingClientRect();
+        pointerX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.24;
+        pointerY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.16;
+      }, { passive: true });
+
+      function drawArcCurve(pA, pB, cosY, sinY, cosX, sinX, strokeStyle, lineWidth) {
+        const segs = 28;
+        ctx.beginPath();
+        let started = false;
+        for (let s = 0; s <= segs; s++) {
+          const t = s / segs;
+          const ix = pA.x + (pB.x - pA.x) * t;
+          const iy = pA.y + (pB.y - pA.y) * t;
+          const iz = pA.z + (pB.z - pA.z) * t;
+          const len = Math.sqrt(ix * ix + iy * iy + iz * iz) || 1;
+          const alt = 1 + Math.sin(t * Math.PI) * 0.24;
+          const pt = project((ix / len) * alt, (iy / len) * alt, (iz / len) * alt, cosY, sinY, cosX, sinX);
+          if (pt.z < -0.35) {
+            started = false;
+            continue;
+          }
+          if (!started) {
+            ctx.moveTo(pt.sx, pt.sy);
+            started = true;
+          } else {
+            ctx.lineTo(pt.sx, pt.sy);
+          }
+        }
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+
+      function render(now) {
+        if (isHomeVisible && W > 0 && H > 0) {
+          ctx.clearRect(0, 0, W, H);
+
+          if (!reducedMotion) {
+            rotY += 0.0018;
+            smoothPX += (pointerX - smoothPX) * 0.04;
+            smoothPY += (pointerY - smoothPY) * 0.04;
+          }
+
+          const angleY = rotY + smoothPX;
+          const angleX = 0.34 + smoothPY;
+          const cosY = Math.cos(angleY);
+          const sinY = Math.sin(angleY);
+          const cosX = Math.cos(angleX);
+          const sinX = Math.sin(angleX);
+
+          // 1. Atmospheric outer glow
+          const outerGlow = ctx.createRadialGradient(cx, cy, radius * 0.2, cx, cy, radius * 1.48);
+          outerGlow.addColorStop(0, 'rgba(56, 189, 248, 0.16)');
+          outerGlow.addColorStop(0.55, 'rgba(19, 44, 82, 0.08)');
+          outerGlow.addColorStop(1, 'rgba(3, 8, 18, 0)');
+          ctx.fillStyle = outerGlow;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * 1.48, 0, Math.PI * 2);
+          ctx.fill();
+
+          // 2. Lit inner sphere body
+          const bodyGrad = ctx.createRadialGradient(
+            cx - radius * 0.32, cy - radius * 0.34, radius * 0.08,
+            cx, cy, radius
+          );
+          bodyGrad.addColorStop(0, 'rgba(30, 63, 115, 0.42)');
+          bodyGrad.addColorStop(0.65, 'rgba(8, 22, 46, 0.32)');
+          bodyGrad.addColorStop(1, 'rgba(3, 8, 18, 0.56)');
+          ctx.fillStyle = bodyGrad;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Sphere rim stroke
+          ctx.strokeStyle = 'rgba(148, 197, 255, 0.22)';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+          ctx.stroke();
+
+          // 3. Tilted orbital satellite rings
+          ctx.save();
+          ctx.strokeStyle = 'rgba(200, 162, 90, 0.18)';
+          ctx.lineWidth = 0.9;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, radius * 1.24, radius * 0.32, -0.24, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(96, 165, 250, 0.12)';
+          ctx.setLineDash([4, 6]);
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, radius * 1.38, radius * 0.42, 0.18, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.restore();
+
+          // 4. Latitude parallels
+          ctx.lineWidth = 0.65;
+          for (let li = 0; li < latitudes.length; li++) {
+            const lat = latitudes[li];
+            ctx.beginPath();
+            let started = false;
+            for (let lon = 0; lon <= 360; lon += 6) {
+              const v = latLonToVec(lat, lon);
+              const pt = project(v.x, v.y, v.z, cosY, sinY, cosX, sinX);
+              if (pt.z < 0) {
+                started = false;
+                continue;
+              }
+              if (!started) {
+                ctx.moveTo(pt.sx, pt.sy);
+                started = true;
+              } else {
+                ctx.lineTo(pt.sx, pt.sy);
+              }
+            }
+            ctx.strokeStyle = lat === 0 ? 'rgba(200, 162, 90, 0.24)' : 'rgba(148, 184, 232, 0.11)';
+            ctx.stroke();
+          }
+
+          // 5. Longitude meridians
+          for (let lo = 0; lo < longitudes.length; lo++) {
+            const lon = longitudes[lo];
+            ctx.beginPath();
+            let started = false;
+            for (let lat = -90; lat <= 90; lat += 6) {
+              const v = latLonToVec(lat, lon);
+              const pt = project(v.x, v.y, v.z, cosY, sinY, cosX, sinX);
+              if (pt.z < 0) {
+                started = false;
+                continue;
+              }
+              if (!started) {
+                ctx.moveTo(pt.sx, pt.sy);
+                started = true;
+              } else {
+                ctx.lineTo(pt.sx, pt.sy);
+              }
+            }
+            ctx.strokeStyle = 'rgba(148, 184, 232, 0.1)';
+            ctx.stroke();
+          }
+
+          // 6. Fibonacci dot matrix
+          for (let i = 0; i < lattice.length; i++) {
+            const n = lattice[i];
+            const pt = project(n.x, n.y, n.z, cosY, sinY, cosX, sinX);
+            if (pt.z < -0.25) continue;
+            const alpha = Math.max(0.06, Math.min(0.55, (pt.z + 0.3) * 0.42));
+            ctx.fillStyle = `rgba(186, 214, 255, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(pt.sx, pt.sy, 1.1 * pt.s, 0, Math.PI * 2);
+            ctx.fill();
+          }
+
+          // 7. Transmission arcs
+          for (let i = 0; i < arcPairs.length; i++) {
+            const [aIdx, bIdx, tone] = arcPairs[i];
+            const col = tone === 'crimson'
+              ? 'rgba(220, 43, 52, 0.46)'
+              : tone === 'gold'
+                ? 'rgba(200, 162, 90, 0.45)'
+                : 'rgba(96, 165, 250, 0.32)';
+            drawArcCurve(hubs[aIdx].vec, hubs[bIdx].vec, cosY, sinY, cosX, sinX, col, tone === 'crimson' ? 1.3 : 1);
+          }
+
+          // 8. Traveling comet packets along arcs
+          for (let i = 0; i < packets.length; i++) {
+            const p = packets[i];
+            if (!reducedMotion) {
+              p.t += p.speed;
+              if (p.t > 1) p.t = 0;
+            }
+            const vA = hubs[p.from].vec;
+            const vB = hubs[p.to].vec;
+            const tailSteps = 4;
+            for (let k = tailSteps; k >= 0; k--) {
+              const tt = p.t - k * 0.022;
+              if (tt < 0 || tt > 1) continue;
+              const ix = vA.x + (vB.x - vA.x) * tt;
+              const iy = vA.y + (vB.y - vA.y) * tt;
+              const iz = vA.z + (vB.z - vA.z) * tt;
+              const len = Math.sqrt(ix * ix + iy * iy + iz * iz) || 1;
+              const alt = 1 + Math.sin(tt * Math.PI) * 0.24;
+              const pt = project((ix / len) * alt, (iy / len) * alt, (iz / len) * alt, cosY, sinY, cosX, sinX);
+              if (pt.z < -0.25) continue;
+              const fade = 1 - k / (tailSteps + 1);
+              ctx.fillStyle = p.tone === 'crimson'
+                ? `rgba(252, 129, 129, ${fade.toFixed(2)})`
+                : p.tone === 'gold'
+                  ? `rgba(235, 200, 122, ${fade.toFixed(2)})`
+                  : `rgba(147, 197, 253, ${fade.toFixed(2)})`;
+              ctx.beginPath();
+              ctx.arc(pt.sx, pt.sy, (k === 0 ? 2.8 : 1.7 * fade) * pt.s, 0, Math.PI * 2);
+              ctx.fill();
+            }
+          }
+
+          // 9. Pulsing hub beacons
+          const pulseClock = (now || 0) * 0.0028;
+          for (let i = 0; i < hubs.length; i++) {
+            const h = hubs[i];
+            const pt = project(h.vec.x, h.vec.y, h.vec.z, cosY, sinY, cosX, sinX);
+            if (pt.z < -0.05) continue;
+
+            const alpha = Math.min(1, (pt.z + 0.2) * 1.1);
+            const ringScale = 0.5 + 0.5 * Math.sin(pulseClock + i * 0.9);
+            const baseR = (h.crimson ? 3.8 : h.gold ? 3.2 : 2.6) * pt.s;
+
+            if (h.crimson || h.gold) {
+              ctx.strokeStyle = h.crimson
+                ? `rgba(239, 68, 68, ${(0.55 * (1 - ringScale * 0.65) * alpha).toFixed(3)})`
+                : `rgba(200, 162, 90, ${(0.52 * (1 - ringScale * 0.65) * alpha).toFixed(3)})`;
+              ctx.lineWidth = 1.2;
+              ctx.beginPath();
+              ctx.arc(pt.sx, pt.sy, baseR + ringScale * 10 * pt.s, 0, Math.PI * 2);
+              ctx.stroke();
+            }
+
+            ctx.fillStyle = h.crimson
+              ? `rgba(248, 113, 113, ${alpha.toFixed(3)})`
+              : h.gold
+                ? `rgba(229, 194, 120, ${alpha.toFixed(3)})`
+                : `rgba(191, 219, 254, ${alpha.toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(pt.sx, pt.sy, baseR, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        }
+
+        if (!reducedMotion) {
+          requestAnimationFrame(render);
+        }
+      }
+
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas, { passive: true });
+      requestAnimationFrame(render);
+
+      /* ==================== INITIAL HASH ROUTE ==================== */
+      const hash = window.location.hash;
+      if (hash === '#tutorial') {
+        goTutorial(null);
+      } else if (hash.startsWith('#tutorial-')) {
+        goTutorial(hash.replace('#tutorial-', ''));
       }
     })();
   </script>
