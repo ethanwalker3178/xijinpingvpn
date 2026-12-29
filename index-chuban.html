@@ -1,0 +1,2820 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>习近平VPN官方网站 — 新时代跨境网络互联互通综合服务平台</title>
+<style>
+  :root {
+    --red-primary: #C8161D;
+    --red-deep: #9E0B0F;
+    --red-dark: #7A070A;
+    --red-light: #FDF2F2;
+    --gold-primary: #D4AF37;
+    --gold-bright: #F2C94C;
+    --gold-soft: #F9F2DC;
+    --gold-border: #E5C878;
+    --bg-page: #F4F4F4;
+    --bg-card: #FFFFFF;
+    --text-main: #222222;
+    --text-secondary: #555555;
+    --text-muted: #888888;
+    --border-color: #E2E2E2;
+    --font-serif: "SimSun", "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+    --font-sans: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-kai: "KaiTi", "STKaiti", "Kaiti SC", serif;
+    --base-font-size: 15px;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: var(--base-font-size);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  body.font-sm { --base-font-size: 13.5px; }
+  body.font-md { --base-font-size: 15px; }
+  body.font-lg { --base-font-size: 17.5px; }
+
+  body.accessible-mode {
+    --base-font-size: 18px;
+    --bg-page: #FFFFFF;
+    --text-main: #000000;
+    --text-secondary: #1A1A1A;
+    --border-color: #666666;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    background: none;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+
+  /* ===== 顶部政务工具条 ===== */
+  .top-utility-bar {
+    background: #F8F8F8;
+    border-bottom: 1px solid #E5E5E5;
+    font-size: 0.82rem;
+    color: #555555;
+  }
+
+  .top-utility-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 36px;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 4px 0;
+  }
+
+  .top-date-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .top-date-tag {
+    color: var(--red-primary);
+    font-weight: 600;
+  }
+
+  .top-tools {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .top-tool-btn {
+    color: #444;
+    font-size: 0.82rem;
+    padding: 2px 7px;
+    border-radius: 2px;
+    transition: all 0.2s;
+  }
+
+  .top-tool-btn:hover,
+  .top-tool-btn.active {
+    color: var(--red-primary);
+    background: var(--red-light);
+    font-weight: 600;
+  }
+
+  .top-divider {
+    color: #CCCCCC;
+    user-select: none;
+  }
+
+  /* ===== 红金通栏页头 ===== */
+  .site-header {
+    position: relative;
+    background: linear-gradient(135deg, #98090D 0%, #C8161D 48%, #A60D12 100%);
+    color: #FFFFFF;
+    border-bottom: 3px solid var(--gold-primary);
+    overflow: hidden;
+  }
+
+  .header-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.11;
+    pointer-events: none;
+    background-image: radial-gradient(circle at 20% 50%, #F2C94C 0%, transparent 45%),
+                      radial-gradient(circle at 85% 20%, #F2C94C 0%, transparent 40%);
+  }
+
+  .header-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 22px 0;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .brand-block {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 0;
+  }
+
+  .brand-emblem {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+  }
+
+  .brand-titles {
+    min-width: 0;
+  }
+
+  .brand-main-title {
+    font-family: var(--font-serif);
+    font-size: 2.15rem;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.15;
+    color: #FFFFFF;
+    text-shadow: 0 2px 4px rgba(80, 0, 0, 0.45);
+  }
+
+  .brand-main-title .gold-accent {
+    color: var(--gold-bright);
+  }
+
+  .brand-sub-title {
+    margin-top: 5px;
+    font-size: 0.88rem;
+    letter-spacing: 1.5px;
+    color: #FDE9B6;
+    font-weight: 400;
+  }
+
+  .header-search-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    width: 340px;
+    max-width: 100%;
+  }
+
+  .search-form {
+    display: flex;
+    width: 100%;
+    background: #FFFFFF;
+    border: 1.5px solid var(--gold-primary);
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  }
+
+  .search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 9px 12px;
+    font-size: 0.9rem;
+    color: #222;
+    min-width: 0;
+  }
+
+  .search-submit {
+    background: linear-gradient(180deg, #E2B83B 0%, #C2961F 100%);
+    color: #5C0608;
+    font-weight: 700;
+    padding: 0 16px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    transition: filter 0.2s;
+  }
+
+  .search-submit:hover {
+    filter: brightness(1.06);
+  }
+
+  .hot-keywords {
+    font-size: 0.78rem;
+    color: #FDE9B6;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hot-kw-btn {
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    opacity: 0.9;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .hot-kw-btn:hover {
+    color: var(--gold-bright);
+    opacity: 1;
+  }
+
+  /* ===== 主导航栏 ===== */
+  .main-nav {
+    background: var(--red-deep);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .nav-list {
+    display: flex;
+    list-style: none;
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-item {
+    flex: 1;
+    text-align: center;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 13px 8px;
+    color: #FFFFFF;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: #B91117;
+    color: var(--gold-bright);
+    border-bottom-color: var(--gold-bright);
+  }
+
+  .mobile-nav-bar {
+    display: none;
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 0;
+    color: #FFFFFF;
+  }
+
+  .mobile-nav-current {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--gold-bright);
+    letter-spacing: 1px;
+  }
+
+  .mobile-menu-toggle {
+    color: #FFFFFF;
+    border: 1px solid rgba(242, 201, 76, 0.6);
+    padding: 5px 12px;
+    border-radius: 3px;
+    font-size: 0.88rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ===== 主体布局 ===== */
+  .main-content {
+    padding: 18px 0 36px;
+  }
+
+  /* ===== 头条大横幅（政府网/学习强国经典版式） ===== */
+  .headline-banner {
+    background: linear-gradient(180deg, #FFFDF8 0%, #FFFFFF 100%);
+    border: 1px solid var(--gold-border);
+    border-top: 4px solid var(--red-primary);
+    padding: 20px 24px 16px;
+    margin-bottom: 18px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(158, 11, 15, 0.06);
+  }
+
+  .headline-kicker {
+    display: inline-block;
+    background: var(--red-primary);
+    color: #FFF6D6;
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 2px 10px;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    border-radius: 2px;
+  }
+
+  .headline-title {
+    font-family: var(--font-serif);
+    font-size: 1.85rem;
+    font-weight: 700;
+    color: var(--red-deep);
+    line-height: 1.38;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .headline-title:hover {
+    color: #E01920;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .headline-sublinks {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px dashed #E5D4A1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    font-size: 0.9rem;
+    color: #333333;
+  }
+
+  .headline-sublink {
+    color: #333333;
+    transition: color 0.2s;
+  }
+
+  .headline-sublink:hover {
+    color: var(--red-primary);
+  }
+
+  .headline-sublink strong {
+    color: var(--red-primary);
+    font-weight: 700;
+  }
+
+  /* ===== 通用政务卡片面板 ===== */
+  .gov-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--red-primary);
+    padding: 16px 18px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #EAEAEA;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    gap: 10px;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--red-deep);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .section-title::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 18px;
+    background: linear-gradient(180deg, var(--red-primary), var(--gold-primary));
+    border-radius: 1px;
+  }
+
+  .section-tabs {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tab-btn {
+    padding: 5px 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #444;
+    border-bottom: 2.5px solid transparent;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    color: var(--red-primary);
+    border-bottom-color: var(--red-primary);
+    background: var(--red-light);
+  }
+
+  .more-link {
+    font-size: 0.84rem;
+    color: #777;
+    white-space: nowrap;
+  }
+
+  .more-link:hover {
+    color: var(--red-primary);
+  }
+
+  /* ===== 第一屏：焦点轮播 + 要闻动态 ===== */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.22fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .carousel-box {
+    position: relative;
+    background: #1C0506;
+    border: 1px solid var(--border-color);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 360px;
+  }
+
+  .carousel-stage {
+    position: relative;
+    flex: 1;
+    min-height: 360px;
+    overflow: hidden;
+  }
+
+  .carousel-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.55s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    cursor: pointer;
+  }
+
+  .carousel-slide.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .slide-graphic {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .slide-caption-bar {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(180deg, rgba(18, 4, 4, 0) 0%, rgba(28, 4, 5, 0.88) 38%, rgba(20, 2, 3, 0.96) 100%);
+    padding: 36px 20px 16px;
+    color: #FFFFFF;
+  }
+
+  .slide-tag {
+    display: inline-block;
+    background: var(--gold-primary);
+    color: #550406;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 1px 8px;
+    border-radius: 2px;
+    margin-bottom: 6px;
+  }
+
+  .slide-title {
+    font-family: var(--font-serif);
+    font-size: 1.22rem;
+    font-weight: 700;
+    line-height: 1.4;
+    margin-bottom: 4px;
+    color: #FFFFFF;
+  }
+
+  .slide-desc {
+    font-size: 0.85rem;
+    color: #E8D5C8;
+    line-height: 1.45;
+  }
+
+  .carousel-controls {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 5;
+    display: flex;
+    gap: 6px;
+  }
+
+  .carousel-dot {
+    width: 24px;
+    height: 24px;
+    background: rgba(0, 0, 0, 0.55);
+    color: #FFFFFF;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border: 1px solid rgba(242, 201, 76, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .carousel-dot.active {
+    background: var(--red-primary);
+    color: var(--gold-bright);
+    border-color: var(--gold-bright);
+  }
+
+  /* ===== 新闻列表（经典政务版式） ===== */
+  .news-list {
+    list-style: none;
+  }
+
+  .news-item {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 0;
+    border-bottom: 1px dotted #DCDCDC;
+    transition: background 0.15s;
+  }
+
+  .news-item:last-child {
+    border-bottom: none;
+  }
+
+  .news-item:hover {
+    background: #FFF9F9;
+  }
+
+  .news-item-link {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+    text-align: left;
+    font-size: 0.95rem;
+    color: #222;
+    line-height: 1.45;
+  }
+
+  .news-item-link:hover {
+    color: var(--red-primary);
+  }
+
+  .news-bullet {
+    width: 5px;
+    height: 5px;
+    background: var(--red-primary);
+    flex-shrink: 0;
+    transform: translateY(-2px);
+  }
+
+  .news-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    padding: 0 5px;
+    border: 1px solid var(--red-primary);
+    color: var(--red-primary);
+    border-radius: 2px;
+    margin-right: 4px;
+    flex-shrink: 0;
+    font-weight: 600;
+  }
+
+  .news-title-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .news-date {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ===== 中部红金专项行动通栏 ===== */
+  .special-ribbon {
+    background: linear-gradient(90deg, #8B080C 0%, #C8161D 35%, #C8161D 65%, #8B080C 100%);
+    border: 2px solid var(--gold-primary);
+    padding: 18px 24px;
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #FFFFFF;
+    cursor: pointer;
+    box-shadow: 0 3px 10px rgba(158, 11, 15, 0.16);
+    transition: transform 0.2s;
+  }
+
+  .special-ribbon:hover {
+    transform: translateY(-1px);
+  }
+
+  .ribbon-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .ribbon-seal {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    border: 2px solid var(--gold-bright);
+    background: rgba(120, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gold-bright);
+    font-family: var(--font-serif);
+    font-weight: 700;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .ribbon-title {
+    font-family: var(--font-serif);
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    letter-spacing: 1.5px;
+  }
+
+  .ribbon-sub {
+    font-size: 0.88rem;
+    color: #FFF4D8;
+    margin-top: 2px;
+  }
+
+  .ribbon-cta {
+    background: linear-gradient(180deg, #F5D15B 0%, #D4A424 100%);
+    color: #690508;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 2px;
+    font-size: 0.88rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  /* ===== 三栏核心政务板块：通知公告 / 政策解读 / 节点监测 ===== */
+  .three-col-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1.05fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .policy-feature {
+    background: var(--gold-soft);
+    border-left: 3.5px solid var(--red-primary);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    cursor: pointer;
+  }
+
+  .policy-feature-title {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: var(--red-deep);
+    line-height: 1.4;
+    margin-bottom: 4px;
+  }
+
+  .policy-feature-desc {
+    font-size: 0.82rem;
+    color: #555;
+    line-height: 1.45;
+  }
+
+  /* ===== 节点调度面板 ===== */
+  .node-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .node-filter-group {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  .node-filter-btn {
+    padding: 3px 9px;
+    font-size: 0.8rem;
+    border: 1px solid #DDD;
+    background: #FAFAFA;
+    color: #444;
+    border-radius: 2px;
+    transition: all 0.15s;
+  }
+
+  .node-filter-btn.active {
+    background: var(--red-primary);
+    color: #FFFFFF;
+    border-color: var(--red-primary);
+    font-weight: 600;
+  }
+
+  .speed-test-btn {
+    padding: 4px 10px;
+    font-size: 0.8rem;
+    background: var(--gold-soft);
+    border: 1px solid var(--gold-primary);
+    color: var(--red-deep);
+    font-weight: 700;
+    border-radius: 2px;
+  }
+
+  .speed-test-btn:hover {
+    background: #F4E4B4;
+  }
+
+  .node-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .node-row {
+    border: 1px solid #EAEAEA;
+    background: #FCFCFC;
+    padding: 8px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    transition: border-color 0.2s;
+  }
+
+  .node-row:hover {
+    border-color: var(--gold-primary);
+    background: #FFFDF7;
+  }
+
+  .node-info {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .node-name {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #222;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .status-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #1B9E3E;
+    flex-shrink: 0;
+  }
+
+  .status-dot.busy {
+    background: #D9820B;
+  }
+
+  .node-meta {
+    font-size: 0.76rem;
+    color: #777;
+    margin-top: 2px;
+  }
+
+  .node-metrics {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .node-latency {
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #167A30;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .node-latency.warn {
+    color: #C76D00;
+  }
+
+  .load-bar-track {
+    width: 68px;
+    height: 5px;
+    background: #E8E8E8;
+    border-radius: 3px;
+    margin-top: 4px;
+    overflow: hidden;
+  }
+
+  .load-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #C8161D, #E3A72B);
+  }
+
+  /* ===== 政务服务大厅：客户端下载与订阅签发 ===== */
+  .service-hall {
+    margin-bottom: 18px;
+  }
+
+  .client-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+
+  .client-card {
+    border: 1px solid #E4E4E4;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 100%);
+    padding: 16px 12px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+  }
+
+  .client-card:hover {
+    border-color: var(--red-primary);
+    box-shadow: 0 4px 12px rgba(200, 22, 29, 0.1);
+    transform: translateY(-2px);
+  }
+
+  .client-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background: var(--red-light);
+    color: var(--red-primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    border: 1px solid #F3C4C6;
+  }
+
+  .client-name {
+    font-weight: 700;
+    font-size: 0.96rem;
+    color: #222;
+  }
+
+  .client-ver {
+    font-size: 0.78rem;
+    color: #777;
+  }
+
+  .client-btn {
+    margin-top: 4px;
+    width: 100%;
+    padding: 6px 10px;
+    background: var(--red-primary);
+    color: #FFFFFF;
+    font-size: 0.84rem;
+    font-weight: 600;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+
+  .client-btn:hover {
+    background: var(--red-deep);
+  }
+
+  .sub-issuer-bar {
+    background: #FFFDF7;
+    border: 1px solid var(--gold-border);
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .sub-issuer-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .sub-issuer-label {
+    font-weight: 700;
+    color: var(--red-deep);
+    font-size: 0.94rem;
+  }
+
+  .sub-select {
+    padding: 6px 10px;
+    border: 1px solid #CCC;
+    background: #FFFFFF;
+    font-size: 0.86rem;
+    color: #222;
+    border-radius: 2px;
+  }
+
+  .sub-url-box {
+    flex: 1;
+    min-width: 240px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .sub-url-input {
+    flex: 1;
+    padding: 6px 10px;
+    border: 1px solid #D8C58E;
+    background: #FFFFFF;
+    font-family: monospace;
+    font-size: 0.82rem;
+    color: #333;
+    min-width: 0;
+  }
+
+  .sub-copy-btn {
+    background: linear-gradient(180deg, #C8161D 0%, #9E0B0F 100%);
+    color: #FFF5D1;
+    padding: 6px 14px;
+    font-size: 0.84rem;
+    font-weight: 700;
+    border-radius: 2px;
+    white-space: nowrap;
+  }
+
+  /* ===== 纪律监督通报 + 专题专栏（双栏） ===== */
+  .bottom-two-col {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 18px;
+    margin-bottom: 18px;
+  }
+
+  .ccdi-header-tag {
+    font-size: 0.76rem;
+    background: #FFF3F3;
+    color: var(--red-primary);
+    border: 1px solid #F2B8BA;
+    padding: 2px 8px;
+    font-weight: 600;
+  }
+
+  .special-topic-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .topic-card {
+    position: relative;
+    padding: 16px 14px;
+    border: 1px solid var(--gold-border);
+    background: linear-gradient(135deg, #A30B10 0%, #C8161D 100%);
+    color: #FFFFFF;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 102px;
+  }
+
+  .topic-card.gold-theme {
+    background: linear-gradient(135deg, #FFFBF0 0%, #F8EBC7 100%);
+    color: var(--red-deep);
+  }
+
+  .topic-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(158, 11, 15, 0.16);
+  }
+
+  .topic-card-kicker {
+    font-size: 0.74rem;
+    letter-spacing: 1px;
+    opacity: 0.85;
+    margin-bottom: 4px;
+  }
+
+  .topic-card-title {
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  .topic-card-arrow {
+    font-size: 0.78rem;
+    margin-top: 8px;
+    opacity: 0.9;
+  }
+
+  /* ===== 监督举报直通车 ===== */
+  .report-bar {
+    background: #FFFFFF;
+    border: 1px solid var(--border-color);
+    border-left: 5px solid var(--red-primary);
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .report-title {
+    font-family: var(--font-serif);
+    font-size: 1.12rem;
+    font-weight: 700;
+    color: var(--red-deep);
+  }
+
+  .report-desc {
+    font-size: 0.86rem;
+    color: #555;
+    margin-top: 3px;
+  }
+
+  .report-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .btn-official-red {
+    background: var(--red-primary);
+    color: #FFFFFF;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 2px;
+  }
+
+  .btn-official-red:hover {
+    background: var(--red-deep);
+  }
+
+  .btn-official-outline {
+    border: 1px solid var(--red-primary);
+    color: var(--red-primary);
+    background: #FFFFFF;
+    padding: 8px 16px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border-radius: 2px;
+  }
+
+  .btn-official-outline:hover {
+    background: var(--red-light);
+  }
+
+  /* ===== 官方页脚 ===== */
+  .site-footer {
+    background: #EAEAEA;
+    border-top: 4px solid var(--red-primary);
+    padding: 26px 0 30px;
+    color: #444;
+    font-size: 0.84rem;
+  }
+
+  .footer-links-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #D4D4D4;
+  }
+
+  .footer-link-btn {
+    color: #333;
+    font-size: 0.85rem;
+  }
+
+  .footer-link-btn:hover {
+    color: var(--red-primary);
+    text-decoration: underline;
+  }
+
+  .footer-meta-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    text-align: center;
+  }
+
+  .footer-badge-seal {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .footer-text-lines p {
+    line-height: 1.85;
+    color: #555;
+  }
+
+  /* ===== 模态弹窗（红头文件阅读器 / 检索 / 举报） ===== */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.58);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-dialog {
+    background: #FFFFFF;
+    width: 100%;
+    max-width: 780px;
+    max-height: 88vh;
+    display: flex;
+    flex-direction: column;
+    border-top: 5px solid var(--red-primary);
+    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35);
+    overflow: hidden;
+  }
+
+  .modal-header {
+    padding: 14px 20px;
+    background: #FFFDF8;
+    border-bottom: 2px solid var(--red-primary);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .modal-header-title {
+    font-family: var(--font-serif);
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--red-deep);
+  }
+
+  .modal-close {
+    width: 32px;
+    height: 32px;
+    font-size: 1.4rem;
+    color: #666;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 2px;
+  }
+
+  .modal-close:hover {
+    background: var(--red-light);
+    color: var(--red-primary);
+  }
+
+  .modal-body {
+    padding: 22px 26px;
+    overflow-y: auto;
+    flex: 1;
+  }
+
+  .doc-red-head {
+    text-align: center;
+    border-bottom: 3px double var(--red-primary);
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+  }
+
+  .doc-issuer-org {
+    font-family: var(--font-serif);
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--red-primary);
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+  }
+
+  .doc-serial {
+    font-size: 0.84rem;
+    color: #555;
+  }
+
+  .article-title {
+    font-family: var(--font-serif);
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1A1A1A;
+    text-align: center;
+    line-height: 1.4;
+    margin-bottom: 12px;
+  }
+
+  .article-meta {
+    text-align: center;
+    font-size: 0.82rem;
+    color: #777;
+    padding-bottom: 14px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #EAEAEA;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .article-content p {
+    text-indent: 2em;
+    margin-bottom: 14px;
+    font-size: 1rem;
+    line-height: 1.9;
+    color: #222;
+  }
+
+  .article-content .quote-block {
+    text-indent: 0;
+    font-family: var(--font-kai);
+    background: var(--gold-soft);
+    border-left: 4px solid var(--red-primary);
+    padding: 12px 16px;
+    margin: 16px 0;
+    font-size: 1.04rem;
+    color: #550709;
+  }
+
+  .modal-footer {
+    padding: 12px 20px;
+    background: #F8F8F8;
+    border-top: 1px solid #E5E5E5;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+
+  /* 表单样式 */
+  .form-group {
+    margin-bottom: 14px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 5px;
+  }
+
+  .form-control {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid #CCCCCC;
+    border-radius: 2px;
+    font-size: 0.92rem;
+    font-family: inherit;
+  }
+
+  .form-control:focus {
+    outline: none;
+    border-color: var(--red-primary);
+  }
+
+  textarea.form-control {
+    min-height: 100px;
+    resize: vertical;
+  }
+
+  /* Toast 提示 */
+  .toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(138, 9, 13, 0.96);
+    color: #FFF6D6;
+    border: 1px solid var(--gold-bright);
+    padding: 10px 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 3px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+    z-index: 2000;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s ease;
+    max-width: 90vw;
+    text-align: center;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== 响应式适配 ===== */
+  @media (max-width: 1024px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+    }
+    .three-col-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .three-col-grid > :last-child {
+      grid-column: 1 / -1;
+    }
+    .client-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .bottom-two-col {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-inner {
+      padding: 16px 0;
+      gap: 14px;
+    }
+    .brand-emblem {
+      width: 52px;
+      height: 52px;
+    }
+    .brand-main-title {
+      font-size: 1.52rem;
+      letter-spacing: 1.5px;
+    }
+    .brand-sub-title {
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+    .header-search-wrap {
+      width: 100%;
+      align-items: stretch;
+    }
+    .hot-keywords {
+      justify-content: flex-start;
+    }
+    .nav-list {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      padding-bottom: 6px;
+    }
+    .nav-list.open {
+      display: flex;
+    }
+    .nav-item {
+      text-align: left;
+    }
+    .nav-link {
+      padding: 11px 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .mobile-nav-bar {
+      display: flex;
+    }
+    .headline-banner {
+      padding: 16px 14px 12px;
+    }
+    .headline-title {
+      font-size: 1.32rem;
+    }
+    .headline-sublinks {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 8px;
+      text-align: left;
+    }
+    .carousel-box,
+    .carousel-stage {
+      min-height: 265px;
+    }
+    .slide-title {
+      font-size: 1.05rem;
+    }
+    .special-ribbon {
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 15px 16px;
+    }
+    .ribbon-title {
+      font-size: 1.1rem;
+    }
+    .three-col-grid {
+      grid-template-columns: 1fr;
+    }
+    .client-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .special-topic-grid {
+      grid-template-columns: 1fr;
+    }
+    .news-title-text {
+      white-space: normal;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+    }
+    .modal-body {
+      padding: 16px;
+    }
+    .article-title {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+</head>
+<body class="font-md">
+
+  <!-- 顶部政务工具条 -->
+  <div class="top-utility-bar">
+    <div class="container top-utility-inner">
+      <div class="top-date-info">
+        <span class="top-date-tag">欢迎访问习近平VPN官方网站</span>
+        <span id="currentDateText">2026年12月29日 星期二</span>
+      </div>
+      <div class="top-tools">
+        <span>字号：</span>
+        <button type="button" class="top-tool-btn" data-font="font-lg" id="btnFontLg">大</button>
+        <button type="button" class="top-tool-btn active" data-font="font-md" id="btnFontMd">中</button>
+        <button type="button" class="top-tool-btn" data-font="font-sm" id="btnFontSm">小</button>
+        <span class="top-divider">|</span>
+        <button type="button" class="top-tool-btn" id="btnAccessible">关怀版</button>
+        <span class="top-divider">|</span>
+        <button type="button" class="top-tool-btn" id="btnQuickSub">一键签发配置</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 红金通栏页头 -->
+  <header class="site-header" id="top">
+    <div class="header-pattern"></div>
+    <div class="container header-inner">
+      <div class="brand-block">
+        <!-- 红金徽标 SVG -->
+        <svg class="brand-emblem" viewBox="0 0 100 100" aria-hidden="true">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFF0A8"/>
+              <stop offset="50%" stop-color="#E5B93B"/>
+              <stop offset="100%" stop-color="#B8860B"/>
+            </linearGradient>
+            <radialGradient id="redCore" cx="50%" cy="45%" r="55%">
+              <stop offset="0%" stop-color="#E01C24"/>
+              <stop offset="100%" stop-color="#8A070B"/>
+            </radialGradient>
+          </defs>
+          <circle cx="50" cy="50" r="46" fill="url(#redCore)" stroke="url(#goldGrad)" stroke-width="4"/>
+          <circle cx="50" cy="50" r="39" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 2"/>
+          <!-- 地球经纬线 -->
+          <ellipse cx="50" cy="50" rx="16" ry="30" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" opacity="0.9"/>
+          <ellipse cx="50" cy="50" rx="30" ry="12" fill="none" stroke="url(#goldGrad)" stroke-width="1.6" opacity="0.9"/>
+          <line x1="20" y1="50" x2="80" y2="50" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <line x1="50" y1="20" x2="50" y2="80" stroke="url(#goldGrad)" stroke-width="1.5"/>
+          <!-- 中心五角星 -->
+          <polygon points="50,31 54.6,43.5 68,43.5 57.2,51.5 61.3,64 50,56.3 38.7,64 42.8,51.5 32,43.5 45.4,43.5" fill="url(#goldGrad)"/>
+        </svg>
+        <div class="brand-titles">
+          <h1 class="brand-main-title">习近平<span class="gold-accent">VPN</span>官方网站</h1>
+          <p class="brand-sub-title">新时代跨境网络互联互通综合服务平台 · 全球骨干节点统筹调度中心</p>
+        </div>
+      </div>
+
+      <div class="header-search-wrap">
+        <form class="search-form" id="searchForm">
+          <input type="text" class="search-input" id="searchInput" placeholder="检索要闻、通知公告、节点状态、协议标准..." aria-label="站内检索">
+          <button type="submit" class="search-submit">站内检索</button>
+        </form>
+        <div class="hot-keywords">
+          <span>热搜词：</span>
+          <button type="button" class="hot-kw-btn" data-kw="量子抗性">量子抗性</button>
+          <button type="button" class="hot-kw-btn" data-kw="元旦">元旦保障</button>
+          <button type="button" class="hot-kw-btn" data-kw="IEPL">IEPL专线</button>
+          <button type="button" class="hot-kw-btn" data-kw="通报">运维通报</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主导航栏 -->
+  <nav class="main-nav" aria-label="主导航">
+    <div class="container nav-inner" style="flex-direction: column;">
+      <div class="mobile-nav-bar">
+        <span class="mobile-nav-current" id="mobileNavCurrent">栏目导航 · 首页</span>
+        <button type="button" class="mobile-menu-toggle" id="mobileMenuBtn" aria-expanded="false">
+          <span>☰ 展开栏目</span>
+        </button>
+      </div>
+      <ul class="nav-list" id="navList">
+        <li class="nav-item"><a href="#top" class="nav-link active" data-nav="首页">首页</a></li>
+        <li class="nav-item"><a href="#newsSection" class="nav-link" data-nav="要闻动态">要闻动态</a></li>
+        <li class="nav-item"><a href="#noticeSection" class="nav-link" data-nav="通知公告">通知公告</a></li>
+        <li class="nav-item"><a href="#policySection" class="nav-link" data-nav="政策解读">政策解读</a></li>
+        <li class="nav-item"><a href="#nodeSection" class="nav-link" data-nav="节点调度">节点调度</a></li>
+        <li class="nav-item"><a href="#clientSection" class="nav-link" data-nav="客户端下载">客户端下载</a></li>
+        <li class="nav-item"><a href="#disciplineSection" class="nav-link" data-nav="纪律通报">纪律通报</a></li>
+        <li class="nav-item"><a href="#reportSection" class="nav-link" data-nav="监督举报">监督举报</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="container main-content">
+
+    <!-- 大头条横幅 -->
+    <section class="headline-banner" aria-label="头条要闻">
+      <div class="headline-kicker">重 要 部 署</div>
+      <h2 class="headline-title" data-article-id="headline-1">
+        全面推进跨境网络基础设施现代化 为构建人类命运共同体提供高水平加密传输保障
+      </h2>
+      <div class="headline-sublinks">
+        <button type="button" class="headline-sublink" data-article-id="sub-1"><strong>【专题】</strong>“十五五”全球低延迟骨干专线建设总体规划印发</button>
+        <button type="button" class="headline-sublink" data-article-id="sub-2"><strong>【评论】</strong>以“零丢包、零卡顿”过硬作风抓好晚高峰调度</button>
+        <button type="button" class="headline-sublink" data-article-id="sub-3"><strong>【图解】</strong>一图读懂新一代抗量子加密隧道协议核心指标</button>
+      </div>
+    </section>
+
+    <!-- 第一屏：焦点轮播 + 要闻动态 -->
+    <section class="hero-grid" id="newsSection">
+      <!-- 左侧焦点图轮播 -->
+      <div class="carousel-box" aria-label="焦点图集">
+        <div class="carousel-controls" id="carouselControls">
+          <button type="button" class="carousel-dot active" data-slide="0">1</button>
+          <button type="button" class="carousel-dot" data-slide="1">2</button>
+          <button type="button" class="carousel-dot" data-slide="2">3</button>
+          <button type="button" class="carousel-dot" data-slide="3">4</button>
+        </div>
+        <div class="carousel-stage" id="carouselStage">
+          <!-- Slide 1 -->
+          <div class="carousel-slide active" data-article-id="headline-1">
+            <svg class="slide-graphic" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="s1bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#8A070B"/>
+                  <stop offset="55%" stop-color="#C8161D"/>
+                  <stop offset="100%" stop-color="#5C0406"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#s1bg)"/>
+              <circle cx="400" cy="200" r="145" fill="none" stroke="#F2C94C" stroke-width="1.5" opacity="0.35"/>
+              <circle cx="400" cy="200" r="105" fill="none" stroke="#F2C94C" stroke-width="1.2" stroke-dasharray="6 4" opacity="0.5"/>
+              <path d="M80 260 Q 250 110 400 200 T 720 140" fill="none" stroke="#F2C94C" stroke-width="2.5" opacity="0.8"/>
+              <path d="M100 150 Q 280 290 400 200 T 700 250" fill="none" stroke="#FFE89E" stroke-width="1.8" opacity="0.65"/>
+              <circle cx="230" cy="185" r="6" fill="#F2C94C"/>
+              <circle cx="400" cy="200" r="10" fill="#FFE89E"/>
+              <circle cx="570" cy="168" r="6" fill="#F2C94C"/>
+              <circle cx="660" cy="235" r="5" fill="#F2C94C"/>
+              <text x="400" y="92" text-anchor="middle" fill="#FFE89E" font-family="SimSun, serif" font-size="22" font-weight="bold" letter-spacing="6" opacity="0.92">互联互通 · 稳健致远</text>
+            </svg>
+            <div class="slide-caption-bar">
+              <span class="slide-tag">要闻聚焦</span>
+              <div class="slide-title">2026年全国跨境网络骨干调度工作会议在京召开</div>
+              <div class="slide-desc">会议强调要统筹安全与发展，全面提升亚太、欧美主干传输带宽冗余与抗干扰能力。</div>
+            </div>
+          </div>
+          <!-- Slide 2 -->
+          <div class="carousel-slide" data-article-id="news-2">
+            <svg class="slide-graphic" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="s2bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6F060A"/>
+                  <stop offset="50%" stop-color="#A80F15"/>
+                  <stop offset="100%" stop-color="#2D0406"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#s2bg)"/>
+              <g stroke="#F2C94C" opacity="0.28" stroke-width="1">
+                <line x1="0" y1="90" x2="800" y2="90"/>
+                <line x1="0" y1="180" x2="800" y2="180"/>
+                <line x1="0" y1="270" x2="800" y2="270"/>
+                <line x1="160" y1="0" x2="160" y2="450"/>
+                <line x1="320" y1="0" x2="320" y2="450"/>
+                <line x1="480" y1="0" x2="480" y2="450"/>
+                <line x1="640" y1="0" x2="640" y2="450"/>
+              </g>
+              <rect x="260" y="110" width="280" height="140" rx="4" fill="rgba(0,0,0,0.28)" stroke="#F2C94C" stroke-width="2"/>
+              <text x="400" y="165" text-anchor="middle" fill="#F2C94C" font-family="SimSun, serif" font-size="30" font-weight="bold" letter-spacing="4">99.98%</text>
+              <text x="400" y="210" text-anchor="middle" fill="#FFF3CF" font-size="16" letter-spacing="2">全年核心节点综合在线率</text>
+            </svg>
+            <div class="slide-caption-bar">
+              <span class="slide-tag">运行通报</span>
+              <div class="slide-title">2026年度全网节点服务质量白皮书正式发布</div>
+              <div class="slide-desc">亚太重点方向平均往返时延降至 42ms，晚高峰丢包率连续六个季度保持在 0.05% 以下。</div>
+            </div>
+          </div>
+          <!-- Slide 3 -->
+          <div class="carousel-slide" data-article-id="sub-3">
+            <svg class="slide-graphic" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="s3bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#870B10"/>
+                  <stop offset="100%" stop-color="#4A0508"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#s3bg)"/>
+              <polygon points="400,70 490,122 490,226 400,278 310,226 310,122" fill="rgba(242,201,76,0.12)" stroke="#F2C94C" stroke-width="2.5"/>
+              <polygon points="400,105 460,140 460,208 400,243 340,208 340,140" fill="rgba(242,201,76,0.18)" stroke="#FFE89E" stroke-width="1.5"/>
+              <text x="400" y="182" text-anchor="middle" fill="#FFE89E" font-family="SimSun, serif" font-size="22" font-weight="bold" letter-spacing="3">国密抗量子隧道</text>
+            </svg>
+            <div class="slide-caption-bar">
+              <span class="slide-tag">技术创新</span>
+              <div class="slide-title">新一代自主可控加密传输协议 v6.4 完成全网试点部署</div>
+              <div class="slide-desc">全面支持零往返握手与智能动态分流，显著提升复杂网络环境下的连通稳定性。</div>
+            </div>
+          </div>
+          <!-- Slide 4 -->
+          <div class="carousel-slide" data-article-id="notice-1">
+            <svg class="slide-graphic" viewBox="0 0 800 450" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <linearGradient id="s4bg" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#A80E14"/>
+                  <stop offset="100%" stop-color="#690609"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#s4bg)"/>
+              <circle cx="400" cy="175" r="88" fill="none" stroke="#F2C94C" stroke-width="3" opacity="0.7"/>
+              <text x="400" y="168" text-anchor="middle" fill="#F2C94C" font-family="SimSun, serif" font-size="28" font-weight="bold" letter-spacing="4">2027 元旦</text>
+              <text x="400" y="205" text-anchor="middle" fill="#FFF3D1" font-size="16" letter-spacing="3">全天候值班值守保障专项机制</text>
+            </svg>
+            <div class="slide-caption-bar">
+              <span class="slide-tag">节日保障</span>
+              <div class="slide-title">关于做好2027年元旦期间全球骨干节点安全稳定运行的通知</div>
+              <div class="slide-desc">严格落实 7×24 小时三级联动值守制度，确保节假日期间科研、办公与跨境访问畅通无阻。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧要闻动态 Tab 列表 -->
+      <div class="gov-card">
+        <div class="section-head">
+          <div class="section-tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-news-tab="yaowen">要闻动态</button>
+            <button type="button" class="tab-btn" data-news-tab="bushu">重要部署</button>
+            <button type="button" class="tab-btn" data-news-tab="yunwei">基层运维</button>
+          </div>
+          <button type="button" class="more-link" id="btnMoreNews">更多 &raquo;</button>
+        </div>
+        <ul class="news-list" id="mainNewsList"></ul>
+      </div>
+    </section>
+
+    <!-- 中部红金专项行动通栏 -->
+    <section class="special-ribbon" data-article-id="special-action" aria-label="专项行动">
+      <div class="ribbon-left">
+        <div class="ribbon-seal">专项</div>
+        <div>
+          <div class="ribbon-title">深入开展“清朗提速 · 稳连护航”百日攻坚专项行动</div>
+          <div class="ribbon-sub">聚焦群众反映强烈的晚高峰绕路、节点虚标、断流重连等突出问题，动真碰硬抓好整改落实</div>
+        </div>
+      </div>
+      <span class="ribbon-cta">查看专题部署 &raquo;</span>
+    </section>
+
+    <!-- 三栏核心政务区：通知公告 / 政策解读 / 节点实时调度 -->
+    <section class="three-col-grid">
+      <!-- 通知公告 -->
+      <div class="gov-card" id="noticeSection">
+        <div class="section-head">
+          <h3 class="section-title">通知公告</h3>
+          <button type="button" class="more-link" data-search-cat="通知公告">全部公告 &raquo;</button>
+        </div>
+        <ul class="news-list" id="noticeList"></ul>
+      </div>
+
+      <!-- 政策解读 -->
+      <div class="gov-card" id="policySection">
+        <div class="section-head">
+          <h3 class="section-title">政策解读</h3>
+          <button type="button" class="more-link" data-search-cat="政策解读">权威发布 &raquo;</button>
+        </div>
+        <div class="policy-feature" data-article-id="policy-1">
+          <div class="policy-feature-title">《关于进一步规范跨境学术与科研网络加速服务的指导意见》权威解读</div>
+          <div class="policy-feature-desc">统筹兼顾传输效率与合规底线，明确个人科研、外贸协同及海外文献检索三类重点保障通道。</div>
+        </div>
+        <ul class="news-list" id="policyList"></ul>
+      </div>
+
+      <!-- 节点实时调度监测 -->
+      <div class="gov-card" id="nodeSection">
+        <div class="section-head">
+          <h3 class="section-title">全球节点调度</h3>
+          <button type="button" class="speed-test-btn" id="btnSpeedTest">↻ 实时测速</button>
+        </div>
+        <div class="node-toolbar">
+          <div class="node-filter-group" id="nodeFilterGroup">
+            <button type="button" class="node-filter-btn active" data-region="all">全部</button>
+            <button type="button" class="node-filter-btn" data-region="asia">亚太</button>
+            <button type="button" class="node-filter-btn" data-region="west">欧美</button>
+            <button type="button" class="node-filter-btn" data-region="iepl">专线</button>
+          </div>
+          <span style="font-size:0.76rem;color:#777;" id="nodeUpdateTime">更新于 12:25</span>
+        </div>
+        <div class="node-list" id="nodeList"></div>
+      </div>
+    </section>
+
+    <!-- 政务服务大厅式：客户端下载与订阅配置签发 -->
+    <section class="gov-card service-hall" id="clientSection">
+      <div class="section-head">
+        <h3 class="section-title">官方客户端下载与配置签发大厅</h3>
+        <span style="font-size:0.82rem;color:#666;">统一数字签名认证 · 全平台适配</span>
+      </div>
+      <div class="client-grid">
+        <div class="client-card">
+          <div class="client-icon">Win</div>
+          <div class="client-name">Windows 政企版</div>
+          <div class="client-ver">v6.4.2 (x64 / ARM64)</div>
+          <button type="button" class="client-btn" data-download="Windows 政企版 v6.4.2">下载安装包</button>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">Mac</div>
+          <div class="client-name">macOS 桌面端</div>
+          <div class="client-ver">v6.4.2 (通用二进制)</div>
+          <button type="button" class="client-btn" data-download="macOS 桌面端 v6.4.2">下载 DMG</button>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">And</div>
+          <div class="client-name">Android 移动端</div>
+          <div class="client-ver">v6.4.0 (支持鸿蒙兼容)</div>
+          <button type="button" class="client-btn" data-download="Android 移动端 v6.4.0">下载 APK</button>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">iOS</div>
+          <div class="client-name">iOS / iPadOS</div>
+          <div class="client-ver">v6.4.1 (统一配置文件)</div>
+          <button type="button" class="client-btn" data-download="iOS / iPadOS 配置文件 v6.4.1">获取安装指引</button>
+        </div>
+        <div class="client-card">
+          <div class="client-icon">Lin</div>
+          <div class="client-name">Linux / 网关固件</div>
+          <div class="client-ver">v6.4.2 (CLI / OpenWrt)</div>
+          <button type="button" class="client-btn" data-download="Linux / OpenWrt 固件 v6.4.2">下载部署包</button>
+        </div>
+      </div>
+
+      <div class="sub-issuer-bar">
+        <div class="sub-issuer-left">
+          <span class="sub-issuer-label">标准订阅地址签发：</span>
+          <select class="sub-select" id="subProtocolSelect" aria-label="选择协议标准">
+            <option value="clash">标准分流配置（Clash Meta）</option>
+            <option value="singbox">新一代内核配置（Sing-box）</option>
+            <option value="v2ray">通用加密订阅（VLESS Reality）</option>
+          </select>
+        </div>
+        <div class="sub-url-box">
+          <input type="text" class="sub-url-input" id="subUrlInput" readonly value="https://sub.xijinping-vpn.org.cn/api/v6/profile?mode=clash&region=global&sig=20261229A">
+          <button type="button" class="sub-copy-btn" id="btnCopySub">复制订阅地址</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 纪律通报 + 专题专栏 -->
+    <section class="bottom-two-col" id="disciplineSection">
+      <!-- 纪律审查与运维通报 -->
+      <div class="gov-card">
+        <div class="section-head">
+          <h3 class="section-title">纪律审查与运维通报</h3>
+          <span class="ccdi-header-tag">风清气正 · 严明纪律</span>
+        </div>
+        <ul class="news-list" id="disciplineList"></ul>
+      </div>
+
+      <!-- 专题专栏 -->
+      <div class="gov-card">
+        <div class="section-head">
+          <h3 class="section-title">专题专栏</h3>
+          <span style="font-size:0.82rem;color:#777;">学深悟透 · 狠抓落实</span>
+        </div>
+        <div class="special-topic-grid">
+          <div class="topic-card" data-article-id="topic-1">
+            <div>
+              <div class="topic-card-kicker">核心文献库</div>
+              <div class="topic-card-title">新时代跨境传输协议标准汇编（2026版）</div>
+            </div>
+            <div class="topic-card-arrow">进入专题 &rarr;</div>
+          </div>
+          <div class="topic-card gold-theme" data-article-id="topic-2">
+            <div>
+              <div class="topic-card-kicker">技术公开课</div>
+              <div class="topic-card-title">BGP智能路由与晚高峰拥塞治理实务</div>
+            </div>
+            <div class="topic-card-arrow">在线学习 &rarr;</div>
+          </div>
+          <div class="topic-card gold-theme" data-article-id="topic-3">
+            <div>
+              <div class="topic-card-kicker">答疑解惑</div>
+              <div class="topic-card-title">个人终端配置与DNS防泄漏常见问题解答</div>
+            </div>
+            <div class="topic-card-arrow">查看指南 &rarr;</div>
+          </div>
+          <div class="topic-card" data-article-id="topic-4">
+            <div>
+              <div class="topic-card-kicker">建言献策</div>
+              <div class="topic-card-title">“我为十五五节点扩容献一策”群众征集</div>
+            </div>
+            <div class="topic-card-arrow">参与建言 &rarr;</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 监督举报与故障直报 -->
+    <section class="report-bar" id="reportSection">
+      <div>
+        <div class="report-title">节点质量监督与违规行为举报直通车</div>
+        <div class="report-desc">受理节点失联、带宽缩水、晚高峰严重丢包及运维人员不作为、慢作为等问题的实名或匿名反映，24小时内流转核查。</div>
+      </div>
+      <div class="report-actions">
+        <button type="button" class="btn-official-red" id="btnOpenReport">我要反映问题 / 举报</button>
+        <button type="button" class="btn-official-outline" data-article-id="notice-3">查看受理与核查办法</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 官方页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-links-row">
+        <button type="button" class="footer-link-btn" data-article-id="about-site">关于本平台</button>
+        <button type="button" class="footer-link-btn" data-article-id="policy-1">服务规范与章程</button>
+        <button type="button" class="footer-link-btn" data-article-id="topic-3">客户端使用手册</button>
+        <button type="button" class="footer-link-btn" data-article-id="notice-1">节假日值守安排</button>
+        <button type="button" class="footer-link-btn" id="footerReportBtn">意见建议与监督举报</button>
+      </div>
+      <div class="footer-meta-wrap">
+        <div class="footer-badge-seal">
+          <!-- 政务风格红金徽章标识 -->
+          <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
+            <rect x="4" y="4" width="56" height="56" rx="6" fill="#C8161D" stroke="#D4AF37" stroke-width="2.5"/>
+            <text x="32" y="29" text-anchor="middle" fill="#FFE89E" font-family="SimSun, serif" font-size="14" font-weight="bold">网络</text>
+            <text x="32" y="47" text-anchor="middle" fill="#FFFFFF" font-family="SimSun, serif" font-size="14" font-weight="bold">通达</text>
+          </svg>
+        </div>
+        <div class="footer-text-lines">
+          <p>主办单位：新时代跨境网络互联互通统筹委员会办公室 &nbsp;|&nbsp; 运行维护：全球低延迟骨干网调度中心</p>
+          <p>平台标识码：XJVPN-2026-0001 &nbsp;|&nbsp; 建议使用 1280×768 及以上分辨率或移动端主流浏览器访问</p>
+          <p>版权所有 © 习近平VPN官方网站 &nbsp; 保留一切权利</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 通用红头文件 / 新闻阅读弹窗 -->
+  <div class="modal-backdrop" id="articleModal" role="dialog" aria-modal="true" aria-labelledby="modalHeaderTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-header-title" id="modalHeaderTitle">官方发布正文</span>
+        <button type="button" class="modal-close" id="btnCloseArticle" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body" id="articleModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-official-outline" id="btnPrintArticle">打印本文</button>
+        <button type="button" class="btn-official-red" id="btnCloseArticleBottom">关闭窗口</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 监督举报 / 故障直报弹窗 -->
+  <div class="modal-backdrop" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal-dialog" style="max-width: 600px;">
+      <div class="modal-header">
+        <span class="modal-header-title" id="reportModalTitle">节点质量监督与问题直报单</span>
+        <button type="button" class="modal-close" id="btnCloseReport" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="reportForm">
+          <div class="form-group">
+            <label class="form-label" for="reportCategory">反映事项类别</label>
+            <select class="form-control" id="reportCategory" required>
+              <option value="节点高延迟或丢包">节点高延迟或晚高峰丢包</option>
+              <option value="节点失联无法握手">节点失联或无法完成隧道握手</option>
+              <option value="客户端适配故障">客户端兼容性或分流规则异常</option>
+              <option value="运维作风监督举报">运维作风问题及虚标线路举报</option>
+              <option value="扩容与节点建设建言">“十五五”节点扩容与线路建设建言</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reportNode">涉及节点或区域</label>
+            <input type="text" class="form-control" id="reportNode" placeholder="例如：东京一号骨干节点 / 深港专线" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reportDetail">具体情况说明</label>
+            <textarea class="form-control" id="reportDetail" placeholder="请如实填写发生时段、运营商网络环境及具体现象，以便调度中心精准排查..." required></textarea>
+          </div>
+          <div id="reportReceiptBox" style="display:none; background:#FFFDF4; border:1px solid #D4AF37; padding:12px; margin-bottom:12px; font-size:0.88rem; color:#5A0709;"></div>
+          <div style="display:flex; justify-content:flex-end; gap:10px;">
+            <button type="button" class="btn-official-outline" id="btnCancelReport">取消</button>
+            <button type="submit" class="btn-official-red">提交受理</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 提示 -->
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  // ===== 全站官方文章数据库 =====
+  const ARTICLES = {
+    'headline-1': {
+      category: '重要部署',
+      org: '新时代跨境网络互联互通统筹委员会',
+      serial: '新网统发〔2026〕48号',
+      title: '全面推进跨境网络基础设施现代化 为构建人类命运共同体提供高水平加密传输保障',
+      date: '2026-12-29',
+      source: '本网综合报道',
+      paragraphs: [
+        '2026年全国跨境网络骨干调度工作会议28日在京召开。会议深入总结了“十四五”以来全球加速节点统筹布局取得的阶段性成效，系统部署了2027年及“十五五”时期跨境加密传输基础设施现代化建设重点任务。',
+        '会议指出，当前全球数字经济深度融合，科研协同、国际贸易、文化交流对低延迟、高可靠、抗干扰的跨境网络通道提出了更高要求。各运维分部必须牢牢把握高质量发展这一首要任务，坚持统筹安全与效率，坚决打赢晚高峰拥塞治理攻坚战。'
+      ],
+      quote: '“要始终坚持以人民群众顺畅冲浪的获得感为检验标准，做到主干链路有冗余、突发波动有预案、节点调度有章法，以扎实过硬的技术底座服务对外开放大局。”',
+      paragraphsAfter: [
+        '会议明确，2027年将重点实施三大工程：一是亚太与欧亚海陆缆多路由灾备扩容工程，新增 12 个省级直连入口与 18 个海外核心枢纽；二是新一代抗量子加密隧道协议全面推广工程，实现全平台客户端无缝升级；三是运维作风专项督查工程，建立节点延迟、在线率月度排名与末位约谈机制。',
+        '各节点责任单位负责同志、骨干网技术专家及群众监督员代表参加了会议。'
+      ]
+    },
+    'sub-1': {
+      category: '专题规划',
+      org: '全球低延迟骨干网调度中心',
+      serial: '网调规〔2026〕19号',
+      title: '“十五五”全球低延迟骨干专线建设总体规划印发',
+      date: '2026-12-27',
+      source: '规划发展司',
+      paragraphs: [
+        '近日，《“十五五”全球低延迟骨干专线建设总体规划》正式印发实施。规划提出，到2030年，基本建成覆盖五大洲、贯通主要国际互联网交换中心（IXP）的高韧性跨境传输骨干网。',
+        '规划明确，优先加密东京、大阪、新加坡、香港、法兰克福及北美西海岸六大核心节点集群，推行“IEPL专线主干+智能BGP多线兜底”的双循环架构，确保任何单一海缆发生故障时，业务可在 300 毫秒内自动切换至备用路由。'
+      ],
+      quote: '“规划强调，严禁盲目铺摊子、搞形象节点，所有新建机房必须通过72小时满载压测与晚高峰实网验收。”',
+      paragraphsAfter: [
+        '下一步，调度中心将按季度公布规划落地进度表，主动接受广大用户监督。'
+      ]
+    },
+    'sub-2': {
+      category: '本网评论',
+      org: '本网评论员文章',
+      serial: '网评〔2026〕第112期',
+      title: '以“零丢包、零卡顿”过硬作风抓好晚高峰调度',
+      date: '2026-12-28',
+      source: '习近平VPN官方网站评论部',
+      paragraphs: [
+        '每逢晚间20时至23时用网高峰，国际出口流量骤增，正是检验各运维分部能力作风的“试金石”。个别节点平时测速风光无限，一到晚高峰便丢包飙升、视频转圈，群众对此深恶痛绝。',
+        '带宽不是喊出来的，稳定是调出来的。抓好晚高峰保障，不能靠事后发一纸轻飘飘的道歉公告，必须把功夫下在平时：提前做好流量潮汐预测，动态开启弹性带宽，坚决杜绝超售透支与“僵尸节点”充数。'
+      ],
+      quote: '“每一毫秒的延迟下降，背后都是运维干部沉下心来查路由、抓细节的务实担当。”',
+      paragraphsAfter: [
+        '全网上下要以此次百日攻坚为契机，把“零丢包、零卡顿”从口号变为硬指标、硬约束，以实实在在的流畅体验赢得群众口碑。'
+      ]
+    },
+    'sub-3': {
+      category: '政策解读',
+      org: '协议技术标准化工作组',
+      serial: '技标解〔2026〕09号',
+      title: '一图读懂：新一代抗量子加密隧道协议核心指标',
+      date: '2026-12-26',
+      source: '技术研发中心',
+      paragraphs: [
+        '近期全网试点部署的 v6.4 新一代加密传输协议，围绕“抗探测、低开销、快握手”三大目标进行了全面升级。',
+        '核心指标包括：一、采用混合后量子密钥协商机制，显著提升长期密文安全性；二、支持 0-RTT 快速恢复，移动网络在 Wi-Fi 与 5G 切换时不断连；三、内置智能分流引擎，国内常用政务与生活服务直连不绕路，跨境访问精准走最优专线。'
+      ],
+      quote: '“升级至 v6.4 客户端后，用户无需手动调整复杂参数，系统将自动匹配所在地区的最佳接入入口。”',
+      paragraphsAfter: [
+        '旧版 v5.x 客户端将于2027年3月底逐步停止维护，请广大用户及时前往官方下载大厅完成更新。'
+      ]
+    },
+    'news-2': {
+      category: '要闻动态',
+      org: '服务质量监测办公室',
+      serial: '网监报〔2026〕31号',
+      title: '2026年度全网节点服务质量白皮书正式发布',
+      date: '2026-12-25',
+      source: '运行监测处',
+      paragraphs: [
+        '白皮书显示，2026年全年，平台核心节点综合在线率达到 99.98%，较上年提升 0.14 个百分点；亚太主要方向平均往返时延（RTT）降至 42ms，欧美主干方向平均时延稳定在 138ms 以内。',
+        '全年累计完成自动化路由纠偏 14.6 万次，成功抵御大规模流量异常冲击 320 余起，未发生一起重大责任中断事件。'
+      ],
+      quote: '“数据表明，多入口负载均衡与边缘节点下沉策略已全面显现成效。”',
+      paragraphsAfter: [
+        '白皮书同时指出了部分冷门小众地区节点晚间抖动偏大的短板，已列入2027年一季度重点整改清单。'
+      ]
+    },
+    'news-3': {
+      category: '要闻动态',
+      org: '华南节点运维分部',
+      serial: '运维简报〔2026〕84号',
+      title: '深港跨境双活专线完成扩容 峰值吞吐能力翻番',
+      date: '2026-12-24',
+      source: '华南调度站',
+      paragraphs: [
+        '12月23日凌晨，深港跨境双活 IEPL 专线顺利完成光模块割接与扩容升级。升级后，单集群峰值吞吐能力实现翻番，并全面接入双运营商异地容灾保护。',
+        '本次割接采取“无感灰度切换”方案，全程未对在线用户造成断流影响，华南及周边省份访问亚太节点的平均时延进一步下降约 6 毫秒。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'news-4': {
+      category: '要闻动态',
+      org: '技术安全审查委员会',
+      serial: '安审通〔2026〕16号',
+      title: '全平台客户端通过第三方开源代码安全与无日志专项审计',
+      date: '2026-12-21',
+      source: '安全审计办公室',
+      paragraphs: [
+        '经独立第三方安全机构为期 45 天的代码核验与内存取证测试，习近平VPN官方网站发布的 Windows、macOS、Android、iOS 及 Linux 全系列客户端均顺利通过“零业务日志留存”与加密实现完整性审计。',
+        '审计报告确认，客户端不采集用户浏览记录、DNS查询历史及源IP映射信息，所有本地配置文件均采用高强度本地加密存储。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'news-5': {
+      category: '重要部署',
+      org: '统筹委员会办公室',
+      serial: '新网办〔2026〕41号',
+      title: '建立“片区包干、责任到人”骨干节点运维网格化管理制度',
+      date: '2026-12-19',
+      source: '组织人事与运维司',
+      paragraphs: [
+        '为彻底根治“出了故障互相推诿、节点掉线无人问津”的顽疾，统筹委办公室决定自2027年1月1日起全面推行节点运维网格化包干制度。',
+        '全球 68 个骨干节点全部明确第一责任人与技术联络员，实行故障响应“5分钟接单、15分钟定位、30分钟恢复”的硬性时限考核。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'news-6': {
+      category: '基层运维',
+      org: '关西及东亚节点工作站',
+      serial: '一线报道〔2026〕52号',
+      title: '扎根机房一线：记大阪关西备用节点“零失误”值守班组',
+      date: '2026-12-18',
+      source: '本网记者',
+      paragraphs: [
+        '在不久前太平洋海底光缆突发波动的深夜，大阪关西备用节点值守班组仅用 42 秒便完成全量备用路由拉起与流量牵引，稳稳承接了数十万并发连接。',
+        '班组坚持每日巡检光衰指标、每周演练断纤预案，连续 900 余天保持运行“零失误”，被评为2026年度全网标兵班组。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'special-action': {
+      category: '专项行动',
+      org: '专项行动领导小组办公室',
+      serial: '清朗提速〔2026〕01号',
+      title: '深入开展“清朗提速 · 稳连护航”百日攻坚专项行动实施方案',
+      date: '2026-12-22',
+      source: '专项行动办公室',
+      paragraphs: [
+        '为切实解决部分区域晚高峰延迟高、个别线路绕路美国、节点命名与实际承载不符等群众急难愁盼问题，决定自2026年12月至2027年3月在全网开展“清朗提速 · 稳连护航”百日攻坚专项行动。',
+        '行动聚焦四项重点任务：一是全面清退性能不达标的老旧机房；二是严格核验 IEPL/IPLC 专线资质，杜绝拿普通公网线路冒充专线；三是优化移动端弱网重连算法；四是开通群众直报绿色通道，对核实的问题限期销号。'
+      ],
+      quote: '“坚持问题导向、结果导向，不搞花架子，用实打实的测速曲线和零断流体验向群众交卷。”',
+      paragraphsAfter: []
+    },
+    'notice-1': {
+      category: '通知公告',
+      org: '全球低延迟骨干网调度中心',
+      serial: '网调告〔2026〕66号',
+      title: '【通告】关于做好2027年元旦期间全球骨干节点值班值守与带宽保障的通知',
+      date: '2026-12-28',
+      source: '调度中心综合处',
+      paragraphs: [
+        '2027年元旦假期临近，预计跨境影音、海外联络及远程办公流量将出现阶段性高峰。现就节日期间保障工作通知如下：',
+        '一、自2026年12月31日18:00至2027年1月4日09:00，全网进入一级保障状态，亚太及欧美重点节点自动开启 30% 弹性冗余带宽。二、暂停一切非紧急计划性割接维护。三、如遇局部路由波动，请用户优先切换至带有“专线”标识的节点，或通过官网直通车实时反馈。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'notice-2': {
+      category: '通知公告',
+      org: '网络升级工程指挥部',
+      serial: '网升告〔2026〕59号',
+      title: '【维护】关于开展全网骨干节点 IPv6 双栈深度优化改造的公告',
+      date: '2026-12-23',
+      source: '基础架构组',
+      paragraphs: [
+        '为顺应下一代互联网发展趋势，调度中心已于近期完成 94% 骨干节点的 IPv6 原生双栈部署。剩余 6% 欧洲边缘节点将于2027年1月6日凌晨 02:00—04:00 进行窗口期升级。',
+        '升级期间启用智能热备接管，整体业务不受影响。建议校园网及纯 IPv6 环境用户在客户端设置中开启“优先 IPv6 接入”选项。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'notice-3': {
+      category: '通知公告',
+      org: '纪律督查与用户权益保障处',
+      serial: '纪保发〔2026〕24号',
+      title: '【办法】节点质量群众监督举报受理与限时核查工作办法（试行）',
+      date: '2026-12-17',
+      source: '监督保障处',
+      paragraphs: [
+        '为畅通群众监督渠道，凡通过本平台“监督举报直通车”提交的节点故障、带宽缩水或运维作风问题，系统均自动生成唯一受理编号。',
+        '核查处须在 24 小时内完成初核分办，一般技术故障 48 小时内办结并回访；涉及弄虚作假、虚标线路的纪律问题，一律提级核查、公开通报。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'notice-4': {
+      category: '通知公告',
+      org: '客户端发布中心',
+      serial: '软发告〔2026〕18号',
+      title: '【升级】官方客户端 v6.4.2 正式版发布及旧版本兼容周期说明',
+      date: '2026-12-12',
+      source: '软件工程处',
+      paragraphs: [
+        '习近平VPN官方客户端 v6.4.2 正式版现已上架下载大厅。本次更新重点修复了部分笔记本休眠唤醒后路由表未及时刷新的问题，并优化了低电量模式下的内存占用。',
+        '请认准官方网站下载并核验 SHA-256 校验值，切勿从非官方渠道下载来历不明的修改版程序。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'policy-1': {
+      category: '政策解读',
+      org: '政策法规与标准研究院',
+      serial: '政研解〔2026〕15号',
+      title: '《关于进一步规范跨境学术与科研网络加速服务的指导意见》权威解读',
+      date: '2026-12-26',
+      source: '政策研究室',
+      paragraphs: [
+        '《指导意见》立足高校科研、跨境电商、开源软件协作等正当高频需求，提出“分类保障、智能分流、绿色安全”的十二字工作方针。',
+        '针对科研人员检索海外文献、同步大型代码仓库的痛点，平台专门划拨高吞吐科研保障通道，并内置全球主流学术数据库与开源镜像站的精准分流规则，兼顾访问速度与流量集约利用。'
+      ],
+      quote: '“好的网络规则，应当像润物无声的春雨——国内网站毫秒直达，海外资料顺畅无阻。”',
+      paragraphsAfter: []
+    },
+    'policy-2': {
+      category: '政策解读',
+      org: '骨干网架构专家组',
+      serial: '专访〔2026〕28号',
+      title: '专家访谈：为什么坚持“专线直连+动态分流”双循环架构？',
+      date: '2026-12-20',
+      source: '本网专访',
+      paragraphs: [
+        '首席架构师在访谈中指出，单一依赖公网直连容易在晚高峰遭遇跨网拥塞，而全部流量一刀切走海外转发则会拖慢国内日常应用。',
+        '“专线直连+动态分流”双循环架构通过本地毫秒级规则引擎，将国内业务留在内循环高速直连，将跨境需求送入外循环低延迟专线，实现了体验与成本的最优平衡。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'policy-3': {
+      category: '政策解读',
+      org: '网络安全科普工作组',
+      serial: '科普〔2026〕11号',
+      title: '图解：如何防范 DNS 泄漏与 WebRTC 真实地址暴露？',
+      date: '2026-12-15',
+      source: '安全宣传处',
+      paragraphs: [
+        '部分用户在配置第三方客户端时，容易忽视 DNS 解析分流设置，导致域名请求明文外泄或解析至非最优 CDN 节点。',
+        '官方标准订阅配置已默认启用 DoH/DoT 加密解析与远端精准分流，用户只需保持客户端“防泄漏保护”开关处于开启状态即可自动防护。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'disc-1': {
+      category: '纪律通报',
+      org: '全网运维纪律检查委员会',
+      serial: '网纪通〔2026〕14号',
+      title: '【通报】关于某分部违规超售晚高峰带宽导致节点延迟飙升问题的处理通报',
+      date: '2026-12-27',
+      source: '纪律检查室',
+      paragraphs: [
+        '经查，某区域运维分部负责人在未履行审批程序的情况下，擅自将承载科研专线任务的 3 台骨干服务器超额接入大流量下载业务，致使12月14日晚高峰期间相关节点平均延迟由 38ms 飙升至 290ms，造成不良影响。',
+        '经研究决定，给予该分部负责人全网通报批评并扣减年度绩效，责令 48 小时内完成带宽清退与硬件扩容。各单位要引以为戒，严守服务质量红线。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'disc-2': {
+      category: '纪律通报',
+      org: '全网运维纪律检查委员会',
+      serial: '网纪通〔2026〕12号',
+      title: '【纠风】坚决整治节点命名形式主义与虚标“IEPL专线”等歪风邪气',
+      date: '2026-12-21',
+      source: '党风政风监督室',
+      paragraphs: [
+        '近期督查发现，个别外包机房存在给普通中转线路随意冠以“顶级专线”“旗舰高速”等浮夸名称的形式主义问题，误导用户选择。',
+        '纪律委要求全网开展节点铭牌规范化清理：凡标注“专线”的节点，必须经路由追踪（Traceroute）实测验证为内网直连且抖动低于 2ms，违者一律摘牌清退。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'disc-3': {
+      category: '纪律通报',
+      org: '全网运维纪律检查委员会',
+      serial: '网纪通〔2026〕09号',
+      title: '【警示】关于严肃查处违规兜售、公开传播个人专属订阅链接行为的通告',
+      date: '2026-12-14',
+      source: '安全风控室',
+      paragraphs: [
+        '个人订阅配置实行实名配额与合理使用原则。近期监测发现极少数账号将专属订阅链接上传至公共论坛，引发异常高并发挤占公共带宽资源。',
+        '风控系统已对涉事异常订阅执行自动熔断与重置处理。请广大用户妥善保管个人订阅地址，共同维护清朗有序的网络共享环境。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'disc-4': {
+      category: '纪律通报',
+      org: '全网运维纪律检查委员会',
+      serial: '网纪通〔2026〕06号',
+      title: '【督查】第四季度全网运维响应时效明察暗访情况通报',
+      date: '2026-12-08',
+      source: '督查组',
+      paragraphs: [
+        '四季度督查组采取“不发通知、不打招呼、直奔工单”方式，随机抽测了 12 个片区运维班组的夜间故障响应速度。',
+        '总体平均响应时间为 4 分 18 秒，较三季度提速 27%，其中东亚片区、深港片区获评优秀；2 个响应超时班组已被约谈并限期整改。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'topic-1': {
+      category: '专题专栏',
+      org: '协议技术标准化工作组',
+      serial: '标准汇编〔2026〕',
+      title: '新时代跨境传输协议标准汇编（2026版）',
+      date: '2026-12-20',
+      source: '技术标准司',
+      paragraphs: [
+        '本汇编系统收录了 VLESS-Reality、Hysteria2 拥塞控制适配规范、Sing-box 统一路由规则集（Rule-set）格式标准以及 IPv6 双栈回退机制等四大核心技术文档。',
+        '所有标准配置均已在官方订阅签发大厅内置，用户一键复制即可自动遵循最新协议规范。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'topic-2': {
+      category: '专题专栏',
+      org: '网络学院技术公开课',
+      serial: '公开课第18讲',
+      title: 'BGP智能路由与晚高峰拥塞治理实务',
+      date: '2026-12-16',
+      source: '技术培训中心',
+      paragraphs: [
+        '本课程深入浅出解析了跨境访问中的自治系统（AS）选路机制、三大运营商国际出口特性以及多线 BGP 入口如何通过实时探针避开拥塞链路。',
+        '通过本讲学习，运维人员与进阶用户可清晰掌握节点测速指标（延迟、抖动、丢包率）的综合研判方法。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'topic-3': {
+      category: '专题专栏',
+      org: '用户服务保障中心',
+      serial: '办事指南〔2026〕04号',
+      title: '个人终端配置与 DNS 防泄漏常见问题解答',
+      date: '2026-12-11',
+      source: '服务热线中心',
+      paragraphs: [
+        '问：为什么切换节点后个别网站仍提示原地区？答：请清理浏览器缓存并确认客户端已开启“规则分流 + 远程 DNS 解析”。',
+        '问：手机在地铁或电梯切换基站后断连怎么办？答：请升级至 v6.4 以上官方客户端并启用“弱网快速重连”功能，断网恢复后可在 1 秒内无感续传。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'topic-4': {
+      category: '专题专栏',
+      org: '规划发展司',
+      serial: '征集令〔2026〕02号',
+      title: '“我为十五五节点扩容献一策”群众意见公开征集',
+      date: '2026-12-05',
+      source: '规划发展司',
+      paragraphs: [
+        '为使“十五五”节点布局更加贴合广大用户实际需求，现公开征集海外新设节点城市建议、学术与开源加速白名单补充建议及客户端交互改进意见。',
+        '欢迎通过页面底部的“我要反映问题 / 举报”直通车，选择“十五五节点扩容与线路建设建言”类别提交您的宝贵建议。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    },
+    'about-site': {
+      category: '平台简介',
+      org: '新时代跨境网络互联互通统筹委员会办公室',
+      serial: '平台章程',
+      title: '关于习近平VPN官方网站',
+      date: '2026-12-01',
+      source: '综合办公室',
+      paragraphs: [
+        '习近平VPN官方网站是新时代跨境网络互联互通综合服务平台的权威发布窗口与统一服务门户，承担要闻发布、政策解读、全球节点运行监测、官方客户端分发及运维质量监督等核心职能。',
+        '平台始终坚持高标准建设、规范化运维、透明化监督，致力于为广大科研工作者、跨境办公群体及个人用户提供安全、高速、稳定的互联互通体验。'
+      ],
+      quote: '',
+      paragraphsAfter: []
+    }
+  };
+
+  // ===== 列表分组映射 =====
+  const NEWS_TABS = {
+    yaowen: ['headline-1', 'news-2', 'news-3', 'news-4', 'sub-2', 'sub-3'],
+    bushu: ['sub-1', 'news-5', 'special-action', 'headline-1', 'notice-1', 'notice-3'],
+    yunwei: ['news-6', 'news-3', 'notice-2', 'disc-4', 'news-2', 'topic-2']
+  };
+
+  const NOTICE_IDS = ['notice-1', 'notice-2', 'notice-3', 'notice-4'];
+  const POLICY_IDS = ['policy-2', 'policy-3', 'sub-3', 'sub-1'];
+  const DISCIPLINE_IDS = ['disc-1', 'disc-2', 'disc-3', 'disc-4'];
+
+  // ===== 节点实时调度数据 =====
+  let NODES = [
+    { id: 'hk-iepl', name: '香港 · 深港双活专线 01', region: 'iepl', subRegion: 'asia', protocol: 'IEPL 专线 / IPv6', latency: 24, load: 42 },
+    { id: 'jp-tyo', name: '日本 · 东京一号骨干枢纽', region: 'asia', subRegion: 'iepl', protocol: 'BGP 多线 / 抗量子', latency: 41, load: 56 },
+    { id: 'jp-kix', name: '日本 · 大阪关西热备节点', region: 'asia', subRegion: 'asia', protocol: '双栈直连 / 标兵站', latency: 38, load: 35 },
+    { id: 'sg-hub', name: '新加坡 · 亚太互联互通中心', region: 'iepl', subRegion: 'asia', protocol: 'IEPL 专线 / 0-RTT', latency: 52, load: 64 },
+    { id: 'us-lax', name: '美国 · 洛杉矶跨洋主干 01', region: 'west', subRegion: 'west', protocol: 'CN2 GIA / 科研通道', latency: 132, load: 68 },
+    { id: 'de-fra', name: '德国 · 法兰克福欧亚枢纽', region: 'west', subRegion: 'west', protocol: '欧亚陆缆 / 双栈', latency: 146, load: 49 }
+  ];
+
+  // ===== 订阅协议配置 =====
+  const SUB_URLS = {
+    clash: 'https://sub.xijinping-vpn.org.cn/api/v6/profile?mode=clash&region=global&sig=20261229A',
+    singbox: 'https://sub.xijinping-vpn.org.cn/api/v6/profile?mode=singbox&pq=on&sig=20261229B',
+    v2ray: 'https://sub.xijinping-vpn.org.cn/api/v6/profile?mode=vless-reality&sig=20261229C'
+  };
+
+  // ===== DOM 引用 =====
+  const mainNewsList = document.getElementById('mainNewsList');
+  const noticeList = document.getElementById('noticeList');
+  const policyList = document.getElementById('policyList');
+  const disciplineList = document.getElementById('disciplineList');
+  const nodeListEl = document.getElementById('nodeList');
+  const articleModal = document.getElementById('articleModal');
+  const articleModalBody = document.getElementById('articleModalBody');
+  const modalHeaderTitle = document.getElementById('modalHeaderTitle');
+  const reportModal = document.getElementById('reportModal');
+  const toastBox = document.getElementById('toastBox');
+
+  let currentNewsTab = 'yaowen';
+  let currentNodeRegion = 'all';
+  let currentSlide = 0;
+  let slideTimer = null;
+  let toastTimer = null;
+
+  // ===== 工具函数：Toast 提示 =====
+  function showToast(msg) {
+    toastBox.textContent = msg;
+    toastBox.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function() {
+      toastBox.classList.remove('show');
+    }, 2800);
+  }
+
+  // ===== 渲染新闻列表项 =====
+  function renderList(container, ids, showBadge) {
+    container.innerHTML = '';
+    ids.forEach(function(id) {
+      const art = ARTICLES[id];
+      if (!art) return;
+      const li = document.createElement('li');
+      li.className = 'news-item';
+      const shortDate = art.date.slice(5);
+      const badgeHtml = showBadge ? '<span class="news-badge">' + art.category + '</span>' : '<span class="news-bullet"></span>';
+      li.innerHTML =
+        '<button type="button" class="news-item-link" data-article-id="' + id + '">' +
+          badgeHtml +
+          '<span class="news-title-text">' + art.title + '</span>' +
+        '</button>' +
+        '<span class="news-date">' + shortDate + '</span>';
+      container.appendChild(li);
+    });
+  }
+
+  // ===== 渲染节点调度列表 =====
+  function renderNodes() {
+    const filtered = NODES.filter(function(n) {
+      if (currentNodeRegion === 'all') return true;
+      return n.region === currentNodeRegion || n.subRegion === currentNodeRegion;
+    });
+    nodeListEl.innerHTML = '';
+    filtered.forEach(function(n) {
+      const isHighLoad = n.load >= 65;
+      const isWarnLatency = n.latency >= 140;
+      const row = document.createElement('div');
+      row.className = 'node-row';
+      row.innerHTML =
+        '<div class="node-info">' +
+          '<div class="node-name"><span class="status-dot ' + (isHighLoad ? 'busy' : '') + '"></span>' + n.name + '</div>' +
+          '<div class="node-meta">' + n.protocol + ' · 负载 ' + n.load + '%</div>' +
+        '</div>' +
+        '<div class="node-metrics">' +
+          '<div class="node-latency ' + (isWarnLatency ? 'warn' : '') + '">' + n.latency + ' ms</div>' +
+          '<div class="load-bar-track"><div class="load-bar-fill" style="width:' + n.load + '%"></div></div>' +
+        '</div>';
+      nodeListEl.appendChild(row);
+    });
+  }
+
+  // ===== 打开红头文件/新闻正文弹窗 =====
+  function openArticle(id) {
+    const art = ARTICLES[id];
+    if (!art) return;
+    modalHeaderTitle.textContent = art.category + ' · 权威发布';
+    let bodyHtml =
+      '<div class="doc-red-head">' +
+        '<div class="doc-issuer-org">' + art.org + '</div>' +
+        '<div class="doc-serial">' + art.serial + '</div>' +
+      '</div>' +
+      '<h2 class="article-title">' + art.title + '</h2>' +
+      '<div class="article-meta">' +
+        '<span>发布日期：' + art.date + '</span>' +
+        '<span>来源：' + art.source + '</span>' +
+        '<span>栏目：' + art.category + '</span>' +
+      '</div>' +
+      '<div class="article-content">';
+
+    art.paragraphs.forEach(function(p) {
+      bodyHtml += '<p>' + p + '</p>';
+    });
+    if (art.quote) {
+      bodyHtml += '<div class="quote-block">' + art.quote + '</div>';
+    }
+    if (art.paragraphsAfter) {
+      art.paragraphsAfter.forEach(function(p) {
+        bodyHtml += '<p>' + p + '</p>';
+      });
+    }
+    bodyHtml += '</div>';
+    articleModalBody.innerHTML = bodyHtml;
+    articleModal.classList.add('open');
+  }
+
+  function closeArticleModal() {
+    articleModal.classList.remove('open');
+  }
+
+  // ===== 站内检索功能 =====
+  function performSearch(keyword) {
+    const q = (keyword || '').trim();
+    const matches = Object.keys(ARTICLES).filter(function(id) {
+      const a = ARTICLES[id];
+      if (!q) return true;
+      const haystack = [a.title, a.category, a.org, a.paragraphs.join(' '), (a.quote || '')].join(' ');
+      return haystack.indexOf(q) !== -1;
+    });
+
+    modalHeaderTitle.textContent = q ? ('站内检索结果：“' + q + '”') : '全站官方发布索引';
+    if (matches.length === 0) {
+      articleModalBody.innerHTML =
+        '<div style="text-align:center; padding:36px 12px; color:#666;">' +
+          '<p style="font-size:1.05rem; margin-bottom:8px;">未检索到包含“<strong>' + q + '</strong>”的公开信息。</p>' +
+          '<p style="font-size:0.86rem;">建议尝试检索：量子抗性、元旦、IEPL、通报、白皮书、分流。</p>' +
+        '</div>';
+    } else {
+      let html = '<p style="font-size:0.88rem; color:#666; margin-bottom:12px;">共检索到 <strong>' + matches.length + '</strong> 条权威发布记录，点击标题可查阅全文：</p><ul class="news-list">';
+      matches.forEach(function(id) {
+        const a = ARTICLES[id];
+        html +=
+          '<li class="news-item">' +
+            '<button type="button" class="news-item-link" data-article-id="' + id + '">' +
+              '<span class="news-badge">' + a.category + '</span>' +
+              '<span class="news-title-text">' + a.title + '</span>' +
+            '</button>' +
+            '<span class="news-date">' + a.date + '</span>' +
+          '</li>';
+      });
+      html += '</ul>';
+      articleModalBody.innerHTML = html;
+    }
+    articleModal.classList.add('open');
+  }
+
+  // ===== 轮播图控制 =====
+  const slides = document.querySelectorAll('.carousel-slide');
+  const dots = document.querySelectorAll('.carousel-dot');
+
+  function goToSlide(idx) {
+    currentSlide = (idx + slides.length) % slides.length;
+    slides.forEach(function(s, i) {
+      s.classList.toggle('active', i === currentSlide);
+    });
+    dots.forEach(function(d, i) {
+      d.classList.toggle('active', i === currentSlide);
+    });
+  }
+
+  function startCarousel() {
+    if (slideTimer) clearInterval(slideTimer);
+    slideTimer = setInterval(function() {
+      goToSlide(currentSlide + 1);
+    }, 5200);
+  }
+
+  dots.forEach(function(dot) {
+    dot.addEventListener('click', function() {
+      goToSlide(parseInt(dot.getAttribute('data-slide'), 10));
+      startCarousel();
+    });
+  });
+
+  // ===== 事件绑定：全站文章点击委托 =====
+  document.addEventListener('click', function(e) {
+    const target = e.target.closest('[data-article-id]');
+    if (target) {
+      openArticle(target.getAttribute('data-article-id'));
+      return;
+    }
+    const catBtn = e.target.closest('[data-search-cat]');
+    if (catBtn) {
+      performSearch(catBtn.getAttribute('data-search-cat'));
+      return;
+    }
+    const dlBtn = e.target.closest('[data-download]');
+    if (dlBtn) {
+      const pkg = dlBtn.getAttribute('data-download');
+      showToast('已校验数字签名，正在为您调起【' + pkg + '】官方高速镜像分发通道');
+      return;
+    }
+    const kwBtn = e.target.closest('[data-kw]');
+    if (kwBtn) {
+      const kw = kwBtn.getAttribute('data-kw');
+      document.getElementById('searchInput').value = kw;
+      performSearch(kw);
+      return;
+    }
+  });
+
+  // ===== 字号切换与关怀版 =====
+  const fontBtns = [
+    document.getElementById('btnFontLg'),
+    document.getElementById('btnFontMd'),
+    document.getElementById('btnFontSm')
+  ];
+  fontBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      document.body.classList.remove('font-lg', 'font-md', 'font-sm');
+      document.body.classList.add(btn.getAttribute('data-font'));
+      fontBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      showToast('页面字号已切换为“' + btn.textContent + '”');
+    });
+  });
+
+  const btnAccessible = document.getElementById('btnAccessible');
+  btnAccessible.addEventListener('click', function() {
+    const enabled = document.body.classList.toggle('accessible-mode');
+    btnAccessible.classList.toggle('active', enabled);
+    btnAccessible.textContent = enabled ? '退出关怀版' : '关怀版';
+    showToast(enabled ? '已开启无障碍关怀浏览模式' : '已恢复标准浏览模式');
+  });
+
+  document.getElementById('btnQuickSub').addEventListener('click', function() {
+    document.getElementById('clientSection').scrollIntoView({ behavior: 'smooth' });
+    showToast('已定位至官方客户端下载与标准订阅签发大厅');
+  });
+
+  // ===== 搜索表单 =====
+  document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    performSearch(document.getElementById('searchInput').value);
+  });
+
+  // ===== 要闻 Tab 切换 =====
+  const newsTabBtns = document.querySelectorAll('[data-news-tab]');
+  newsTabBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      currentNewsTab = btn.getAttribute('data-news-tab');
+      newsTabBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderList(mainNewsList, NEWS_TABS[currentNewsTab], false);
+    });
+  });
+
+  document.getElementById('btnMoreNews').addEventListener('click', function() {
+    performSearch('');
+  });
+
+  // ===== 节点筛选与实时测速 =====
+  const nodeFilterBtns = document.querySelectorAll('[data-region]');
+  nodeFilterBtns.forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      currentNodeRegion = btn.getAttribute('data-region');
+      nodeFilterBtns.forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      renderNodes();
+    });
+  });
+
+  document.getElementById('btnSpeedTest').addEventListener('click', function() {
+    const btn = this;
+    btn.textContent = '测速中...';
+    btn.disabled = true;
+    setTimeout(function() {
+      NODES = NODES.map(function(n) {
+        const delta = Math.floor(Math.random() * 9) - 4;
+        const loadDelta = Math.floor(Math.random() * 7) - 3;
+        return Object.assign({}, n, {
+          latency: Math.max(18, n.latency + delta),
+          load: Math.min(82, Math.max(22, n.load + loadDelta))
+        });
+      });
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      document.getElementById('nodeUpdateTime').textContent = '更新于 ' + hh + ':' + mm;
+      renderNodes();
+      btn.textContent = '↻ 实时测速';
+      btn.disabled = false;
+      showToast('全网骨干节点实时探针测速完成，各项指标运行平稳');
+    }, 520);
+  });
+
+  // ===== 订阅协议切换与复制 =====
+  const subSelect = document.getElementById('subProtocolSelect');
+  const subUrlInput = document.getElementById('subUrlInput');
+  subSelect.addEventListener('change', function() {
+    subUrlInput.value = SUB_URLS[subSelect.value] || SUB_URLS.clash;
+    showToast('已切换为：' + subSelect.options[subSelect.selectedIndex].text);
+  });
+
+  document.getElementById('btnCopySub').addEventListener('click', function() {
+    const val = subUrlInput.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(val).then(function() {
+        showToast('标准订阅地址已复制至剪贴板');
+      }).catch(function() {
+        fallbackCopy(subUrlInput);
+      });
+    } else {
+      fallbackCopy(subUrlInput);
+    }
+  });
+
+  function fallbackCopy(inputEl) {
+    inputEl.select();
+    try {
+      document.execCommand('copy');
+      showToast('标准订阅地址已复制至剪贴板');
+    } catch (err) {
+      showToast('请手动选中并复制订阅地址');
+    }
+  }
+
+  // ===== 移动端导航菜单 =====
+  const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+  const navList = document.getElementById('navList');
+  const mobileNavCurrent = document.getElementById('mobileNavCurrent');
+  const navLinks = document.querySelectorAll('.nav-link');
+
+  mobileMenuBtn.addEventListener('click', function() {
+    const isOpen = navList.classList.toggle('open');
+    mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+    mobileMenuBtn.innerHTML = isOpen ? '<span>✕ 收起栏目</span>' : '<span>☰ 展开栏目</span>';
+  });
+
+  navLinks.forEach(function(link) {
+    link.addEventListener('click', function() {
+      navLinks.forEach(function(l) { l.classList.remove('active'); });
+      link.classList.add('active');
+      mobileNavCurrent.textContent = '栏目导航 · ' + link.getAttribute('data-nav');
+      navList.classList.remove('open');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.innerHTML = '<span>☰ 展开栏目</span>';
+    });
+  });
+
+  // ===== 弹窗关闭与打印 =====
+  document.getElementById('btnCloseArticle').addEventListener('click', closeArticleModal);
+  document.getElementById('btnCloseArticleBottom').addEventListener('click', closeArticleModal);
+  articleModal.addEventListener('click', function(e) {
+    if (e.target === articleModal) closeArticleModal();
+  });
+  document.getElementById('btnPrintArticle').addEventListener('click', function() {
+    window.print();
+  });
+
+  // ===== 监督举报表单弹窗 =====
+  function openReportModal() {
+    document.getElementById('reportReceiptBox').style.display = 'none';
+    reportModal.classList.add('open');
+  }
+  function closeReportModal() {
+    reportModal.classList.remove('open');
+  }
+
+  document.getElementById('btnOpenReport').addEventListener('click', openReportModal);
+  document.getElementById('footerReportBtn').addEventListener('click', openReportModal);
+  document.getElementById('btnCloseReport').addEventListener('click', closeReportModal);
+  document.getElementById('btnCancelReport').addEventListener('click', closeReportModal);
+  reportModal.addEventListener('click', function(e) {
+    if (e.target === reportModal) closeReportModal();
+  });
+
+  document.getElementById('reportForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const cat = document.getElementById('reportCategory').value;
+    const node = document.getElementById('reportNode').value.trim();
+    const code = 'XJ-20261229-' + String(Math.floor(1000 + Math.random() * 9000));
+    const box = document.getElementById('reportReceiptBox');
+    box.innerHTML =
+      '<strong>受理回执已生成</strong><br>' +
+      '受理编号：<code>' + code + '</code><br>' +
+      '反映类别：' + cat + '（涉及对象：' + node + '）<br>' +
+      '处理进度：已自动派发至对应片区运维督查专班，预计 24 小时内完成核查。';
+    box.style.display = 'block';
+    this.reset();
+    showToast('已正式受理，回执编号：' + code);
+  });
+
+  // ===== 键盘 ESC 关闭弹窗 =====
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      closeArticleModal();
+      closeReportModal();
+    }
+  });
+
+  // ===== 初始渲染 =====
+  renderList(mainNewsList, NEWS_TABS.yaowen, false);
+  renderList(noticeList, NOTICE_IDS, false);
+  renderList(policyList, POLICY_IDS, false);
+  renderList(disciplineList, DISCIPLINE_IDS, false);
+  renderNodes();
+  startCarousel();
+})();
+</script>
+</body>
+</html>
