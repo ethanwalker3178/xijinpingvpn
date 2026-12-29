@@ -84,14 +84,14 @@
     color: #555555;
   }
 
-  .top-utility-inner {
+  .top-utility-bar .top-utility-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
     min-height: 36px;
     gap: 12px;
     flex-wrap: wrap;
-    padding: 4px 0;
+    padding: 4px 16px;
   }
 
   .top-date-info {
@@ -109,15 +109,19 @@
   .top-tools {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 6px;
     flex-wrap: wrap;
   }
 
   .top-tool-btn {
-    color: #444;
-    font-size: 0.82rem;
-    padding: 2px 7px;
-    border-radius: 2px;
+    color: #444444;
+    font-size: 12px;
+    line-height: 1.35;
+    padding: 2px 8px;
+    border: 1px solid #DADADA;
+    background: #FFFFFF;
+    border-radius: 999px;
+    white-space: nowrap;
     transition: all 0.2s;
   }
 
@@ -125,7 +129,22 @@
   .top-tool-btn.active {
     color: var(--red-primary);
     background: var(--red-light);
+    border-color: #E5A3A6;
     font-weight: 600;
+  }
+
+  #btnQuickSub {
+    color: var(--red-primary);
+    background: #FFF7F7;
+    border: 1px solid var(--red-primary);
+    border-radius: 999px;
+    padding: 2px 10px;
+    font-weight: 600;
+  }
+
+  #btnQuickSub:hover {
+    background: var(--red-primary);
+    color: #FFFFFF;
   }
 
   .top-divider {
@@ -138,6 +157,7 @@
     position: relative;
     background: linear-gradient(135deg, #98090D 0%, #C8161D 48%, #A60D12 100%);
     color: #FFFFFF;
+    border-top: 2px solid var(--gold-primary);
     border-bottom: 3px solid var(--gold-primary);
     overflow: hidden;
   }
@@ -151,13 +171,13 @@
                       radial-gradient(circle at 85% 20%, #F2C94C 0%, transparent 40%);
   }
 
-  .header-inner {
+  .site-header .header-inner {
     position: relative;
     z-index: 1;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 22px 0;
+    padding: 20px 16px 18px;
     gap: 20px;
     flex-wrap: wrap;
   }
@@ -165,39 +185,44 @@
   .brand-block {
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 14px;
     min-width: 0;
   }
 
   .brand-emblem {
-    width: 68px;
-    height: 68px;
+    width: 64px;
+    height: 64px;
+    display: block;
     flex-shrink: 0;
-    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.28));
+    filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.22));
   }
 
   .brand-titles {
     min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
   }
 
   .brand-main-title {
-    font-family: var(--font-serif);
-    font-size: 2.15rem;
+    font-family: var(--font-sans);
+    font-size: 2rem;
     font-weight: 700;
-    letter-spacing: 3px;
-    line-height: 1.15;
+    letter-spacing: 2px;
+    line-height: 1.2;
     color: #FFFFFF;
-    text-shadow: 0 2px 4px rgba(80, 0, 0, 0.45);
+    text-shadow: 0 1px 2px rgba(60, 0, 0, 0.2);
   }
 
   .brand-main-title .gold-accent {
-    color: var(--gold-bright);
+    color: #FFF3C4;
   }
 
   .brand-sub-title {
     margin-top: 5px;
     font-size: 0.88rem;
-    letter-spacing: 1.5px;
+    line-height: 1.4;
+    letter-spacing: 1px;
     color: #FDE9B6;
     font-weight: 400;
   }
@@ -213,30 +238,45 @@
 
   .search-form {
     display: flex;
+    align-items: stretch;
     width: 100%;
+    height: 41px;
     background: #FFFFFF;
     border: 1.5px solid var(--gold-primary);
-    border-radius: 3px;
+    border-radius: 6px;
     overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
   }
 
   .search-input {
     flex: 1;
     border: none;
     outline: none;
-    padding: 9px 12px;
-    font-size: 0.9rem;
+    height: 100%;
+    padding: 0 12px;
+    font-size: 13px;
     color: #222;
+    background: transparent;
     min-width: 0;
   }
 
+  .search-input::placeholder {
+    color: #888888;
+    font-size: 13px;
+  }
+
   .search-submit {
+    width: 84px;
+    flex-shrink: 0;
+    height: 100%;
     background: linear-gradient(180deg, #E2B83B 0%, #C2961F 100%);
     color: #5C0608;
     font-weight: 700;
-    padding: 0 16px;
-    font-size: 0.9rem;
+    padding: 0;
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     white-space: nowrap;
     transition: filter 0.2s;
   }
@@ -1538,21 +1578,67 @@
   }
 
   @media (max-width: 768px) {
-    .header-inner {
-      padding: 16px 0;
+    .top-utility-bar .top-utility-inner {
+      flex-wrap: nowrap;
+      min-height: 34px;
+      padding: 4px 16px;
+      gap: 8px;
+    }
+    .top-date-info {
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+      font-size: 12px;
+      color: #666666;
+    }
+    .top-date-tag,
+    .top-date-year,
+    .top-date-weekday,
+    .top-font-label,
+    .top-divider {
+      display: none;
+    }
+    .top-tools {
+      flex-wrap: nowrap;
+      gap: 4px;
+      margin-left: auto;
+    }
+    .top-tool-btn {
+      font-size: 11.5px;
+      padding: 2px 6px;
+    }
+    #btnQuickSub {
+      padding: 2px 9px;
+    }
+    .site-header .header-inner {
+      padding: 20px 16px 18px;
       gap: 14px;
+    }
+    .brand-block {
+      width: 100%;
+      gap: 13px;
+      align-items: center;
     }
     .brand-emblem {
       width: 52px;
       height: 52px;
     }
     .brand-main-title {
-      font-size: 1.52rem;
-      letter-spacing: 1.5px;
+      font-size: 21.5px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      line-height: 1.22;
     }
     .brand-sub-title {
-      font-size: 0.78rem;
-      letter-spacing: 0.5px;
+      margin-top: 4px;
+      font-size: 12.5px;
+      line-height: 1.42;
+      letter-spacing: 0.3px;
+    }
+    .brand-sub-title .sub-sep {
+      display: none;
+    }
+    .brand-sub-title .sub-line {
+      display: block;
     }
     .header-search-wrap {
       width: 100%;
@@ -1650,20 +1736,6 @@
     .container {
       padding: 0 12px;
     }
-    .top-utility-inner {
-      font-size: 0.76rem;
-    }
-    .brand-main-title {
-      font-size: 1.28rem;
-      letter-spacing: 0.5px;
-    }
-    .brand-sub-title {
-      font-size: 0.72rem;
-    }
-    .brand-emblem {
-      width: 44px;
-      height: 44px;
-    }
     .main-content {
       padding-top: 10px;
     }
@@ -1713,6 +1785,16 @@
     }
   }
 
+  @media (max-width: 350px) {
+    .top-date-info {
+      display: none;
+    }
+    .top-tools {
+      width: 100%;
+      justify-content: space-between;
+    }
+  }
+
 </style></head>
 <body>
 
@@ -1721,10 +1803,10 @@
     <div class="container top-utility-inner">
       <div class="top-date-info">
         <span class="top-date-tag">欢迎访问习近平VPN官方网站</span>
-        <span id="currentDateText">2026年12月29日 星期二</span>
+        <span id="currentDateText"><span class="top-date-year">2026年</span>12月29日<span class="top-date-weekday"> 星期二</span></span>
       </div>
       <div class="top-tools">
-        <span>字号：</span>
+        <span class="top-font-label">字号：</span>
         <button type="button" class="top-tool-btn" data-font="font-lg" id="btnFontLg" aria-pressed="false">大</button>
         <button type="button" class="top-tool-btn active" data-font="font-md" id="btnFontMd" aria-pressed="true">中</button>
         <button type="button" class="top-tool-btn" data-font="font-sm" id="btnFontSm" aria-pressed="false">小</button>
@@ -1766,13 +1848,13 @@
         </svg>
         <div class="brand-titles">
           <h1 class="brand-main-title">习近平<span class="gold-accent">VPN</span>官方网站</h1>
-          <p class="brand-sub-title">新时代跨境网络互联互通综合服务平台 · 全球骨干节点统筹调度中心</p>
+          <p class="brand-sub-title"><span class="sub-line">新时代跨境网络互联互通综合服务平台</span><span class="sub-sep"> · </span><span class="sub-line">全球骨干节点统筹调度中心</span></p>
         </div>
       </div>
 
       <div class="header-search-wrap">
         <form class="search-form" id="searchForm">
-          <input type="text" class="search-input" id="searchInput" placeholder="检索要闻、通知公告、节点状态、协议标准..." aria-label="站内检索">
+          <input type="text" class="search-input" id="searchInput" placeholder="检索要闻、公告、节点状态……" aria-label="站内检索">
           <button type="submit" class="search-submit">站内检索</button>
         </form>
         <div class="hot-keywords">
