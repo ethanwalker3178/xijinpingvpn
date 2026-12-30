@@ -2739,8 +2739,18 @@
   let slideTimer = null;
   let toastTimer = null;
 
+  // ===== 安全事件绑定辅助函数（元素缺失时不抛异常、不阻断后续渲染） =====
+  function on(el, evt, fn, opts) {
+    if (el) el.addEventListener(evt, fn, opts);
+  }
+  function onById(id, evt, fn, opts) {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener(evt, fn, opts);
+  }
+
   // ===== 工具函数：Toast 提示 =====
   function showToast(msg) {
+    if (!toastBox) return;
     toastBox.textContent = msg;
     toastBox.classList.add('show');
     if (toastTimer) clearTimeout(toastTimer);
@@ -2751,6 +2761,7 @@
 
   // ===== 渲染新闻列表项 =====
   function renderList(container, ids, showBadge) {
+    if (!container || !Array.isArray(ids)) return;
     container.innerHTML = '';
     ids.forEach(function(id) {
       const art = ARTICLES[id];
@@ -2771,6 +2782,7 @@
 
   // ===== 渲染节点调度列表 =====
   function renderNodes() {
+    if (!nodeListEl) return;
     const filtered = NODES.filter(function(n) {
       if (currentNodeRegion === 'all') return true;
       return n.region === currentNodeRegion || n.subRegion === currentNodeRegion;
@@ -2797,7 +2809,7 @@
   // ===== 打开红头文件/新闻正文弹窗 =====
   function openArticle(id) {
     const art = ARTICLES[id];
-    if (!art) return;
+    if (!art || !articleModal || !articleModalBody || !modalHeaderTitle) return;
     modalHeaderTitle.textContent = art.category + ' · 权威发布';
     let bodyHtml =
       '<div class="doc-red-head">' +
@@ -2829,11 +2841,12 @@
   }
 
   function closeArticleModal() {
-    articleModal.classList.remove('open');
+    if (articleModal) articleModal.classList.remove('open');
   }
 
   // ===== 站内检索功能 =====
   function performSearch(keyword) {
+    if (!articleModal || !articleModalBody || !modalHeaderTitle) return;
     const q = (keyword || '').trim();
     const matches = Object.keys(ARTICLES).filter(function(id) {
       const a = ARTICLES[id];
@@ -2873,6 +2886,7 @@
   const dots = document.querySelectorAll('.carousel-dot');
 
   function goToSlide(idx) {
+    if (!slides.length) return;
     currentSlide = (idx + slides.length) % slides.length;
     slides.forEach(function(s, i) {
       s.classList.toggle('active', i === currentSlide);
@@ -2901,13 +2915,13 @@
   let touchStartX = 0;
   let suppressNextClick = false;
 
-  carouselStageEl.addEventListener('touchstart', function(e) {
+  on(carouselStageEl, 'touchstart', function(e) {
     if (!e.touches || !e.touches.length) return;
     touchStartX = e.touches[0].clientX;
     if (slideTimer) clearInterval(slideTimer);
   }, { passive: true });
 
-  carouselStageEl.addEventListener('touchend', function(e) {
+  on(carouselStageEl, 'touchend', function(e) {
     if (!e.changedTouches || !e.changedTouches.length) { startCarousel(); return; }
     const dx = e.changedTouches[0].clientX - touchStartX;
     if (Math.abs(dx) > 40) {
@@ -2942,7 +2956,8 @@
     const kwBtn = e.target.closest('[data-kw]');
     if (kwBtn) {
       const kw = kwBtn.getAttribute('data-kw');
-      document.getElementById('searchInput').value = kw;
+      const searchInputEl = document.getElementById('searchInput');
+      if (searchInputEl) searchInputEl.value = kw;
       performSearch(kw);
       return;
     }
@@ -2953,9 +2968,9 @@
     document.getElementById('btnFontLg'),
     document.getElementById('btnFontMd'),
     document.getElementById('btnFontSm')
-  ];
+  ].filter(Boolean);
   fontBtns.forEach(function(btn) {
-    btn.addEventListener('click', function() {
+    on(btn, 'click', function() {
       document.documentElement.classList.remove('font-lg', 'font-md', 'font-sm');
       document.documentElement.classList.add(btn.getAttribute('data-font'));
       fontBtns.forEach(function(b) {
@@ -2969,7 +2984,7 @@
   });
 
   const btnAccessible = document.getElementById('btnAccessible');
-  btnAccessible.addEventListener('click', function() {
+  on(btnAccessible, 'click', function() {
     const enabled = document.documentElement.classList.toggle('accessible-mode');
     btnAccessible.classList.toggle('active', enabled);
     btnAccessible.setAttribute('aria-pressed', String(enabled));
@@ -2977,15 +2992,17 @@
     showToast(enabled ? '已开启无障碍关怀浏览模式' : '已恢复标准浏览模式');
   });
 
-  document.getElementById('btnQuickSub').addEventListener('click', function() {
-    document.getElementById('clientSection').scrollIntoView({ behavior: 'smooth' });
+  onById('btnQuickSub', 'click', function() {
+    const clientSectionEl = document.getElementById('clientSection');
+    if (clientSectionEl) clientSectionEl.scrollIntoView({ behavior: 'smooth' });
     showToast('已定位至官方客户端下载与标准订阅签发大厅');
   });
 
   // ===== 搜索表单 =====
-  document.getElementById('searchForm').addEventListener('submit', function(e) {
+  onById('searchForm', 'submit', function(e) {
     e.preventDefault();
-    performSearch(document.getElementById('searchInput').value);
+    const searchInputEl = document.getElementById('searchInput');
+    performSearch(searchInputEl ? searchInputEl.value : '');
   });
 
   // ===== 要闻 Tab 切换 =====
@@ -2999,7 +3016,7 @@
     });
   });
 
-  document.getElementById('btnMoreNews').addEventListener('click', function() {
+  onById('btnMoreNews', 'click', function() {
     performSearch('');
   });
 
@@ -3014,7 +3031,7 @@
     });
   });
 
-  document.getElementById('btnSpeedTest').addEventListener('click', function() {
+  onById('btnSpeedTest', 'click', function() {
     const btn = this;
     btn.textContent = '测速中...';
     btn.disabled = true;
@@ -3030,7 +3047,8 @@
       const now = new Date();
       const hh = String(now.getHours()).padStart(2, '0');
       const mm = String(now.getMinutes()).padStart(2, '0');
-      document.getElementById('nodeUpdateTime').textContent = '更新于 ' + hh + ':' + mm;
+      const nodeUpdateTimeEl = document.getElementById('nodeUpdateTime');
+      if (nodeUpdateTimeEl) nodeUpdateTimeEl.textContent = '更新于 ' + hh + ':' + mm;
       renderNodes();
       btn.textContent = '↻ 实时测速';
       btn.disabled = false;
@@ -3041,12 +3059,14 @@
   // ===== 订阅协议切换与复制 =====
   const subSelect = document.getElementById('subProtocolSelect');
   const subUrlInput = document.getElementById('subUrlInput');
-  subSelect.addEventListener('change', function() {
+  on(subSelect, 'change', function() {
+    if (!subUrlInput) return;
     subUrlInput.value = SUB_URLS[subSelect.value] || SUB_URLS.clash;
     showToast('已切换为：' + subSelect.options[subSelect.selectedIndex].text);
   });
 
-  document.getElementById('btnCopySub').addEventListener('click', function() {
+  onById('btnCopySub', 'click', function() {
+    if (!subUrlInput) return;
     const val = subUrlInput.value;
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(val).then(function() {
@@ -3075,56 +3095,63 @@
   const mobileNavCurrent = document.getElementById('mobileNavCurrent');
   const navLinks = document.querySelectorAll('.nav-link');
 
-  mobileMenuBtn.addEventListener('click', function() {
+  on(mobileMenuBtn, 'click', function() {
+    if (!navList) return;
     const isOpen = navList.classList.toggle('open');
     mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
     mobileMenuBtn.innerHTML = isOpen ? '<span>✕ 收起栏目</span>' : '<span>☰ 展开栏目</span>';
   });
 
   navLinks.forEach(function(link) {
-    link.addEventListener('click', function() {
+    on(link, 'click', function() {
       navLinks.forEach(function(l) { l.classList.remove('active'); });
       link.classList.add('active');
-      mobileNavCurrent.textContent = '栏目导航 · ' + link.getAttribute('data-nav');
-      navList.classList.remove('open');
-      mobileMenuBtn.setAttribute('aria-expanded', 'false');
-      mobileMenuBtn.innerHTML = '<span>☰ 展开栏目</span>';
+      if (mobileNavCurrent) mobileNavCurrent.textContent = '栏目导航 · ' + link.getAttribute('data-nav');
+      if (navList) navList.classList.remove('open');
+      if (mobileMenuBtn) {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.innerHTML = '<span>☰ 展开栏目</span>';
+      }
     });
   });
 
   // ===== 弹窗关闭与打印 =====
-  document.getElementById('btnCloseArticle').addEventListener('click', closeArticleModal);
-  document.getElementById('btnCloseArticleBottom').addEventListener('click', closeArticleModal);
-  articleModal.addEventListener('click', function(e) {
+  onById('btnCloseArticle', 'click', closeArticleModal);
+  onById('btnCloseArticleBottom', 'click', closeArticleModal);
+  on(articleModal, 'click', function(e) {
     if (e.target === articleModal) closeArticleModal();
   });
-  document.getElementById('btnPrintArticle').addEventListener('click', function() {
+  onById('btnPrintArticle', 'click', function() {
     window.print();
   });
 
   // ===== 监督举报表单弹窗 =====
   function openReportModal() {
-    document.getElementById('reportReceiptBox').style.display = 'none';
-    reportModal.classList.add('open');
+    const receiptEl = document.getElementById('reportReceiptBox');
+    if (receiptEl) receiptEl.style.display = 'none';
+    if (reportModal) reportModal.classList.add('open');
   }
   function closeReportModal() {
-    reportModal.classList.remove('open');
+    if (reportModal) reportModal.classList.remove('open');
   }
 
-  document.getElementById('btnOpenReport').addEventListener('click', openReportModal);
-  document.getElementById('footerReportBtn').addEventListener('click', openReportModal);
-  document.getElementById('btnCloseReport').addEventListener('click', closeReportModal);
-  document.getElementById('btnCancelReport').addEventListener('click', closeReportModal);
-  reportModal.addEventListener('click', function(e) {
+  onById('btnOpenReport', 'click', openReportModal);
+  onById('footerReportBtn', 'click', openReportModal);
+  onById('btnCloseReport', 'click', closeReportModal);
+  onById('btnCancelReport', 'click', closeReportModal);
+  on(reportModal, 'click', function(e) {
     if (e.target === reportModal) closeReportModal();
   });
 
-  document.getElementById('reportForm').addEventListener('submit', function(e) {
+  onById('reportForm', 'submit', function(e) {
     e.preventDefault();
-    const cat = document.getElementById('reportCategory').value;
-    const node = document.getElementById('reportNode').value.trim();
-    const code = 'XJ-20261229-' + String(Math.floor(1000 + Math.random() * 9000));
+    const catEl = document.getElementById('reportCategory');
+    const nodeEl = document.getElementById('reportNode');
     const box = document.getElementById('reportReceiptBox');
+    if (!catEl || !nodeEl || !box) return;
+    const cat = catEl.value;
+    const node = nodeEl.value.trim();
+    const code = 'XJ-20261229-' + String(Math.floor(1000 + Math.random() * 9000));
     box.innerHTML =
       '<strong>受理回执已生成</strong><br>' +
       '受理编号：<code>' + code + '</code><br>' +
@@ -3143,30 +3170,33 @@
   let currentPlanPrice = '';
 
   function openPlanModal(planName, planPrice) {
+    if (!planModal || !planSelectedName || !planReceiptBox) return;
     planSelectedName.textContent = planName;
     currentPlanPrice = planPrice || '';
     planReceiptBox.style.display = 'none';
-    document.getElementById('planForm').reset();
+    const planFormEl = document.getElementById('planForm');
+    if (planFormEl) planFormEl.reset();
     planModal.classList.add('open');
   }
   function closePlanModal() {
-    planModal.classList.remove('open');
+    if (planModal) planModal.classList.remove('open');
   }
 
   document.querySelectorAll('.plan-apply-btn').forEach(function(btn) {
-    btn.addEventListener('click', function() {
+    on(btn, 'click', function() {
       openPlanModal(btn.getAttribute('data-plan'), btn.getAttribute('data-plan-price'));
     });
   });
 
-  document.getElementById('btnClosePlan').addEventListener('click', closePlanModal);
-  document.getElementById('btnCancelPlan').addEventListener('click', closePlanModal);
-  planModal.addEventListener('click', function(e) {
+  onById('btnClosePlan', 'click', closePlanModal);
+  onById('btnCancelPlan', 'click', closePlanModal);
+  on(planModal, 'click', function(e) {
     if (e.target === planModal) closePlanModal();
   });
 
-  document.getElementById('planForm').addEventListener('submit', function(e) {
+  onById('planForm', 'submit', function(e) {
     e.preventDefault();
+    if (!planAck || !planDuration || !planSelectedName || !planReceiptBox) return;
     if (!planAck.checked) {
       showToast('请先勾选知悉前端模拟声明后再提交');
       return;
