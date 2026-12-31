@@ -2034,7 +2034,7 @@
         <h3 class="section-title">服务套餐与在线申领</h3>
         <span style="font-size:0.82rem;color:#666;">前端模拟体验 · 不产生真实扣费</span>
       </div>
-      <p class="plan-hint">以下套餐仅用于页面功能演示与交互体验，点击“立即申领”后将在本页内模拟完成签发流程，<strong>不会跳转任何支付页面，也不会收集账号、密码、身份证件等个人信息</strong>。</p>
+      <p class="plan-hint">付费套餐暂时缺货。0元档由你所在学校免费提供，点击查看申请步骤后前往本校官方渠道办理，<strong>本站不会收集账号、密码、身份证件等个人信息</strong>。</p>
       <div class="plan-grid">
         <div class="plan-card">
           <div class="plan-card-name">0元永久免费申请（学校提供）</div>
@@ -2799,7 +2799,7 @@
     if (planModal) planModal.classList.remove('open');
   }
 
-  document.querySelectorAll('.plan-apply-btn').forEach(function(btn) {
+  document.querySelectorAll('button.plan-apply-btn[data-plan]').forEach(function(btn) {
     on(btn, 'click', function() {
       openPlanModal(btn.getAttribute('data-plan'), btn.getAttribute('data-plan-price'));
     });
