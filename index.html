@@ -1085,8 +1085,8 @@
 
   .plan-grid {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px 14px;
   }
 
   .plan-card {
@@ -1112,6 +1112,17 @@
     background: linear-gradient(180deg, #FFFDF4 0%, #FFF7E2 100%);
   }
 
+  .plan-card-soldout {
+    background: #F9F9F9;
+    border-color: #E0E0E0;
+  }
+
+  .plan-card-soldout:hover {
+    border-color: #D0D0D0;
+    box-shadow: none;
+    transform: none;
+  }
+
   .plan-card-badge {
     position: absolute;
     top: -10px;
@@ -1122,6 +1133,11 @@
     font-weight: 700;
     padding: 2px 10px;
     border-radius: 2px;
+  }
+
+  .plan-card-badge-soldout {
+    background: #767676;
+    color: #FFFFFF;
   }
 
   .plan-card-name {
@@ -1170,6 +1186,13 @@
 
   .plan-apply-btn:hover {
     background: var(--red-deep);
+  }
+
+  .plan-apply-btn:disabled,
+  .plan-apply-btn:disabled:hover {
+    background: #D8D8D8;
+    color: #555555;
+    cursor: not-allowed;
   }
 
   .plan-selected-box {
@@ -2034,9 +2057,10 @@
         <h3 class="section-title">服务套餐与在线申领</h3>
         <span style="font-size:0.82rem;color:#666;">前端模拟体验 · 不产生真实扣费</span>
       </div>
-      <p class="plan-hint">以下套餐仅用于页面功能演示与交互体验，点击“立即申领”后将在本页内模拟完成签发流程，<strong>不会跳转任何支付页面，也不会收集账号、密码、身份证件等个人信息</strong>。</p>
+      <p class="plan-hint">以下套餐仅用于页面功能演示与交互体验，点击“免费申请”后将在本页内模拟完成签发流程，<strong>不会跳转任何支付页面，也不会收集账号、密码、身份证件等个人信息</strong>。</p>
       <div class="plan-grid">
-        <div class="plan-card">
+        <div class="plan-card plan-card-soldout">
+          <div class="plan-card-badge plan-card-badge-soldout">缺货</div>
           <div class="plan-card-name">公益普惠版</div>
           <div class="plan-card-price">¥0<span>/ 公益配额</span></div>
           <ul class="plan-feature-list">
@@ -2044,28 +2068,40 @@
             <li>单账户限速 5Mbps</li>
             <li>适合日常轻量检索使用</li>
           </ul>
-          <button type="button" class="plan-apply-btn" data-plan="公益普惠版" data-plan-price="¥0 / 月（公益配额）">立即申领</button>
+          <button type="button" class="plan-apply-btn" data-plan="公益普惠版" data-plan-price="¥0 / 公益配额" disabled aria-disabled="true">缺货</button>
         </div>
-        <div class="plan-card plan-card-featured">
-          <div class="plan-card-badge">推荐</div>
+        <div class="plan-card plan-card-soldout">
+          <div class="plan-card-badge plan-card-badge-soldout">缺货</div>
           <div class="plan-card-name">标准版</div>
-          <div class="plan-card-price">¥18<span>/ 月</span></div>
+          <div class="plan-card-price">¥1.8<span>/ 月</span></div>
           <ul class="plan-feature-list">
             <li>全节点接入，含亚太/欧美专线</li>
             <li>不限速，智能动态分流</li>
             <li>支持 5 台设备同时在线</li>
           </ul>
-          <button type="button" class="plan-apply-btn" data-plan="标准版" data-plan-price="¥18 / 月">立即申领</button>
+          <button type="button" class="plan-apply-btn" data-plan="标准版" data-plan-price="¥1.8 / 月" disabled aria-disabled="true">缺货</button>
         </div>
-        <div class="plan-card">
+        <div class="plan-card plan-card-soldout">
+          <div class="plan-card-badge plan-card-badge-soldout">缺货</div>
           <div class="plan-card-name">科研专线版</div>
-          <div class="plan-card-price">¥38<span>/ 月</span></div>
+          <div class="plan-card-price">¥3.8<span>/ 月</span></div>
           <ul class="plan-feature-list">
             <li>IEPL 专线优先调度</li>
             <li>科研检索 / 跨境协同优先保障通道</li>
             <li>7×24 专属工单响应</li>
           </ul>
-          <button type="button" class="plan-apply-btn" data-plan="科研专线版" data-plan-price="¥38 / 月">立即申领</button>
+          <button type="button" class="plan-apply-btn" data-plan="科研专线版" data-plan-price="¥3.8 / 月" disabled aria-disabled="true">缺货</button>
+        </div>
+        <div class="plan-card plan-card-featured">
+          <div class="plan-card-badge">永久免费</div>
+          <div class="plan-card-name">永久免费版</div>
+          <div class="plan-card-price">¥0<span>/ 永久免费</span></div>
+          <ul class="plan-feature-list">
+            <li>0 元免费申领，免收任何费用</li>
+            <li>永久免费使用，无后续扣费</li>
+            <li>当前开放申请，支持在线办理</li>
+          </ul>
+          <button type="button" class="plan-apply-btn" data-plan="永久免费版" data-plan-price="¥0 / 永久免费">免费申请</button>
         </div>
       </div>
     </section>
@@ -2280,11 +2316,12 @@
         <form id="planForm">
           <div class="form-group">
             <label class="form-label">申领套餐</label>
-            <div class="plan-selected-box" id="planSelectedName">标准版</div>
+            <div class="plan-selected-box" id="planSelectedName">永久免费版</div>
           </div>
           <div class="form-group">
             <label class="form-label" for="planDuration">订阅时长</label>
             <select class="form-control" id="planDuration">
+              <option value="forever">永久有效（0 元永久免费）</option>
               <option value="1">1 个月</option>
               <option value="3">3 个月（9折）</option>
               <option value="12">12 个月（7折）</option>
@@ -2788,6 +2825,7 @@
 
   document.querySelectorAll('.plan-apply-btn').forEach(function(btn) {
     on(btn, 'click', function() {
+      if (btn.disabled) return;
       openPlanModal(btn.getAttribute('data-plan'), btn.getAttribute('data-plan-price'));
     });
   });
@@ -2806,11 +2844,12 @@
       return;
     }
     const months = planDuration.value;
+    const durationLabel = months === 'forever' ? '永久有效' : (months + ' 个月');
     const code = 'CX-' + planSelectedName.textContent.length + '-' + String(Math.floor(100000 + Math.random() * 900000));
     planReceiptBox.innerHTML =
       '<strong>模拟签发成功（非真实订单）</strong><br>' +
       '套餐名称：' + planSelectedName.textContent + '（' + currentPlanPrice + '）<br>' +
-      '订阅时长：' + months + ' 个月 &nbsp;|&nbsp; 模拟激活码：<code>' + code + '</code><br>' +
+      '订阅时长：' + durationLabel + ' &nbsp;|&nbsp; 模拟激活码：<code>' + code + '</code><br>' +
       '说明：本流程全程在本地页面模拟完成，未发生任何真实扣费、支付跳转或个人信息收集。';
     planReceiptBox.style.display = 'block';
     showToast('已模拟完成「' + planSelectedName.textContent + '」套餐签发');
