@@ -2,6 +2,10 @@
 <html lang="zh-CN" class="font-md"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- [安全补丁] CSP：脚本/连接只允许本站与自家 Worker；禁止 object、外域表单提交与 base 劫持。
+     现阶段因页面有内联脚本保留 'unsafe-inline'；把内联脚本外置成 .js 后应删掉 script-src 里的 'unsafe-inline' -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://website-counter.tianshunfax.workers.dev https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://website-counter.tianshunfax.workers.dev; frame-src https://challenges.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>习近平VPN官方网站 — 新时代跨境网络互联互通综合服务平台</title>
 <style nonce="/4pVyihpaiTjbR8bpqUhdA==">
   :root {
@@ -2663,6 +2667,11 @@
     if (el) el.addEventListener(evt, fn, opts);
   }
 
+  // [安全补丁] HTML 转义：凡是拼进 innerHTML 的“用户输入”都必须先过它
+  function escHtml(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+
   // ===== 工具函数：Toast 提示 =====
   function showToast(msg) {
     if (!toastBox) return;
@@ -2774,7 +2783,7 @@
     if (matches.length === 0) {
       articleModalBody.innerHTML =
         '<div style="text-align:center; padding:36px 12px; color:#666;">' +
-          '<p style="font-size:1.05rem; margin-bottom:8px;">未检索到包含“<strong>' + q + '</strong>”的公开信息。</p>' +
+          '<p style="font-size:1.05rem; margin-bottom:8px;">未检索到包含“<strong>' + escHtml(q) + '</strong>”的公开信息。</p>' +
           '<p style="font-size:0.86rem;">建议尝试检索：量子抗性、元旦、IEPL、通报、白皮书、分流。</p>' +
         '</div>';
     } else {
@@ -3070,7 +3079,7 @@
     box.innerHTML =
       '<strong>受理回执已生成</strong><br>' +
       '受理编号：<code>' + code + '</code><br>' +
-      '反映类别：' + cat + '（涉及对象：' + node + '）<br>' +
+      '反映类别：' + escHtml(cat) + '（涉及对象：' + escHtml(node) + '）<br>' +
       '处理进度：已自动派发至对应片区运维督查专班，预计 24 小时内完成核查。';
     box.style.display = 'block';
     this.reset();
@@ -3163,7 +3172,11 @@
     payment_sim: true
   };
   const SPLASH_ONCE_PER_SESSION = true;
-  const STATUS_REFRESH_MS = 20000;
+  const STATUS_REFRESH_MS = 60000; // [安全补丁] 20s → 60s，降低 Worker/D1 免费额度消耗
+  // [安全补丁] 每次填表一个 request_id，服务端据此拒绝重放/重复提交
+  const newReqId = () => (window.crypto && crypto.randomUUID)
+    ? crypto.randomUUID()
+    : [Date.now().toString(36), Math.random().toString(36).slice(2), Math.random().toString(36).slice(2), 'rid'].join('-');
   const REQUEST_TIMEOUT_MS = 5000;
 
   const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
@@ -3269,7 +3282,7 @@
       `).join('') || '暂无节点公示信息。';
       if (isInit) {
         setModuleVisible('status', true);
-        statusTimer = setInterval(() => refreshStatus(false), STATUS_REFRESH_MS);
+        statusTimer = setInterval(() => { if (!document.hidden) refreshStatus(false); }, STATUS_REFRESH_MS);
       }
     } catch {
       if (isInit) setModuleVisible('status', false);
@@ -3295,12 +3308,14 @@
   function initApplications() {
     setModuleVisible('applications', true);
     const form = document.getElementById('gov-apply-form');
+    let applyReqId = newReqId();
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('gov-apply-submit');
       btn.disabled = true;
       try {
         const payload = Object.fromEntries(new FormData(form).entries());
+        payload.request_id = applyReqId;
         const { ok, data } = await fetchJson('/api/applications', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -3318,6 +3333,7 @@
           if (pNo) pNo.value = data.apply_no;
           if (pCh && data.channel_type) pCh.value = data.channel_type;
           form.reset();
+          applyReqId = newReqId();
         }
       } catch {
         showFeedback('gov-apply-feedback', false, '网络请求超时或异常，请稍后重试。');
@@ -3490,6 +3506,7 @@
     });
 
     const form = document.getElementById('gov-msg-form');
+    let msgReqId = newReqId();
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const btn = document.getElementById('gov-msg-submit');
@@ -3498,13 +3515,14 @@
         const { ok, data } = await fetchJson('/api/messages', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+          body: JSON.stringify({ ...Object.fromEntries(new FormData(form).entries()), request_id: msgReqId })
         });
         if (!ok) {
           showFeedback('gov-msg-feedback', false, data.error || '建言发布失败。');
         } else {
-          showFeedback('gov-msg-feedback', true, '建言已发布公示。');
+          showFeedback('gov-msg-feedback', true, data.pending ? '建言已提交，审核通过后公示。' : '建言已发布公示。');
           form.reset();
+          msgReqId = newReqId();
           reload().catch(() => {});
         }
       } catch {

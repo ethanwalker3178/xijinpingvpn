@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- [安全补丁] 不被搜索引擎收录；不向外带 Referer；CSP 把网络出口锁死到自家 Worker（令牌发不到别处） -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://website-counter.tianshunfax.workers.dev; img-src 'self'; base-uri 'none'; form-action 'none'">
   <title>政务信息综合管理后台</title>
   <style>
     :root { --red: #9b0000; --red-dark: #6b0000; --gold: #f2c94c; --bg: #f8f3eb; }
@@ -42,10 +46,10 @@
       <h2 style="margin-top:0;color:var(--red);">管理员令牌验证</h2>
       <div style="display:flex;flex-direction:column;gap:10px;">
         <label>Worker 接口地址
-          <input id="api-base-input" type="url" style="width:100%;margin-top:4px;" value="https://website-counter.tianshunfax.workers.dev">
+          <input id="api-base-input" type="url" style="width:100%;margin-top:4px;" value="https://website-counter.tianshunfax.workers.dev" readonly>
         </label>
         <label>管理员令牌（ADMIN_TOKEN）
-          <input id="token-input" type="password" style="width:100%;margin-top:4px;" placeholder="请输入 Cloudflare Worker Secret 令牌">
+          <input id="token-input" type="password" autocomplete="off" spellcheck="false" style="width:100%;margin-top:4px;" placeholder="请输入 Cloudflare Worker Secret 令牌">
         </label>
         <button type="button" class="btn" id="login-btn">校验并进入后台</button>
         <div id="login-err" class="err"></div>
@@ -61,6 +65,7 @@
         <button class="tab-btn" data-tab="applications">申办名单</button>
         <button class="tab-btn" data-tab="messages">建言管理</button>
         <button class="tab-btn" data-tab="orders">规费单据</button>
+        <button class="tab-btn" data-tab="audit">审计日志</button>
       </div>
 
       <div id="panel-stats" class="panel active card">
@@ -92,6 +97,8 @@
           <button type="button" class="btn" id="ann-add-btn">发布通告</button>
         </div>
         <table id="ann-table"></table>
+        <h3>变更历史（改/删前自动留存，可回滚）</h3>
+        <table id="ann-hist-table"></table>
       </div>
 
       <div id="panel-nodes" class="panel card">
@@ -116,6 +123,7 @@
       <div id="panel-applications" class="panel card"><table id="apps-table"></table></div>
       <div id="panel-messages" class="panel card"><table id="msgs-table"></table></div>
       <div id="panel-orders" class="panel card"><table id="orders-table"></table></div>
+      <div id="panel-audit" class="panel card"><table id="audit-table"></table></div>
     </div>
   </div>
 
@@ -123,21 +131,42 @@
   (function () {
     const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     const fmt = (ts) => ts ? new Date(Number(ts) * 1000).toLocaleString('zh-CN', { hour12: false }) : '-';
-    const getBase = () => (sessionStorage.getItem('adm_base') || '').replace(/\/+$/, '');
+    // [安全补丁] 禁止被 iframe 嵌套（GitHub Pages 无法下发 X-Frame-Options，只能脚本自查）
+    if (window.top !== window.self) { document.body.textContent = ''; throw new Error('framed'); }
+    // [安全补丁] 令牌只会发往白名单内的接口地址（换域名时改这里和上面 CSP 的 connect-src）
+    const ALLOWED_API_BASES = ['https://website-counter.tianshunfax.workers.dev'];
+    const getBase = () => {
+      const b = (sessionStorage.getItem('adm_base') || '').replace(/\/+$/, '');
+      return ALLOWED_API_BASES.includes(b) ? b : '';
+    };
     const getToken = () => sessionStorage.getItem('adm_token') || '';
+    let appEntered = false;
+    const logout = () => { sessionStorage.removeItem('adm_token'); location.reload(); };
+    // 15 分钟无操作自动退出
+    let idleTimer = null;
+    const resetIdle = () => { clearTimeout(idleTimer); if (appEntered) idleTimer = setTimeout(logout, 15 * 60 * 1000); };
+    ['click', 'keydown'].forEach((ev) => document.addEventListener(ev, resetIdle));
 
     async function api(path, opts = {}) {
+      if (!getBase()) throw new Error('接口地址不在允许列表内。');
       const res = await fetch(getBase() + path, {
         ...opts,
+        cache: 'no-store',
+        referrerPolicy: 'no-referrer',
         headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken(), ...(opts.headers || {}) }
       });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) throw new Error(data.error || ('请求失败 ' + res.status));
+      // 令牌失效（已轮换/被锁定）时立即清除本地令牌并回到登录页
+      if (res.status === 401 && appEntered) { logout(); }
+      if (!res.ok) { const err = new Error(data.error || ('请求失败 ' + res.status)); err.status = res.status; throw err; }
       return data;
     }
 
     async function loadStats() {
-      const d = await api('/stats');
+      // [安全补丁] 完整统计改走需鉴权的 /api/admin/stats；Worker 未升级时回退到公开 /stats
+      let d;
+      try { d = await api('/api/admin/stats'); }
+      catch (e) { if (e.status !== 404) throw e; d = await api('/stats'); }
       document.getElementById('stats-kpi').innerHTML = `
         <div class="kpi-box"><div>总浏览量</div><div class="kpi-val">${esc(d.views)}</div></div>
         <div class="kpi-box"><div>独立访客</div><div class="kpi-val">${esc(d.visitors)}</div></div>
@@ -179,6 +208,17 @@
           </td>
         </tr>`).join('');
       document.getElementById('ann-table').innerHTML = '<tr><th>ID</th><th>级别</th><th>标题</th><th>正文</th><th>状态</th><th>操作</th></tr>' + rows;
+      try {
+        const h = await api('/api/admin/announcements/history');
+        const OP = { update: '修改前', delete: '删除前', restore: '回滚前' };
+        document.getElementById('ann-hist-table').innerHTML = '<tr><th>时间</th><th>类型</th><th>通告ID</th><th>标题</th><th>正文</th><th>操作</th></tr>' +
+          (h.items || []).map(x => `
+            <tr>
+              <td>${esc(fmt(x.changed_at))}</td><td>${esc(OP[x.op] || x.op)}</td><td>${esc(x.ann_id)}</td>
+              <td>${esc(x.title)}</td><td>${esc(x.content)}</td>
+              <td><button class="btn" data-restore-ann="${esc(x.id)}">回滚到此版本</button></td>
+            </tr>`).join('');
+      } catch (e) { document.getElementById('ann-hist-table').innerHTML = ''; }
     }
 
     async function loadNodes() {
@@ -222,7 +262,7 @@
         <tr>
           <td>${esc(m.id)}</td><td>${esc(m.nickname)}</td><td>${esc(m.content)}</td>
           <td>${esc(m.likes)}</td><td>${esc(fmt(m.created_at))}</td>
-          <td><button class="btn-del" data-del-msg="${esc(m.id)}">删除</button></td>
+          <td>${m.status === 'pending' ? `<button class="btn" data-approve-msg="${esc(m.id)}">通过</button> ` : ''}<button class="btn-del" data-del-msg="${esc(m.id)}">删除</button></td>
         </tr>`).join('');
       document.getElementById('msgs-table').innerHTML = '<tr><th>ID</th><th>称谓</th><th>内容</th><th>赞同数</th><th>时间</th><th>操作</th></tr>' + rows;
     }
@@ -238,26 +278,40 @@
       document.getElementById('orders-table').innerHTML = '<tr><th>受理单号</th><th>项目</th><th>金额</th><th>状态</th><th>缴款称谓</th><th>创建时间</th><th>核销时间</th></tr>' + rows;
     }
 
-    const loaders = { stats: loadStats, flags: loadFlags, announcements: loadAnnouncements, nodes: loadNodes, applications: loadApplications, messages: loadMessages, orders: loadOrders };
+    async function loadAudit() {
+      const d = await api('/api/admin/audit');
+      const rows = (d.items || []).map(a => `
+        <tr>
+          <td>${esc(fmt(a.ts))}</td><td>${a.ok ? '成功' : '<span style="color:#b91c1c;">鉴权失败</span>'}</td>
+          <td>${esc(a.method)}</td><td>${esc(a.path)}</td><td>${esc(a.country)}</td><td><code>${esc(a.ip_tag)}</code></td>
+        </tr>`).join('');
+      document.getElementById('audit-table').innerHTML = '<tr><th>时间</th><th>结果</th><th>方法</th><th>接口</th><th>地区</th><th>来源标识</th></tr>' + rows;
+    }
+
+    const loaders = { stats: loadStats, flags: loadFlags, announcements: loadAnnouncements, nodes: loadNodes, applications: loadApplications, messages: loadMessages, orders: loadOrders, audit: loadAudit };
 
     async function enterApp() {
       document.getElementById('login-card').style.display = 'none';
       document.getElementById('admin-app').style.display = 'block';
       document.getElementById('logout-btn').style.display = 'inline-block';
+      appEntered = true;
+      resetIdle();
       await loadStats();
     }
 
     document.getElementById('login-btn').addEventListener('click', async () => {
       const base = document.getElementById('api-base-input').value.trim().replace(/\/+$/, '');
       const token = document.getElementById('token-input').value.trim();
+      document.getElementById('token-input').value = '';
       document.getElementById('login-err').textContent = '';
+      if (!ALLOWED_API_BASES.includes(base)) { document.getElementById('login-err').textContent = '接口地址不在允许列表内。'; return; }
       sessionStorage.setItem('adm_base', base);
       sessionStorage.setItem('adm_token', token);
       try { await api('/api/admin/verify'); await enterApp(); }
       catch (e) { sessionStorage.removeItem('adm_token'); document.getElementById('login-err').textContent = e.message; }
     });
 
-    document.getElementById('logout-btn').addEventListener('click', () => { sessionStorage.removeItem('adm_token'); location.reload(); });
+    document.getElementById('logout-btn').addEventListener('click', logout);
 
     document.querySelectorAll('.tab-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -325,6 +379,12 @@
             })
           });
           await loadAnnouncements();
+        } else if (t.dataset.restoreAnn && confirm('确认把该通告回滚到这个历史版本？')) {
+          await api(`/api/admin/announcements/history/${t.dataset.restoreAnn}/restore`, { method: 'POST', body: '{}' });
+          await loadAnnouncements();
+        } else if (t.dataset.approveMsg) {
+          await api(`/api/admin/messages/${t.dataset.approveMsg}/approve`, { method: 'PUT', body: '{}' });
+          await loadMessages();
         } else if (t.dataset.delAnn && confirm('确认删除该通告？')) {
           await api(`/api/admin/announcements/${t.dataset.delAnn}`, { method: 'DELETE' });
           await loadAnnouncements();
