@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>政务信息综合管理后台</title>
+  <style>
+    :root { --red: #9b0000; --red-dark: #6b0000; --gold: #f2c94c; --bg: #f8f3eb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: var(--bg); color: #2a1212; }
+    header { background: linear-gradient(90deg, var(--red-dark), var(--red)); color: var(--gold); padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--gold); }
+    header h1 { margin: 0; font-size: 18px; letter-spacing: 2px; }
+    .container { max-width: 1120px; margin: 20px auto; padding: 0 14px 40px; }
+    .card { background: #fff; border: 1px solid #dec69a; border-top: 3px solid var(--red); padding: 16px; margin-bottom: 18px; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .tab-btn { padding: 8px 14px; border: 1px solid var(--red); background: #fff; color: var(--red); cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: var(--red); color: var(--gold); }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    input, select, textarea { padding: 8px; border: 1px solid #cfa968; font-size: 14px; }
+    .btn { background: var(--red); color: var(--gold); border: 1px solid #c9a227; padding: 7px 14px; cursor: pointer; font-weight: 600; }
+    .btn-off { background: #fff; color: #555; border: 1px solid #999; padding: 7px 14px; cursor: pointer; }
+    .btn-del { background: #fff; color: #b91c1c; border: 1px solid #b91c1c; padding: 4px 10px; cursor: pointer; font-size: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { border: 1px solid #e5d2b0; padding: 8px; text-align: left; vertical-align: top; }
+    th { background: #fdf4e3; color: #6b0000; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 16px; }
+    .kpi-box { background: #fffaf2; border: 1px solid #dec69a; padding: 14px; text-align: center; }
+    .kpi-val { font-size: 26px; font-weight: 700; color: var(--red); }
+    .row-form { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; align-items: center; }
+    .err { color: #b91c1c; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>政务信息综合管理后台</h1>
+    <button type="button" class="btn" id="logout-btn" style="display:none;">退出登录</button>
+  </header>
+
+  <div class="container">
+    <div id="login-card" class="card" style="max-width:480px;margin:40px auto;">
+      <h2 style="margin-top:0;color:var(--red);">管理员令牌验证</h2>
+      <div style="display:flex;flex-direction:column;gap:10px;">
+        <label>Worker 接口地址
+          <input id="api-base-input" type="url" style="width:100%;margin-top:4px;" value="https://website-counter.tianshunfax.workers.dev">
+        </label>
+        <label>管理员令牌（ADMIN_TOKEN）
+          <input id="token-input" type="password" style="width:100%;margin-top:4px;" placeholder="请输入 Cloudflare Worker Secret 令牌">
+        </label>
+        <button type="button" class="btn" id="login-btn">校验并进入后台</button>
+        <div id="login-err" class="err"></div>
+      </div>
+    </div>
+
+    <div id="admin-app" style="display:none;">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="stats">运行态势</button>
+        <button class="tab-btn" data-tab="flags">模块开关</button>
+        <button class="tab-btn" data-tab="announcements">通告管理</button>
+        <button class="tab-btn" data-tab="nodes">节点调度</button>
+        <button class="tab-btn" data-tab="applications">申办名单</button>
+        <button class="tab-btn" data-tab="messages">建言管理</button>
+        <button class="tab-btn" data-tab="orders">规费单据</button>
+      </div>
+
+      <div id="panel-stats" class="panel active card">
+        <div class="kpi-grid" id="stats-kpi"></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+          <div><h3>地区分布</h3><table id="stats-countries"></table></div>
+          <div><h3>来源渠道</h3><table id="stats-referrers"></table></div>
+        </div>
+      </div>
+
+      <div id="panel-flags" class="panel card">
+        <p style="margin-top:0;font-size:13px;color:#5c3a21;">
+          支持实时启停各业务模块，不影响现有计数统计与静态官网内容。若在 <code>wrangler.toml</code> 中强制设为 <code>false</code>，此处将显示“环境变量锁定关闭”。
+        </p>
+        <table id="flags-table"></table>
+      </div>
+
+      <div id="panel-announcements" class="panel card">
+        <h3 style="margin-top:0;">发布新通告</h3>
+        <div class="row-form">
+          <select id="ann-level">
+            <option value="重要通告">重要通告</option>
+            <option value="业务公告">业务公告</option>
+            <option value="系统维护">系统维护</option>
+          </select>
+          <input id="ann-title" placeholder="通告标题" style="flex:1;min-width:200px;">
+          <input id="ann-sort" type="number" value="10" style="width:80px;">
+          <textarea id="ann-content" placeholder="通告正文" rows="2" style="width:100%;"></textarea>
+          <button type="button" class="btn" id="ann-add-btn">发布通告</button>
+        </div>
+        <table id="ann-table"></table>
+      </div>
+
+      <div id="panel-nodes" class="panel card">
+        <h3 style="margin-top:0;">新增节点</h3>
+        <div class="row-form">
+          <input id="node-code" placeholder="编码如 NODE-US-01" style="width:150px;">
+          <input id="node-name" placeholder="节点名称" style="width:170px;">
+          <input id="node-region" placeholder="所属区域" style="width:130px;">
+          <select id="node-status">
+            <option value="online">运行正常</option>
+            <option value="busy">负载较高</option>
+            <option value="maintenance">例行维护</option>
+            <option value="offline">暂停服务</option>
+          </select>
+          <input id="node-load" type="number" min="0" max="100" value="20" style="width:80px;">
+          <input id="node-note" placeholder="备注说明" style="flex:1;min-width:140px;">
+          <button type="button" class="btn" id="node-add-btn">添加节点</button>
+        </div>
+        <table id="nodes-table"></table>
+      </div>
+
+      <div id="panel-applications" class="panel card"><table id="apps-table"></table></div>
+      <div id="panel-messages" class="panel card"><table id="msgs-table"></table></div>
+      <div id="panel-orders" class="panel card"><table id="orders-table"></table></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    const fmt = (ts) => ts ? new Date(Number(ts) * 1000).toLocaleString('zh-CN', { hour12: false }) : '-';
+    const getBase = () => (sessionStorage.getItem('adm_base') || '').replace(/\/+$/, '');
+    const getToken = () => sessionStorage.getItem('adm_token') || '';
+
+    async function api(path, opts = {}) {
+      const res = await fetch(getBase() + path, {
+        ...opts,
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + getToken(), ...(opts.headers || {}) }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || ('请求失败 ' + res.status));
+      return data;
+    }
+
+    async function loadStats() {
+      const d = await api('/stats');
+      document.getElementById('stats-kpi').innerHTML = `
+        <div class="kpi-box"><div>总浏览量</div><div class="kpi-val">${esc(d.views)}</div></div>
+        <div class="kpi-box"><div>独立访客</div><div class="kpi-val">${esc(d.visitors)}</div></div>
+        <div class="kpi-box"><div>实时在线</div><div class="kpi-val">${esc(d.online)}</div></div>`;
+      document.getElementById('stats-countries').innerHTML = '<tr><th>地区</th><th>访问量</th></tr>' +
+        (d.countries || []).map(c => `<tr><td>${esc(c.country)}</td><td>${esc(c.count)}</td></tr>`).join('');
+      document.getElementById('stats-referrers').innerHTML = '<tr><th>来源</th><th>访问量</th></tr>' +
+        (d.referrers || []).map(r => `<tr><td>${esc(r.referrer)}</td><td>${esc(r.count)}</td></tr>`).join('');
+    }
+
+    async function loadFlags() {
+      const d = await api('/api/admin/flags');
+      const rows = (d.items || []).map(f => `
+        <tr>
+          <td><code>${esc(f.flag_key)}</code></td>
+          <td><strong>${esc(f.label)}</strong><br><small>${esc(f.description)}</small></td>
+          <td>${f.env_locked_off ? '<span style="color:#b91c1c;">环境变量锁定关闭</span>' : (f.effective ? '<span style="color:#15803d;">运行中</span>' : '<span style="color:#666;">已关闭</span>')}</td>
+          <td>${esc(fmt(f.updated_at))}</td>
+          <td>
+            <button class="${f.enabled ? 'btn-off' : 'btn'}" data-toggle-flag="${esc(f.flag_key)}" data-next="${f.enabled ? 0 : 1}" ${f.env_locked_off ? 'disabled' : ''}>
+              ${f.enabled ? '点击关闭' : '点击开启'}
+            </button>
+          </td>
+        </tr>`).join('');
+      document.getElementById('flags-table').innerHTML = '<tr><th>模块键</th><th>名称与说明</th><th>当前生效状态</th><th>更新时间</th><th>操作</th></tr>' + rows;
+    }
+
+    async function loadAnnouncements() {
+      const d = await api('/api/admin/announcements');
+      const rows = (d.items || []).map(a => `
+        <tr>
+          <td>${esc(a.id)}</td><td>${esc(a.level)}</td>
+          <td><input data-f="title" value="${esc(a.title)}" style="width:100%;"></td>
+          <td><textarea data-f="content" rows="2" style="width:100%;">${esc(a.content)}</textarea></td>
+          <td><select data-f="is_active"><option value="1" ${a.is_active?'selected':''}>公示中</option><option value="0" ${!a.is_active?'selected':''}>已下线</option></select></td>
+          <td>
+            <button class="btn" data-save-ann="${esc(a.id)}" data-level="${esc(a.level)}" data-sort="${esc(a.sort_order)}">保存</button>
+            <button class="btn-del" data-del-ann="${esc(a.id)}">删除</button>
+          </td>
+        </tr>`).join('');
+      document.getElementById('ann-table').innerHTML = '<tr><th>ID</th><th>级别</th><th>标题</th><th>正文</th><th>状态</th><th>操作</th></tr>' + rows;
+    }
+
+    async function loadNodes() {
+      const d = await api('/api/admin/nodes');
+      const rows = (d.items || []).map(n => `
+        <tr>
+          <td>${esc(n.node_code)}</td>
+          <td>${esc(n.name)}<br><small>${esc(n.region)}</small></td>
+          <td>
+            <select data-f="status">
+              <option value="online" ${n.status==='online'?'selected':''}>运行正常</option>
+              <option value="busy" ${n.status==='busy'?'selected':''}>负载较高</option>
+              <option value="maintenance" ${n.status==='maintenance'?'selected':''}>例行维护</option>
+              <option value="offline" ${n.status==='offline'?'selected':''}>暂停服务</option>
+            </select>
+          </td>
+          <td><input data-f="load_pct" type="number" min="0" max="100" value="${esc(n.load_pct)}" style="width:70px;">%</td>
+          <td><input data-f="note" value="${esc(n.note)}" style="width:100%;"></td>
+          <td>
+            <button class="btn" data-save-node="${esc(n.id)}" data-sort="${esc(n.sort_order)}">更新</button>
+            <button class="btn-del" data-del-node="${esc(n.id)}">删除</button>
+          </td>
+        </tr>`).join('');
+      document.getElementById('nodes-table').innerHTML = '<tr><th>编码</th><th>节点/区域</th><th>状态</th><th>负载</th><th>备注</th><th>操作</th></tr>' + rows;
+    }
+
+    async function loadApplications() {
+      const d = await api('/api/admin/applications');
+      const rows = (d.items || []).map(a => `
+        <tr>
+          <td>${esc(a.apply_no)}</td><td>${esc(a.nickname)}</td><td>${esc(a.channel_type)}</td>
+          <td>${esc(a.usage_scenario)}</td><td>${esc(a.network_env)}</td><td>${esc(a.country)}</td>
+          <td>${esc(fmt(a.created_at))}</td><td><button class="btn-del" data-del-app="${esc(a.id)}">删除</button></td>
+        </tr>`).join('');
+      document.getElementById('apps-table').innerHTML = '<tr><th>受理编号</th><th>称谓</th><th>通道</th><th>场景</th><th>网络</th><th>地区</th><th>时间</th><th>操作</th></tr>' + rows;
+    }
+
+    async function loadMessages() {
+      const d = await api('/api/admin/messages');
+      const rows = (d.items || []).map(m => `
+        <tr>
+          <td>${esc(m.id)}</td><td>${esc(m.nickname)}</td><td>${esc(m.content)}</td>
+          <td>${esc(m.likes)}</td><td>${esc(fmt(m.created_at))}</td>
+          <td><button class="btn-del" data-del-msg="${esc(m.id)}">删除</button></td>
+        </tr>`).join('');
+      document.getElementById('msgs-table').innerHTML = '<tr><th>ID</th><th>称谓</th><th>内容</th><th>赞同数</th><th>时间</th><th>操作</th></tr>' + rows;
+    }
+
+    async function loadOrders() {
+      const d = await api('/api/admin/orders');
+      const rows = (d.items || []).map(o => `
+        <tr>
+          <td>${esc(o.order_no)}</td><td>${esc(o.plan_name)}</td>
+          <td>${esc((Number(o.amount_cents)/100).toFixed(2))} 元（${esc(o.amount_cents)}分）</td>
+          <td>${esc(o.status)}</td><td>${esc(o.nickname)}</td><td>${esc(fmt(o.created_at))}</td><td>${esc(fmt(o.paid_at))}</td>
+        </tr>`).join('');
+      document.getElementById('orders-table').innerHTML = '<tr><th>受理单号</th><th>项目</th><th>金额</th><th>状态</th><th>缴款称谓</th><th>创建时间</th><th>核销时间</th></tr>' + rows;
+    }
+
+    const loaders = { stats: loadStats, flags: loadFlags, announcements: loadAnnouncements, nodes: loadNodes, applications: loadApplications, messages: loadMessages, orders: loadOrders };
+
+    async function enterApp() {
+      document.getElementById('login-card').style.display = 'none';
+      document.getElementById('admin-app').style.display = 'block';
+      document.getElementById('logout-btn').style.display = 'inline-block';
+      await loadStats();
+    }
+
+    document.getElementById('login-btn').addEventListener('click', async () => {
+      const base = document.getElementById('api-base-input').value.trim().replace(/\/+$/, '');
+      const token = document.getElementById('token-input').value.trim();
+      document.getElementById('login-err').textContent = '';
+      sessionStorage.setItem('adm_base', base);
+      sessionStorage.setItem('adm_token', token);
+      try { await api('/api/admin/verify'); await enterApp(); }
+      catch (e) { sessionStorage.removeItem('adm_token'); document.getElementById('login-err').textContent = e.message; }
+    });
+
+    document.getElementById('logout-btn').addEventListener('click', () => { sessionStorage.removeItem('adm_token'); location.reload(); });
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('panel-' + btn.dataset.tab).classList.add('active');
+        loaders[btn.dataset.tab]().catch(e => alert(e.message));
+      });
+    });
+
+    document.getElementById('ann-add-btn').addEventListener('click', async () => {
+      try {
+        await api('/api/admin/announcements', {
+          method: 'POST',
+          body: JSON.stringify({
+            level: document.getElementById('ann-level').value,
+            title: document.getElementById('ann-title').value,
+            content: document.getElementById('ann-content').value,
+            sort_order: Number(document.getElementById('ann-sort').value || 10)
+          })
+        });
+        document.getElementById('ann-title').value = '';
+        document.getElementById('ann-content').value = '';
+        await loadAnnouncements();
+      } catch (e) { alert(e.message); }
+    });
+
+    document.getElementById('node-add-btn').addEventListener('click', async () => {
+      try {
+        await api('/api/admin/nodes', {
+          method: 'POST',
+          body: JSON.stringify({
+            node_code: document.getElementById('node-code').value,
+            name: document.getElementById('node-name').value,
+            region: document.getElementById('node-region').value,
+            status: document.getElementById('node-status').value,
+            load_pct: Number(document.getElementById('node-load').value || 20),
+            note: document.getElementById('node-note').value
+          })
+        });
+        await loadNodes();
+      } catch (e) { alert(e.message); }
+    });
+
+    document.getElementById('admin-app').addEventListener('click', async (e) => {
+      const t = e.target;
+      try {
+        if (t.dataset.toggleFlag) {
+          await api(`/api/admin/flags/${t.dataset.toggleFlag}`, {
+            method: 'PUT',
+            body: JSON.stringify({ enabled: Number(t.dataset.next) === 1 })
+          });
+          await loadFlags();
+        } else if (t.dataset.saveAnn) {
+          const tr = t.closest('tr');
+          await api(`/api/admin/announcements/${t.dataset.saveAnn}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              level: t.dataset.level,
+              sort_order: Number(t.dataset.sort || 100),
+              title: tr.querySelector('[data-f="title"]').value,
+              content: tr.querySelector('[data-f="content"]').value,
+              is_active: Number(tr.querySelector('[data-f="is_active"]').value)
+            })
+          });
+          await loadAnnouncements();
+        } else if (t.dataset.delAnn && confirm('确认删除该通告？')) {
+          await api(`/api/admin/announcements/${t.dataset.delAnn}`, { method: 'DELETE' });
+          await loadAnnouncements();
+        } else if (t.dataset.saveNode) {
+          const tr = t.closest('tr');
+          await api(`/api/admin/nodes/${t.dataset.saveNode}`, {
+            method: 'PUT',
+            body: JSON.stringify({
+              status: tr.querySelector('[data-f="status"]').value,
+              load_pct: Number(tr.querySelector('[data-f="load_pct"]').value),
+              note: tr.querySelector('[data-f="note"]').value,
+              sort_order: Number(t.dataset.sort || 100)
+            })
+          });
+          await loadNodes();
+        } else if (t.dataset.delNode && confirm('确认删除该节点？')) {
+          await api(`/api/admin/nodes/${t.dataset.delNode}`, { method: 'DELETE' });
+          await loadNodes();
+        } else if (t.dataset.delApp && confirm('确认删除该申办记录？')) {
+          await api(`/api/admin/applications/${t.dataset.delApp}`, { method: 'DELETE' });
+          await loadApplications();
+        } else if (t.dataset.delMsg && confirm('确认删除该群众建言？')) {
+          await api(`/api/admin/messages/${t.dataset.delMsg}`, { method: 'DELETE' });
+          await loadMessages();
+        }
+      } catch (err) { alert(err.message); }
+    });
+
+    if (getToken() && getBase()) api('/api/admin/verify').then(enterApp).catch(() => {});
+  })();
+  </script>
+</body>
+</html>

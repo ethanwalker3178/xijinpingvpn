@@ -1797,8 +1797,138 @@
 
 </style>
 <script>try{if(new URLSearchParams(location.search).has("notrack"))localStorage.setItem("umami.disabled","1");}catch(e){}</script>
+<style>
+  :root {
+    --gov-red: #9b0000;
+    --gov-red-dark: #6b0000;
+    --gov-gold: #f2c94c;
+    --gov-gold-dim: #c9a227;
+    --gov-cream: #fffaf2;
+    --gov-text: #2a1212;
+  }
+
+  /* 隐藏关闭或降级模块的统一类 */
+  .gov-hidden { display: none !important; }
+
+  /* 开屏动画（默认隐藏，由脚本在开关开启时即时激活，防止阻塞或闪屏） */
+  #gov-splash {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, #b30000 0%, #6b0000 100%);
+    color: var(--gov-gold);
+    text-align: center;
+    padding: 24px;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+    will-change: opacity;
+  }
+  #gov-splash.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+  .gov-splash-frame {
+    border: 2px solid var(--gov-gold);
+    outline: 1px solid rgba(242, 201, 76, 0.45);
+    outline-offset: 6px;
+    padding: 28px 32px;
+    max-width: 420px;
+    width: 100%;
+    animation: govFadeUp 0.65s ease-out both;
+    will-change: transform, opacity;
+  }
+  .gov-splash-emblem { width: 64px; height: 64px; margin: 0 auto 14px; animation: govEmblemIn 0.7s ease-out both; }
+  .gov-splash-title { font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif; font-size: 24px; letter-spacing: 3px; margin: 0 0 8px; color: var(--gov-gold); }
+  .gov-splash-sub { font-size: 13px; letter-spacing: 1.5px; color: #ffe8a3; margin: 0; }
+  .gov-splash-skip { position: absolute; top: 16px; right: 16px; background: rgba(0,0,0,0.25); color: var(--gov-gold); border: 1px solid var(--gov-gold-dim); padding: 6px 14px; font-size: 12px; cursor: pointer; }
+  @keyframes govFadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes govEmblemIn { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: scale(1); } }
+  @media (prefers-reduced-motion: reduce) { .gov-splash-frame, .gov-splash-emblem { animation: none; } }
+
+  /* 综合动态服务大厅 */
+  #gov-dynamic-portal {
+    max-width: 980px;
+    margin: 28px auto;
+    padding: 0 14px 40px;
+    color: var(--gov-text);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  .gov-welcome-bar {
+    background: linear-gradient(90deg, var(--gov-red-dark), var(--gov-red));
+    color: var(--gov-gold);
+    border: 1px solid var(--gov-gold-dim);
+    padding: 12px 16px;
+    margin-bottom: 18px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+  .gov-card {
+    background: var(--gov-cream);
+    border: 1px solid #d9b675;
+    border-top: 4px solid var(--gov-red);
+    padding: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(107, 0, 0, 0.08);
+  }
+  .gov-card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    border-bottom: 1px solid #ebd7b2;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+  .gov-card-title { margin: 0; font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif; font-size: 19px; color: var(--gov-red); letter-spacing: 1px; }
+  .gov-badge { display: inline-block; padding: 2px 8px; font-size: 12px; border-radius: 2px; background: var(--gov-red); color: var(--gov-gold); }
+  .gov-ann-item { padding: 10px 12px; background: #fff; border-left: 3px solid var(--gov-red); margin-bottom: 10px; }
+  .gov-ann-item:last-child { margin-bottom: 0; }
+  .gov-ann-meta { font-size: 12px; color: #7a5c3e; margin-top: 4px; }
+
+  .gov-kpi-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-bottom: 12px; }
+  .gov-kpi-card { background: #fff; border: 1px solid #e5cfa3; padding: 12px; text-align: center; }
+  .gov-kpi-num { font-size: 24px; font-weight: 700; color: var(--gov-red); margin-top: 4px; }
+
+  .gov-node-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .gov-node-box { background: #fff; border: 1px solid #e5cfa3; padding: 12px; }
+  .gov-status-dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; }
+  .st-online { background: #1f8b4c; }
+  .st-busy { background: #d97706; }
+  .st-maintenance { background: #2563eb; }
+  .st-offline { background: #b91c1c; }
+
+  .gov-form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+  .gov-field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: #5c1919; }
+  .gov-field input, .gov-field select { width: 100%; box-sizing: border-box; padding: 9px 10px; border: 1px solid #cfa968; background: #fff; font-size: 14px; color: var(--gov-text); }
+  .gov-btn { background: var(--gov-red); color: var(--gov-gold); border: 1px solid var(--gov-gold-dim); padding: 9px 18px; font-size: 14px; font-weight: 600; cursor: pointer; }
+  .gov-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .gov-btn-secondary { background: #fff; color: var(--gov-red); border: 1px solid var(--gov-red); padding: 6px 12px; font-size: 13px; cursor: pointer; }
+  .gov-feedback { margin-top: 10px; font-size: 13px; padding: 8px 10px; display: none; }
+  .gov-feedback.ok { display: block; background: #ecfdf5; border: 1px solid #6ee7b7; color: #065f46; }
+  .gov-feedback.err { display: block; background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+  .gov-two-col { display: grid; grid-template-columns: 1fr 1.6fr; gap: 16px; }
+  @media (max-width: 720px) { .gov-two-col { grid-template-columns: 1fr; } }
+  .gov-msg-item { background: #fff; border: 1px solid #ebd7b2; padding: 10px 12px; margin-bottom: 10px; }
+  .gov-msg-top { display: flex; justify-content: space-between; font-size: 13px; color: #6b3e26; margin-bottom: 6px; }
+  .gov-hp { display: none !important; }
+  #gov-pass-canvas { max-width: 100%; height: auto; border: 1px solid #d9b675; display: block; margin-top: 12px; }
+</style>
 </head>
 <body>
+<div id="gov-splash" class="is-hidden" data-module="splash" role="dialog" aria-label="政务门户引导页">
+  <button type="button" class="gov-splash-skip" id="gov-splash-skip">跳过引导</button>
+  <div class="gov-splash-frame">
+    <svg class="gov-splash-emblem" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="46" fill="none" stroke="#f2c94c" stroke-width="3"/>
+      <circle cx="50" cy="50" r="39" fill="none" stroke="#f2c94c" stroke-width="1.2" stroke-dasharray="3 3"/>
+      <polygon points="50,18 58,40 82,40 62,54 70,77 50,63 30,77 38,54 18,40 42,40" fill="#f2c94c"/>
+    </svg>
+    <h1 class="gov-splash-title">综合业务服务大厅</h1>
+    <p class="gov-splash-sub">统筹调度 · 稳定通畅 · 规范服务</p>
+  </div>
+</div>
 
   <!-- 顶部政务工具条 -->
   <div class="top-utility-bar">
@@ -2201,6 +2331,174 @@
     </section>
 
   </main>
+<section id="gov-dynamic-portal">
+  <!-- [welcome] 个性化欢迎栏 -->
+  <div id="gov-welcome-bar" class="gov-welcome-bar gov-hidden" data-module="welcome"></div>
+
+  <!-- [announcements] 最新政务通告 -->
+  <div class="gov-card gov-hidden" data-module="announcements">
+    <div class="gov-card-head">
+      <h2 class="gov-card-title">最新政务通告</h2>
+      <span class="gov-badge">实时同步</span>
+    </div>
+    <div id="gov-announcements-list">正在加载通告内容……</div>
+  </div>
+
+  <!-- [status] 节点状态与在线人数实时监测 -->
+  <div class="gov-card gov-hidden" data-module="status">
+    <div class="gov-card-head">
+      <h2 class="gov-card-title">节点运行监测公示</h2>
+      <div>
+        <span class="gov-badge">当前在线：<strong id="gov-online-count">--</strong> 人</span>
+        <span id="gov-status-time" style="font-size:12px;color:#7a5c3e;margin-left:8px;"></span>
+      </div>
+    </div>
+    <div id="gov-nodes-grid" class="gov-node-grid">正在采集节点运行态势……</div>
+  </div>
+
+  <!-- [stats_panel] 公开运行态势数据面板（复用现有 /stats） -->
+  <div class="gov-card gov-hidden" data-module="stats_panel">
+    <div class="gov-card-head">
+      <h2 class="gov-card-title">平台运行态势公开</h2>
+      <span style="font-size:12px;color:#7a5c3e;">数据来源：系统实时统计</span>
+    </div>
+    <div class="gov-kpi-row">
+      <div class="gov-kpi-card"><div>累计访问量</div><div class="gov-kpi-num" id="gov-st-views">--</div></div>
+      <div class="gov-kpi-card"><div>独立接入终端</div><div class="gov-kpi-num" id="gov-st-visitors">--</div></div>
+      <div class="gov-kpi-card"><div>实时在线</div><div class="gov-kpi-num" id="gov-st-online">--</div></div>
+    </div>
+    <div id="gov-st-regions" style="font-size:13px;color:#5c3a21;"></div>
+  </div>
+
+  <!-- [applications] 免实名通道申办 -->
+  <div class="gov-card gov-hidden" data-module="applications">
+    <div class="gov-card-head">
+      <h2 class="gov-card-title">免实名通道意向申办</h2>
+      <span style="font-size:12px;color:#7a5c3e;">严禁填报手机号、邮箱、证件号、学号或密码</span>
+    </div>
+    <form id="gov-apply-form">
+      <input type="text" name="website" class="gov-hp" tabindex="-1" autocomplete="off">
+      <div class="gov-form-grid">
+        <div class="gov-field">
+          <label for="apply-nickname">申办称谓（选填，留空自动编号）</label>
+          <input id="apply-nickname" name="nickname" type="text" maxlength="20" placeholder="可留空自动编号">
+        </div>
+        <div class="gov-field">
+          <label for="apply-channel">意向通道类型</label>
+          <select id="apply-channel" name="channel_type" required>
+            <option value="零元校园通道">零元校园通道</option>
+            <option value="1.8元基础档候补">1.8元基础档候补</option>
+            <option value="3.8元标准档候补">3.8元标准档候补</option>
+            <option value="综合业务咨询">综合业务咨询</option>
+          </select>
+        </div>
+        <div class="gov-field">
+          <label for="apply-usage">主要使用场景</label>
+          <select id="apply-usage" name="usage_scenario" required>
+            <option value="学术资料检索">学术资料检索</option>
+            <option value="日常资讯浏览">日常资讯浏览</option>
+            <option value="跨境办公协同">跨境办公协同</option>
+            <option value="其他合规用途">其他合规用途</option>
+          </select>
+        </div>
+        <div class="gov-field">
+          <label for="apply-net">当前网络环境</label>
+          <select id="apply-net" name="network_env" required>
+            <option value="校园网环境">校园网环境</option>
+            <option value="家庭宽带">家庭宽带</option>
+            <option value="移动蜂窝网络">移动蜂窝网络</option>
+            <option value="政企专线">政企专线</option>
+          </select>
+        </div>
+      </div>
+      <div style="margin-top:14px;">
+        <button type="submit" class="gov-btn" id="gov-apply-submit">提交申办登记</button>
+      </div>
+      <div id="gov-apply-feedback" class="gov-feedback"></div>
+    </form>
+  </div>
+
+  <!-- [pass_card] 本地电子通行凭证生成（纯前端 Canvas，不上传任何数据） -->
+  <div class="gov-card gov-hidden" data-module="pass_card">
+    <div class="gov-card-head">
+      <h2 class="gov-card-title">电子通行凭证签发</h2>
+      <span style="font-size:12px;color:#7a5c3e;">本地生成 · 不上传任何个人信息</span>
+    </div>
+    <div class="gov-form-grid">
+      <div class="gov-field">
+        <label for="pass-name">持证称谓</label>
+        <input id="pass-name" type="text" maxlength="20" placeholder="申办后自动填入，或手动输入">
+      </div>
+      <div class="gov-field">
+        <label for="pass-no">凭证编号</label>
+        <input id="pass-no" type="text" maxlength="30" placeholder="留空自动签发编号">
+      </div>
+      <div class="gov-field">
+        <label for="pass-channel">核准通道</label>
+        <select id="pass-channel">
+          <option value="零元校园通道">零元校园通道</option>
+          <option value="1.8元基础档候补">1.8元基础档候补</option>
+          <option value="3.8元标准档候补">3.8元标准档候补</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="gov-btn" id="gov-pass-gen-btn">签发电子凭证</button>
+      <button type="button" class="gov-btn-secondary gov-hidden" id="gov-pass-dl-btn">保存凭证图片（PNG）</button>
+    </div>
+    <canvas id="gov-pass-canvas" width="640" height="360" class="gov-hidden"></canvas>
+  </div>
+
+  <!-- [payment_sim] 规费核算与模拟受理（预留 0.01 元流程，不收银行卡） -->
+  <div class="gov-card gov-hidden" data-module="payment_sim">
+    <div class="gov-card-head">
+      <h2 class="gov-card-title">业务规费核算与受理（试行）</h2>
+      <span class="gov-badge">核定标准：0.01 元</span>
+    </div>
+    <p style="font-size:13px;margin:0 0 12px;color:#5c3a21;">
+      本栏目用于核验通道配额受理流程，当前处于模拟核销阶段，不涉及真实资金划扣，亦不采集任何银行卡或支付账号信息。
+    </p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+      <input id="gov-pay-nickname" type="text" maxlength="20" placeholder="缴款称谓（可留空）" style="padding:8px 10px;border:1px solid #cfa968;min-width:180px;">
+      <button type="button" class="gov-btn" id="gov-pay-create-btn">生成 0.01 元受理单</button>
+      <button type="button" class="gov-btn-secondary gov-hidden" id="gov-pay-confirm-btn">确认模拟核销</button>
+    </div>
+    <div id="gov-pay-feedback" class="gov-feedback"></div>
+  </div>
+
+  <!-- [messages] 轻量版群众建言、点赞与排行 -->
+  <div class="gov-card gov-hidden" data-module="messages">
+    <div class="gov-card-head">
+      <h2 class="gov-card-title">群众建言献策与热度排行</h2>
+      <span style="font-size:12px;color:#7a5c3e;">文明建言 · 限长 200 字</span>
+    </div>
+    <form id="gov-msg-form" style="margin-bottom:16px;">
+      <input type="text" name="website" class="gov-hp" tabindex="-1" autocomplete="off">
+      <div class="gov-form-grid" style="margin-bottom:10px;">
+        <div class="gov-field">
+          <label for="msg-nickname">称谓（选填）</label>
+          <input id="msg-nickname" name="nickname" type="text" maxlength="20" placeholder="留空显示“匿名群众”">
+        </div>
+        <div class="gov-field" style="grid-column: span 2;">
+          <label for="msg-content">建言内容（2-200 字）</label>
+          <input id="msg-content" name="content" type="text" minlength="2" maxlength="200" required placeholder="请输入意见或反馈，请勿包含个人隐私信息">
+        </div>
+      </div>
+      <button type="submit" class="gov-btn" id="gov-msg-submit">发布建言</button>
+      <div id="gov-msg-feedback" class="gov-feedback"></div>
+    </form>
+    <div class="gov-two-col">
+      <div>
+        <h3 style="margin:0 0 10px;font-size:15px;color:#9b0000;">热度建言排行（前五）</h3>
+        <div id="gov-msg-ranking">正在加载排行……</div>
+      </div>
+      <div>
+        <h3 style="margin:0 0 10px;font-size:15px;color:#9b0000;">最新建言公示</h3>
+        <div id="gov-msg-list">正在加载建言……</div>
+      </div>
+    </div>
+  </div>
+</section>
 
   <!-- 官方页脚 -->
   <footer class="site-footer">
@@ -2848,5 +3146,400 @@
 })();
 </script>
 <script src="https://website-counter.tianshunfax.workers.dev/counter.js"></script>
+<script>
+(function () {
+  // [可改] 替换为实际 Worker 域名（末尾不带斜杠）
+  const API_BASE = 'https://website-counter.tianshunfax.workers.dev';
+  // [可改] 前端本地模块总闸（任一设为 false 则前端直接关闭，不发请求）
+  const LOCAL_FLAGS = {
+    announcements: true,
+    status: true,
+    applications: true,
+    messages: true,
+    welcome: true,
+    stats_panel: true,
+    pass_card: true,
+    splash: true,
+    payment_sim: true
+  };
+  const SPLASH_ONCE_PER_SESSION = true;
+  const STATUS_REFRESH_MS = 20000;
+  const REQUEST_TIMEOUT_MS = 5000;
+
+  const esc = (s) => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const fmtTime = (ts) => ts ? new Date(Number(ts) * 1000).toLocaleString('zh-CN', { hour12: false }) : '';
+
+  function setModuleVisible(name, visible) {
+    document.querySelectorAll(`[data-module="${name}"]`).forEach((el) => {
+      el.classList.toggle('gov-hidden', !visible);
+    });
+  }
+
+  function showFeedback(id, ok, msg) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'gov-feedback ' + (ok ? 'ok' : 'err');
+    el.textContent = msg;
+  }
+
+  async function fetchJson(path, opts = {}) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), REQUEST_TIMEOUT_MS);
+    try {
+      const res = await fetch(API_BASE + path, { ...opts, signal: ctrl.signal });
+      const data = await res.json().catch(() => ({}));
+      return { ok: res.ok, status: res.status, data };
+    } finally {
+      clearTimeout(timer);
+    }
+  }
+
+  // ---------- 0. 开屏动画（即时执行，不等待网络，避免阻塞） ----------
+  (function initSplash() {
+    const splash = document.getElementById('gov-splash');
+    if (!splash || !LOCAL_FLAGS.splash) return;
+    if (SPLASH_ONCE_PER_SESSION && sessionStorage.getItem('gov_splash_seen') === '1') return;
+    splash.classList.remove('is-hidden');
+    const close = () => {
+      splash.classList.add('is-hidden');
+      sessionStorage.setItem('gov_splash_seen', '1');
+    };
+    document.getElementById('gov-splash-skip')?.addEventListener('click', close);
+    setTimeout(close, 1600);
+  })();
+
+  // ---------- 1. 各独立模块初始化器（失败静默降级） ----------
+  async function initWelcome() {
+    try {
+      const visits = (Number(localStorage.getItem('gov_visit_count') || '0') || 0) + 1;
+      localStorage.setItem('gov_visit_count', String(visits));
+      const { ok, data } = await fetchJson(`/api/welcome?visits=${visits}`);
+      if (!ok || !data.greeting) return setModuleVisible('welcome', false);
+      const bar = document.getElementById('gov-welcome-bar');
+      bar.textContent = data.greeting;
+      setModuleVisible('welcome', true);
+    } catch {
+      setModuleVisible('welcome', false);
+    }
+  }
+
+  async function initAnnouncements() {
+    try {
+      const { ok, data } = await fetchJson('/api/announcements');
+      if (!ok) return setModuleVisible('announcements', false);
+      const box = document.getElementById('gov-announcements-list');
+      const items = data.items || [];
+      box.innerHTML = items.length ? items.map((a) => `
+        <div class="gov-ann-item">
+          <div><span class="gov-badge" style="margin-right:6px;">${esc(a.level)}</span><strong>${esc(a.title)}</strong></div>
+          <div style="margin-top:6px;font-size:14px;line-height:1.6;">${esc(a.content)}</div>
+          <div class="gov-ann-meta">发布/修订时间：${esc(fmtTime(a.updated_at))}</div>
+        </div>
+      `).join('') : '当前暂无最新政务通告。';
+      setModuleVisible('announcements', true);
+    } catch {
+      setModuleVisible('announcements', false);
+    }
+  }
+
+  const STATUS_TEXT = { online: '运行正常', busy: '负载较高', maintenance: '例行维护', offline: '暂停服务' };
+  let statusTimer = null;
+
+  async function refreshStatus(isInit) {
+    try {
+      const { ok, status, data } = await fetchJson('/api/status');
+      if (!ok) {
+        if (status === 503 && statusTimer) { clearInterval(statusTimer); statusTimer = null; setModuleVisible('status', false); }
+        else if (isInit) setModuleVisible('status', false);
+        return;
+      }
+      document.getElementById('gov-online-count').textContent = String(data.online ?? '--');
+      document.getElementById('gov-status-time').textContent = `更新时间：${fmtTime(data.server_time)}`;
+      document.getElementById('gov-nodes-grid').innerHTML = (data.nodes || []).map((n) => `
+        <div class="gov-node-box">
+          <div style="font-weight:700;color:#6b0000;margin-bottom:4px;">${esc(n.name)}</div>
+          <div style="font-size:12px;color:#7a5c3e;margin-bottom:6px;">${esc(n.region)} · ${esc(n.node_code)}</div>
+          <div style="font-size:13px;">
+            <span class="gov-status-dot st-${esc(n.status)}"></span>
+            <strong>${esc(STATUS_TEXT[n.status] || n.status)}</strong>
+            <span style="margin-left:8px;color:#555;">负载 ${esc(n.load_pct)}%</span>
+          </div>
+          ${n.note ? `<div style="font-size:12px;color:#666;margin-top:5px;">备注：${esc(n.note)}</div>` : ''}
+        </div>
+      `).join('') || '暂无节点公示信息。';
+      if (isInit) {
+        setModuleVisible('status', true);
+        statusTimer = setInterval(() => refreshStatus(false), STATUS_REFRESH_MS);
+      }
+    } catch {
+      if (isInit) setModuleVisible('status', false);
+    }
+  }
+
+  async function initStatsPanel() {
+    try {
+      const { ok, data } = await fetchJson('/stats');
+      if (!ok) return setModuleVisible('stats_panel', false);
+      const st = data.stats || data;
+      document.getElementById('gov-st-views').textContent = String(st.totalVisits ?? data.views ?? 0);
+      document.getElementById('gov-st-visitors').textContent = String(st.totalVisitors ?? data.visitors ?? 0);
+      document.getElementById('gov-st-online').textContent = String(st.online ?? data.online ?? 0);
+      const topRegions = (st.byCountry || []).slice(0, 5).map((c) => `${c.country}（${c.visits}）`).join('、');
+      document.getElementById('gov-st-regions').textContent = topRegions ? `主要接入区域分布：${topRegions}` : '';
+      setModuleVisible('stats_panel', true);
+    } catch {
+      setModuleVisible('stats_panel', false);
+    }
+  }
+
+  function initApplications() {
+    setModuleVisible('applications', true);
+    const form = document.getElementById('gov-apply-form');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('gov-apply-submit');
+      btn.disabled = true;
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const { ok, data } = await fetchJson('/api/applications', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (!ok) {
+          showFeedback('gov-apply-feedback', false, data.error || '提交未通过，请检查填写内容。');
+        } else {
+          showFeedback('gov-apply-feedback', true, `${data.message} 受理编号：${data.apply_no}（称谓：${data.nickname}）`);
+          // 自动回填至本地通行凭证生成器
+          const pName = document.getElementById('pass-name');
+          const pNo = document.getElementById('pass-no');
+          const pCh = document.getElementById('pass-channel');
+          if (pName) pName.value = data.nickname;
+          if (pNo) pNo.value = data.apply_no;
+          if (pCh && data.channel_type) pCh.value = data.channel_type;
+          form.reset();
+        }
+      } catch {
+        showFeedback('gov-apply-feedback', false, '网络请求超时或异常，请稍后重试。');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  function initPassCard() {
+    setModuleVisible('pass_card', true);
+    const canvas = document.getElementById('gov-pass-canvas');
+    const dlBtn = document.getElementById('gov-pass-dl-btn');
+    document.getElementById('gov-pass-gen-btn')?.addEventListener('click', () => {
+      try {
+        const ctx = canvas.getContext('2d');
+        const name = (document.getElementById('pass-name')?.value || '').trim() || '持证群众';
+        const no = (document.getElementById('pass-no')?.value || '').trim() || ('TX-' + Date.now().toString().slice(-8));
+        const channel = document.getElementById('pass-channel')?.value || '零元校园通道';
+        const dateStr = new Date().toISOString().slice(0, 10);
+
+        const grad = ctx.createLinearGradient(0, 0, 640, 360);
+        grad.addColorStop(0, '#7a0000');
+        grad.addColorStop(1, '#a80000');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 640, 360);
+
+        ctx.strokeStyle = '#f2c94c';
+        ctx.lineWidth = 4;
+        ctx.strokeRect(14, 14, 612, 332);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(22, 22, 596, 316);
+
+        ctx.fillStyle = '#f2c94c';
+        ctx.font = 'bold 28px "Songti SC", "SimSun", serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('综合业务电子通行凭证', 320, 76);
+
+        ctx.font = '14px sans-serif';
+        ctx.fillStyle = '#ffe8a3';
+        ctx.fillText('XIJINPINGVPN.COM · 电子核验专用', 320, 104);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#fff5d6';
+        ctx.font = '18px sans-serif';
+        ctx.fillText(`凭证编号：${no}`, 54, 164);
+        ctx.fillText(`持证称谓：${name}`, 54, 204);
+        ctx.fillText(`核准通道：${channel}`, 54, 244);
+        ctx.fillText(`签发日期：${dateStr}`, 54, 284);
+
+        // 右下角印章样式
+        ctx.save();
+        ctx.translate(520, 248);
+        ctx.strokeStyle = 'rgba(242, 201, 76, 0.85)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(0, 0, 48, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = 'rgba(242, 201, 76, 0.9)';
+        ctx.font = 'bold 14px serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('综合服务大厅', 0, -6);
+        ctx.fillText('电子签章', 0, 16);
+        ctx.restore();
+
+        canvas.classList.remove('gov-hidden');
+        dlBtn.classList.remove('gov-hidden');
+      } catch {
+        setModuleVisible('pass_card', false);
+      }
+    });
+
+    dlBtn?.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.download = `pass-card-${Date.now()}.png`;
+      a.href = canvas.toDataURL('image/png');
+      a.click();
+    });
+  }
+
+  function initPaymentSim() {
+    setModuleVisible('payment_sim', true);
+    let currentOrderNo = '';
+    const createBtn = document.getElementById('gov-pay-create-btn');
+    const confirmBtn = document.getElementById('gov-pay-confirm-btn');
+
+    createBtn?.addEventListener('click', async () => {
+      createBtn.disabled = true;
+      try {
+        const nickname = (document.getElementById('gov-pay-nickname')?.value || '').trim();
+        const { ok, data } = await fetchJson('/api/pay/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ plan_code: 'CHANNEL_VERIFY_001', nickname })
+        });
+        if (!ok) {
+          showFeedback('gov-pay-feedback', false, data.error || '受理单生成失败。');
+        } else {
+          currentOrderNo = data.order_no;
+          showFeedback('gov-pay-feedback', true, `已生成受理单：${data.order_no}，项目：${data.plan_name}，核定金额：${data.amount_yuan} 元（待模拟核销）。`);
+          confirmBtn.classList.remove('gov-hidden');
+        }
+      } catch {
+        showFeedback('gov-pay-feedback', false, '网络异常，受理单未能生成。');
+      } finally {
+        createBtn.disabled = false;
+      }
+    });
+
+    confirmBtn?.addEventListener('click', async () => {
+      if (!currentOrderNo) return;
+      confirmBtn.disabled = true;
+      try {
+        const { ok, data } = await fetchJson('/api/pay/simulate-confirm', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ order_no: currentOrderNo })
+        });
+        if (!ok) {
+          showFeedback('gov-pay-feedback', false, data.error || '核销确认失败。');
+        } else {
+          showFeedback('gov-pay-feedback', true, `单号 ${data.order_no} 核销办结（金额 ${data.amount_yuan} 元）。${data.message}`);
+          confirmBtn.classList.add('gov-hidden');
+        }
+      } catch {
+        showFeedback('gov-pay-feedback', false, '网络异常，核销未完成。');
+      } finally {
+        confirmBtn.disabled = false;
+      }
+    });
+  }
+
+  async function initMessages() {
+    async function reload() {
+      const { ok, data } = await fetchJson('/api/messages');
+      if (!ok) throw new Error('disabled');
+      const render = (m, idx) => `
+        <div class="gov-msg-item">
+          <div class="gov-msg-top">
+            <span>${idx !== null ? `<strong>第${idx + 1}名</strong> · ` : ''}${esc(m.nickname)}</span>
+            <span>${esc(fmtTime(m.created_at))}</span>
+          </div>
+          <div style="font-size:14px;line-height:1.5;margin-bottom:8px;">${esc(m.content)}</div>
+          <button type="button" class="gov-btn-secondary gov-like-btn" data-id="${esc(m.id)}">赞同（${esc(m.likes)}）</button>
+        </div>`;
+      document.getElementById('gov-msg-ranking').innerHTML = (data.ranking || []).map((m, i) => render(m, i)).join('') || '暂无排行记录。';
+      document.getElementById('gov-msg-list').innerHTML = (data.items || []).map((m) => render(m, null)).join('') || '暂无群众建言。';
+    }
+
+    try {
+      await reload();
+      setModuleVisible('messages', true);
+    } catch {
+      return setModuleVisible('messages', false);
+    }
+
+    document.getElementById('gov-dynamic-portal')?.addEventListener('click', async (e) => {
+      const btn = e.target.closest('.gov-like-btn');
+      if (!btn) return;
+      btn.disabled = true;
+      try {
+        const { ok, data } = await fetchJson(`/api/messages/${encodeURIComponent(btn.dataset.id)}/like`, { method: 'POST' });
+        if (ok) {
+          btn.textContent = `赞同（${data.likes}）`;
+          reload().catch(() => {});
+        }
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    const form = document.getElementById('gov-msg-form');
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('gov-msg-submit');
+      btn.disabled = true;
+      try {
+        const { ok, data } = await fetchJson('/api/messages', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(Object.fromEntries(new FormData(form).entries()))
+        });
+        if (!ok) {
+          showFeedback('gov-msg-feedback', false, data.error || '建言发布失败。');
+        } else {
+          showFeedback('gov-msg-feedback', true, '建言已发布公示。');
+          form.reset();
+          reload().catch(() => {});
+        }
+      } catch {
+        showFeedback('gov-msg-feedback', false, '网络异常，请稍后重试。');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+  }
+
+  // ---------- 2. 总控引导：拉取远程开关并按模块隔离启动 ----------
+  (async function bootstrap() {
+    let remoteFlags = {};
+    try {
+      const { ok, data } = await fetchJson('/api/config');
+      if (ok && data.flags) remoteFlags = data.flags;
+    } catch {
+      // 若 Worker 完全不可达，仅保留纯本地模块（pass_card），其余静默降级不报错
+      if (LOCAL_FLAGS.pass_card) initPassCard();
+      return;
+    }
+
+    const isOn = (k) => Boolean(LOCAL_FLAGS[k]) && remoteFlags[k] !== false;
+
+    if (!isOn('splash')) document.getElementById('gov-splash')?.classList.add('is-hidden');
+    if (isOn('welcome')) initWelcome();
+    if (isOn('announcements')) initAnnouncements();
+    if (isOn('status')) refreshStatus(true);
+    if (isOn('stats_panel')) initStatsPanel();
+    if (isOn('applications')) initApplications();
+    if (isOn('pass_card')) initPassCard();
+    if (isOn('payment_sim')) initPaymentSim();
+    if (isOn('messages')) initMessages();
+  })();
+})();
+</script>
 </body>
 </html>
