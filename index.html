@@ -1919,6 +1919,275 @@
   .gov-hp { display: none !important; }
   #gov-pass-canvas { max-width: 100%; height: auto; border: 1px solid #d9b675; display: block; margin-top: 12px; }
 </style>
+<style>
+  #xvc-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 95000; /* 低于开屏动画(99999)，高于常规页面与动态业务模块 */
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: calc(env(safe-area-inset-top, 0px) + 56px) 24px calc(env(safe-area-inset-bottom, 0px) + 48px);
+    background: rgba(18, 18, 22, 0.84);
+    -webkit-backdrop-filter: blur(22px) saturate(120%);
+    backdrop-filter: blur(22px) saturate(120%);
+    color: #ffffff;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    opacity: 0;
+    transition: opacity 0.28s ease;
+    user-select: none;
+    -webkit-user-select: none;
+    overflow: hidden;
+  }
+
+  #xvc-overlay.xvc-open {
+    display: flex;
+  }
+
+  #xvc-overlay.xvc-visible {
+    opacity: 1;
+  }
+
+  /* 顶部安全通话提示栏 */
+  .xvc-top-bar {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.72);
+    letter-spacing: 0.5px;
+  }
+
+  /* 中央来电人信息区 */
+  .xvc-caller {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-top: -12px;
+  }
+
+  .xvc-avatar-wrap {
+    position: relative;
+    width: 108px;
+    height: 108px;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 头像呼吸光圈与铃声波纹 */
+  .xvc-ripple {
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    border: 2px solid rgba(242, 201, 76, 0.55);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  #xvc-overlay.xvc-ringing .xvc-ripple-1 {
+    animation: xvcRipple 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+  }
+
+  #xvc-overlay.xvc-ringing .xvc-ripple-2 {
+    animation: xvcRipple 2.2s cubic-bezier(0.22, 0.61, 0.36, 1) 1.1s infinite;
+  }
+
+  .xvc-avatar {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: linear-gradient(145deg, #9b0000 0%, #6b0000 100%);
+    border: 2px solid rgba(242, 201, 76, 0.85);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #xvc-overlay.xvc-ringing .xvc-avatar {
+    animation: xvcBreathe 2.2s ease-in-out infinite;
+  }
+
+  .xvc-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .xvc-avatar-fallback {
+    font-family: "Source Han Serif SC", "Noto Serif SC", "Songti SC", serif;
+    font-size: 44px;
+    font-weight: 700;
+    color: #f2c94c;
+    line-height: 1;
+  }
+
+  .xvc-name {
+    margin: 0 0 10px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: #ffffff;
+  }
+
+  .xvc-status-row {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 24px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.82);
+  }
+
+  .xvc-spinner {
+    display: none;
+    width: 15px;
+    height: 15px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: #ffffff;
+    border-radius: 50%;
+    animation: xvcSpin 0.8s linear infinite;
+  }
+
+  #xvc-overlay.xvc-connecting .xvc-spinner {
+    display: inline-block;
+  }
+
+  /* 底部圆形操作按钮区 */
+  .xvc-actions {
+    width: 100%;
+    max-width: 340px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    gap: 32px;
+  }
+
+  .xvc-action-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .xvc-btn {
+    position: relative;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: none;
+    outline: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    transition: transform 0.16s ease, opacity 0.16s ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .xvc-btn:active {
+    transform: scale(0.92);
+  }
+
+  .xvc-btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.7);
+  }
+
+  .xvc-btn-decline {
+    background: #fa5151;
+    box-shadow: 0 6px 20px rgba(250, 81, 81, 0.42);
+  }
+
+  .xvc-btn-accept {
+    background: #07c160;
+    box-shadow: 0 6px 20px rgba(7, 193, 96, 0.45);
+  }
+
+  #xvc-overlay.xvc-ringing .xvc-btn-accept {
+    animation: xvcPulse 1.6s ease-in-out infinite;
+  }
+
+  #xvc-overlay.xvc-ringing .xvc-btn-accept svg {
+    animation: xvcRingShake 1.6s ease-in-out infinite;
+  }
+
+  .xvc-btn-label {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.88);
+    letter-spacing: 0.5px;
+  }
+
+  /* 手动触发按钮参考样式（可按现有页面风格覆盖） */
+  .xvc-trigger-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    background: #9b0000;
+    color: #f2c94c;
+    border: 1px solid #c9a227;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  @keyframes xvcRipple {
+    0% { transform: scale(1); opacity: 0.65; }
+    100% { transform: scale(1.62); opacity: 0; }
+  }
+
+  @keyframes xvcBreathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.035); }
+  }
+
+  @keyframes xvcPulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(7, 193, 96, 0.65), 0 6px 20px rgba(7, 193, 96, 0.45); }
+    60% { box-shadow: 0 0 0 16px rgba(7, 193, 96, 0), 0 6px 20px rgba(7, 193, 96, 0.45); }
+  }
+
+  @keyframes xvcRingShake {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    75% { transform: rotate(-10deg); }
+    82% { transform: rotate(10deg); }
+    89% { transform: rotate(-6deg); }
+    95% { transform: rotate(6deg); }
+  }
+
+  @keyframes xvcSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  @media (max-width: 480px) {
+    .xvc-avatar-wrap { width: 96px; height: 96px; }
+    .xvc-name { font-size: 25px; }
+    .xvc-btn { width: 68px; height: 68px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #xvc-overlay, .xvc-btn { transition: none; }
+    .xvc-ripple, .xvc-avatar, .xvc-btn-accept, .xvc-btn-accept svg, .xvc-spinner {
+      animation: none !important;
+    }
+  }
+</style>
 </head>
 <body>
 <div id="gov-splash" class="is-hidden" data-module="splash" role="dialog" aria-label="政务门户引导页">
@@ -3557,6 +3826,287 @@
     if (isOn('payment_sim')) initPaymentSim();
     if (isOn('messages')) initMessages();
   })();
+})();
+</script>
+<div id="xvc-overlay" role="dialog" aria-modal="true" aria-labelledby="xvc-caller-name" aria-describedby="xvc-status-text">
+  <div class="xvc-top-bar">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+      <rect x="3" y="11" width="18" height="10" rx="2"></rect>
+      <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+    </svg>
+    <span>综合业务专线视频邀请</span>
+  </div>
+
+  <div class="xvc-caller">
+    <div class="xvc-avatar-wrap">
+      <span class="xvc-ripple xvc-ripple-1" aria-hidden="true"></span>
+      <span class="xvc-ripple xvc-ripple-2" aria-hidden="true"></span>
+      <div class="xvc-avatar" id="xvc-avatar-box">
+        <span class="xvc-avatar-fallback" id="xvc-avatar-fallback">习</span>
+      </div>
+    </div>
+    <h2 class="xvc-name" id="xvc-caller-name">习近平</h2>
+    <div class="xvc-status-row">
+      <span class="xvc-spinner" aria-hidden="true"></span>
+      <span id="xvc-status-text">邀请你视频通话</span>
+    </div>
+  </div>
+
+  <div class="xvc-actions">
+    <div class="xvc-action-item" id="xvc-decline-wrap">
+      <button type="button" class="xvc-btn xvc-btn-decline" id="xvc-btn-decline" aria-label="拒绝视频通话">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M21 15.46l-5.27-.61-2.52 2.52a15.05 15.05 0 0 1-6.59-6.59l2.53-2.53L8.54 3H3.03C2.45 13.18 10.82 21.55 21 20.97v-5.51z" transform="rotate(135 12 12)"></path>
+        </svg>
+      </button>
+      <span class="xvc-btn-label" id="xvc-decline-label">拒绝</span>
+    </div>
+
+    <div class="xvc-action-item" id="xvc-accept-wrap">
+      <button type="button" class="xvc-btn xvc-btn-accept" id="xvc-btn-accept" aria-label="接听视频通话">
+        <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"></path>
+        </svg>
+      </button>
+      <span class="xvc-btn-label">接听</span>
+    </div>
+  </div>
+</div>
+
+<!-- 4. 放入 </body> 之前：交互控制与 WebAudio 铃声（自动播放受限时静默降级） -->
+<script>
+(function () {
+  // ==================== [可改配置区] ====================
+  const XVC_CONFIG = {
+    enabled: true,                   // 模块总开关：false 则彻底禁用（含自动与手动）
+    autoOpenEnabled: true,           // 是否进站自动弹出
+    autoOpenDelayMs: 3000,           // 进站延迟弹出时间（毫秒），默认 3000（3秒）
+    autoOpenOncePerSession: true,    // 同一浏览器会话是否仅自动弹出一次
+    callerName: '习近平',             // 来电显示昵称
+    avatarUrl: '',                   // [可改] 头像本地/相对路径（如 './assets/avatar.jpg'）；留空则使用红底金字首字头像
+    avatarFallbackText: '习',         // 未配置 avatarUrl 时的首字占位
+    ringingText: '邀请你视频通话',     // 振铃状态文案
+    connectingText: '连接中…',        // 接听后过渡文案
+    hangupText: '对方已挂断',          // 模式 B 结束文案
+    connectDurationMs: 1800,         // “连接中…”持续时长（毫秒）
+    acceptMode: 'A',                 // [可改] 接听后行为：'A' = 跳转至 0 元校园通道指南；'B' = 显示“对方已挂断”后自动关闭
+    campusGuideTarget: '#campusGuide', // [可改] 模式 A 跳转目标（支持页内锚点如 '#campus-guide' 或完整/相对 URL）
+    hangupCloseDelayMs: 1400,        // 模式 B 显示“对方已挂断”后自动关闭延迟（毫秒）
+    enableWebAudioRing: true         // 是否启用 WebAudio 合成铃声（遇浏览器拦截自动静默降级为纯动画）
+  };
+  // ======================================================
+
+  if (!XVC_CONFIG.enabled) return;
+
+  const overlay = document.getElementById('xvc-overlay');
+  const avatarBox = document.getElementById('xvc-avatar-box');
+  const avatarFallback = document.getElementById('xvc-avatar-fallback');
+  const nameEl = document.getElementById('xvc-caller-name');
+  const statusEl = document.getElementById('xvc-status-text');
+  const declineBtn = document.getElementById('xvc-btn-decline');
+  const declineLabel = document.getElementById('xvc-decline-label');
+  const acceptBtn = document.getElementById('xvc-btn-accept');
+  const acceptWrap = document.getElementById('xvc-accept-wrap');
+
+  if (!overlay) return;
+
+  // 初始化头像与昵称
+  nameEl.textContent = XVC_CONFIG.callerName;
+  avatarFallback.textContent = XVC_CONFIG.avatarFallbackText;
+  if (XVC_CONFIG.avatarUrl) {
+    const img = document.createElement('img');
+    img.src = XVC_CONFIG.avatarUrl;
+    img.alt = XVC_CONFIG.callerName;
+    img.onerror = function () { img.remove(); };
+    avatarBox.innerHTML = '';
+    avatarBox.appendChild(img);
+  }
+
+  let isOpen = false;
+  let prevBodyOverflow = '';
+  let stateTimers = [];
+  let ringInterval = null;
+  let audioCtx = null;
+
+  function clearAllTimers() {
+    stateTimers.forEach(clearTimeout);
+    stateTimers = [];
+  }
+
+  // WebAudio 柔和双音合成铃声（无外链音频，受 autoplay 限制时静默降级不报错）
+  function stopRingtone() {
+    if (ringInterval) {
+      clearInterval(ringInterval);
+      ringInterval = null;
+    }
+    if (audioCtx) {
+      try { audioCtx.close(); } catch (_) {}
+      audioCtx = null;
+    }
+  }
+
+  function playRingPulse() {
+    if (!audioCtx || audioCtx.state !== 'running') return;
+    try {
+      const now = audioCtx.currentTime;
+      const freqs = [523.25, 659.25]; // C5 + E5 柔和提示音
+      freqs.forEach((f, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now + idx * 0.14);
+        gain.gain.setValueAtTime(0.0001, now + idx * 0.14);
+        gain.gain.exponentialRampToValueAtTime(0.06, now + idx * 0.14 + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.14 + 0.42);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now + idx * 0.14);
+        osc.stop(now + idx * 0.14 + 0.45);
+      });
+    } catch (_) {}
+  }
+
+  function startRingtone() {
+    if (!XVC_CONFIG.enableWebAudioRing) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    try {
+      stopRingtone();
+      audioCtx = new AC();
+      const attemptPlay = () => {
+        if (!isOpen || !audioCtx || audioCtx.state !== 'running') return;
+        playRingPulse();
+        ringInterval = setInterval(playRingPulse, 2000);
+      };
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume().then(attemptPlay).catch(() => {
+          // 浏览器限制未经手势自动播放：静默降级为纯视觉动画
+        });
+      } else {
+        attemptPlay();
+      }
+    } catch (_) {}
+  }
+
+  function openCall() {
+    if (isOpen) return;
+    isOpen = true;
+    clearAllTimers();
+
+    prevBodyOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    statusEl.textContent = XVC_CONFIG.ringingText;
+    declineLabel.textContent = '拒绝';
+    acceptWrap.style.display = 'flex';
+    overlay.classList.remove('xvc-connecting');
+    overlay.classList.add('xvc-open', 'xvc-ringing');
+
+    requestAnimationFrame(() => {
+      overlay.classList.add('xvc-visible');
+    });
+
+    startRingtone();
+  }
+
+  function closeCall() {
+    if (!isOpen) return;
+    isOpen = false;
+    clearAllTimers();
+    stopRingtone();
+
+    overlay.classList.remove('xvc-visible', 'xvc-ringing', 'xvc-connecting');
+    document.body.style.overflow = prevBodyOverflow || '';
+
+    const hideTimer = setTimeout(() => {
+      if (!isOpen) overlay.classList.remove('xvc-open');
+    }, 280);
+    stateTimers.push(hideTimer);
+  }
+
+  function navigateToCampusGuide() {
+    const target = XVC_CONFIG.campusGuideTarget;
+    if (!target) return;
+    if (target.startsWith('#')) {
+      const el = document.querySelector(target);
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        window.location.hash = target;
+      }
+    } else {
+      window.location.href = target;
+    }
+  }
+
+  function handleAccept() {
+    if (!isOpen) return;
+    stopRingtone();
+    clearAllTimers();
+
+    overlay.classList.remove('xvc-ringing');
+    overlay.classList.add('xvc-connecting');
+    acceptWrap.style.display = 'none';
+    declineLabel.textContent = '取消';
+    statusEl.textContent = XVC_CONFIG.connectingText;
+
+    // 连接中秒表计时反馈
+    let sec = 0;
+    const tick = setInterval(() => {
+      sec += 1;
+      if (isOpen && overlay.classList.contains('xvc-connecting')) {
+        statusEl.textContent = `${XVC_CONFIG.connectingText} (${sec}s)`;
+      } else {
+        clearInterval(tick);
+      }
+    }, 1000);
+    stateTimers.push(tick);
+
+    const nextTimer = setTimeout(() => {
+      clearInterval(tick);
+      if (!isOpen) return;
+
+      if (XVC_CONFIG.acceptMode === 'B') {
+        overlay.classList.remove('xvc-connecting');
+        statusEl.textContent = XVC_CONFIG.hangupText;
+        declineLabel.textContent = '关闭';
+        const endTimer = setTimeout(closeCall, XVC_CONFIG.hangupCloseDelayMs);
+        stateTimers.push(endTimer);
+      } else {
+        // 默认模式 A：关闭弹窗并定位/跳转至 0 元校园通道指南
+        closeCall();
+        setTimeout(navigateToCampusGuide, 300);
+      }
+    }, XVC_CONFIG.connectDurationMs);
+
+    stateTimers.push(nextTimer);
+  }
+
+  declineBtn.addEventListener('click', closeCall);
+  acceptBtn.addEventListener('click', handleAccept);
+
+  // 支持 Esc 关闭；点击黑色模糊背景不关闭（防手机端误触）
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && isOpen) closeCall();
+  });
+
+  // 暴露全局函数，便于 Muse 绑定至现有页面任意按钮
+  window.openXiVideoCall = openCall;
+  window.closeXiVideoCall = closeCall;
+
+  // 进站延迟自动触发（默认同一会话仅自动弹一次）
+  if (XVC_CONFIG.autoOpenEnabled) {
+    const seenKey = 'xvc_auto_shown';
+    const alreadyShown = XVC_CONFIG.autoOpenOncePerSession && sessionStorage.getItem(seenKey) === '1';
+    if (!alreadyShown) {
+      setTimeout(() => {
+        if (!isOpen) {
+          if (XVC_CONFIG.autoOpenOncePerSession) sessionStorage.setItem(seenKey, '1');
+          openCall();
+        }
+      }, XVC_CONFIG.autoOpenDelayMs);
+    }
+  }
 })();
 </script>
 </body>
