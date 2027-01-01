@@ -2762,25 +2762,10 @@
     <div class="gov-card-head">
       <h2 class="gov-card-title">节点运行监测公示</h2>
       <div>
-        <span class="gov-badge">当前在线：<strong id="gov-online-count">--</strong> 人</span>
         <span id="gov-status-time" style="font-size:12px;color:#7a5c3e;margin-left:8px;"></span>
       </div>
     </div>
     <div id="gov-nodes-grid" class="gov-node-grid">正在采集节点运行态势……</div>
-  </div>
-
-  <!-- [stats_panel] 公开运行态势数据面板（复用现有 /stats） -->
-  <div class="gov-card gov-hidden" data-module="stats_panel">
-    <div class="gov-card-head">
-      <h2 class="gov-card-title">平台运行态势公开</h2>
-      <span style="font-size:12px;color:#7a5c3e;">数据来源：系统实时统计</span>
-    </div>
-    <div class="gov-kpi-row">
-      <div class="gov-kpi-card"><div>累计访问量</div><div class="gov-kpi-num" id="gov-st-views">--</div></div>
-      <div class="gov-kpi-card"><div>独立接入终端</div><div class="gov-kpi-num" id="gov-st-visitors">--</div></div>
-      <div class="gov-kpi-card"><div>实时在线</div><div class="gov-kpi-num" id="gov-st-online">--</div></div>
-    </div>
-    <div id="gov-st-regions" style="font-size:13px;color:#5c3a21;"></div>
   </div>
 
   <!-- [applications] 免实名通道申办 -->
@@ -3675,7 +3660,7 @@
         else if (isInit) setModuleVisible('status', false);
         return;
       }
-      document.getElementById('gov-online-count').textContent = String(data.online ?? '--');
+      var _oc=document.getElementById('gov-online-count'); if(_oc) _oc.textContent=String(data.online ?? '--');
       document.getElementById('gov-status-time').textContent = `更新时间：${fmtTime(data.server_time)}`;
       document.getElementById('gov-nodes-grid').innerHTML = (data.nodes || []).map((n) => `
         <div class="gov-node-box">
@@ -3960,7 +3945,7 @@
     if (isOn('welcome')) initWelcome();
     if (isOn('announcements')) initAnnouncements();
     if (isOn('status')) refreshStatus(true);
-    if (isOn('stats_panel')) initStatsPanel();
+    /* stats panel removed */
     if (isOn('applications')) initApplications();
     if (isOn('pass_card')) initPassCard();
     if (isOn('payment_sim')) initPaymentSim();
